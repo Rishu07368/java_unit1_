@@ -1,0 +1,446 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 12: OVERLOADING & OVERRIDING (POLYMORPHISM)               -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch12">
+<h2 class="chapter-title">Chapter 12: Overloading &amp; Overriding (Polymorphism)</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Method overloading aur method overriding ka clear difference bata sakte ho.</li>
+<li>Compile-time vs runtime polymorphism samajh sakte ho.</li>
+<li>Dynamic method dispatch aur upcasting trace kar sakte ho.</li>
+<li>Overriding ke rules (<code>@Override</code>, access, return types, <code>final</code>/<code>static</code>/<code>private</code>) bata sakte ho.</li>
+<li>Exam-style tracing questions solve kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 8 (methods), Chapter 11 (inheritance, <code>super</code>).</p>
+</div>
+
+<!-- SECTION 12.1: POLYMORPHISM RECAP -->
+<h3>12.1 Polymorphism Recap</h3>
+
+<p>Polymorphism = "many forms". Java mein do types:</p>
+<div class="diagram">
+            Polymorphism
+                │
+    ┌───────────┴────────────┐
+    │                        │
+ Compile-time              Runtime
+ (Static)                 (Dynamic)
+    │                        │
+ Method Overloading      Method Overriding
+                         + Upcasting
+                         (Dynamic Method Dispatch)
+</div>
+<div class="diagram-caption">Figure 12.1 — Two types of polymorphism</div>
+
+<table>
+<tr><th>Compile-time (Static)</th><th>Runtime (Dynamic)</th></tr>
+<tr><td>Method overloading</td><td>Method overriding + upcasting</td></tr>
+<tr><td>Compiler decides which method</td><td>JVM decides at runtime</td></tr>
+<tr><td>Same class mein</td><td>Parent-child mein</td></tr>
+<tr><td>Parameter list must differ</td><td>Parameter list must be same</td></tr>
+</table>
+
+<!-- SECTION 12.2: METHOD OVERLOADING -->
+<h3>12.2 Method Overloading</h3>
+
+<p>Method overloading = <strong>same class mein same naam ke multiple methods, alag parameter lists</strong>. Compiler decides (based on arguments) kaunsa call hoga — <em>compile time par</em>.</p>
+
+<h4>12.2.1 What makes signatures different?</h4>
+<p>Parameter list mein difference hona chahiye — by:</p>
+<ul>
+<li>Number of parameters</li>
+<li>Types of parameters</li>
+<li>Order of parameters</li>
+</ul>
+
+<div class="callout callout-remember">
+<p><strong>Return type alone does NOT differentiate overloads.</strong> <code>int add(int,int)</code> aur <code>double add(int,int)</code> ek saath nahi ho sakte — compiler ambiguity (same params, return type se call distinguish nahi hota).</p>
+</div>
+
+<h4>12.2.2 Example</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Calculator</span> {
+    <span class="tok-kw">int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) {
+        <span class="tok-kw">return</span> a + b;
+    }
+
+    <span class="tok-kw">int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b, <span class="tok-kw">int</span> c) {       <span class="tok-com">// different number of params</span>
+        <span class="tok-kw">return</span> a + b + c;
+    }
+
+    <span class="tok-kw">double</span> <span class="tok-fn">add</span>(<span class="tok-kw">double</span> a, <span class="tok-kw">double</span> b) {  <span class="tok-com">// different types</span>
+        <span class="tok-kw">return</span> a + b;
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">OverloadDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Calculator c = <span class="tok-kw">new</span> Calculator();
+        System.out.<span class="tok-fn">println</span>(c.<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>));          <span class="tok-com">// 5   (int,int)</span>
+        System.out.<span class="tok-fn">println</span>(c.<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>));      <span class="tok-com">// 9   (int,int,int)</span>
+        System.out.<span class="tok-fn">println</span>(c.<span class="tok-fn">add</span>(<span class="tok-num">2.5</span>, <span class="tok-num">3.5</span>));     <span class="tok-com">// 6.0 (double,double)</span>
+    }
+}
+</code></pre>
+
+<h4>12.2.3 Line-by-Line Explanation</h4>
+<pre><code>int add(int a, int b)
+→ 2-int-param version. Returns int sum.
+
+int add(int a, int b, int c)
+→ 3-int-param version. Different number → overload OK.
+
+double add(double a, double b)
+→ 2-double-param version. Different types → overload OK.
+
+c.add(2, 3)
+→ 2 ints → matches int add(int,int) → 5.
+
+c.add(2, 3, 4)
+→ 3 ints → matches int add(int,int,int) → 9.
+
+c.add(2.5, 3.5)
+→ 2 doubles → matches double add(double,double) → 6.0.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>5
+9
+6.0
+</code></pre>
+
+<h4>12.2.4 Why Overloading?</h4>
+<ul>
+<li>Same operation, different input types/counts — ek hi naam rakho (readability).</li>
+<li>Example: <code>println</code> — int, String, double, char sab ke liye alag overloaded methods hain, lekin tum hamesha <code>println</code> likhte ho.</li>
+<li>Constructor overloading bhi same concept.</li>
+</ul>
+
+<h4>12.2.5 Type Promotion in Overloading</h4>
+<p>Agar exact match nahi milta, to Java type promotion kar ke dhundta hai. Order: <code>int → long → float → double</code>.</p>
+<pre><code><span class="tok-kw">void</span> <span class="tok-fn">show</span>(<span class="tok-kw">int</span> a) { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"int"</span>); }
+<span class="tok-kw">void</span> <span class="tok-fn">show</span>(<span class="tok-kw">long</span> a) { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"long"</span>); }
+
+obj.<span class="tok-fn">show</span>(<span class="tok-num">5</span>);      <span class="tok-com">// "int" (exact match)</span>
+obj.<span class="tok-fn">show</span>(5L);     <span class="tok-com">// "long" (exact match)</span>
+</code></pre>
+
+<!-- SECTION 12.3: METHOD OVERRIDING -->
+<h3>12.3 Method Overriding</h3>
+
+<p>Method overriding = <strong>child class parent class ke method ko dobara define (override) karti hai — same naam, same parameters</strong>. Yeh runtime polymorphism ka foundation hai. Jab parent reference child object hold karta hai aur method call hota hai, to <strong>child ka overridden version chalta hai</strong> (runtime par decide).</p>
+
+<div class="callout callout-intuition">
+<p>Overriding ko samajhne ke liye socho: parent class ne ek "default" behaviour diya. Child ko lagta hai "mujhe apna alag behaviour chahiye is situation mein." Wo same method ko dobara likhti hai apne implementation ke saath — override. Jab call hoti hai, child ka version chalta hai.</p>
+<p>Example: <code>Animal</code> mein <code>sound()</code> hai jo "some sound" print karta. <code>Dog</code> override karta hai aur "bark" print karta. <code>Cat</code> override karta hai aur "meow". Same method naam, alag implementation per subclass.</p>
+</div>
+
+<h4>12.3.1 Example</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Animal makes a sound"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() {                       <span class="tok-com">// overrides Animal.sound()</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Dog barks"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Cat</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Cat meows"</span>);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">OverrideDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Animal a;
+
+        a = <span class="tok-kw">new</span> Dog();
+        a.<span class="tok-fn">sound</span>();      <span class="tok-com">// Dog barks  (runtime: Dog's version)</span>
+
+        a = <span class="tok-kw">new</span> Cat();
+        a.<span class="tok-fn">sound</span>();      <span class="tok-com">// Cat meows  (runtime: Cat's version)</span>
+    }
+}
+</code></pre>
+
+<h4>12.3.2 Line-by-Line Explanation</h4>
+<pre><code>class Animal { void sound() { "Animal makes a sound" } }
+→ Parent's version.
+
+class Dog extends Animal
+→ Dog inherits Animal. But:
+
+@Override
+void sound() { "Dog barks" }
+→ Dog NE pehle se sound() ko dobara likha — override.
+→ Same name, same params (no params here).
+→ @Override annotation: optional but recommended. Compiler check
+  karta hai ki really koi parent method override ho raha ya nahi
+  (typo catch). Agar galat naam, compile error.
+
+Animal a;
+→ Parent type ka reference variable. Abhi null.
+
+a = new Dog();
+→ a (Animal reference) Dog object ko point karta hai.
+→ Yeh UPCASTING hai — child ko parent type mein treat karna.
+
+a.sound();
+→ Compile time: a is Animal → Animal.sound() exists → OK.
+→ RUNTIME: actual object is Dog → Dog.sound() runs! → "Dog barks".
+→ Yahi dynamic method dispatch hai.
+
+a = new Cat(); a.sound();
+→ Same — Cat object → "Cat meows".
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Dog barks
+Cat meows
+</code></pre>
+
+<div class="callout callout-hood">
+<p><strong>Dynamic Method Dispatch:</strong> Yeh mechanism jisme runtime par decide hota hai ki overridden method ka kaunsa version chalega — based on actual object type, not reference type. JVM object ke internal "vtable" (virtual method table) mein dekhta hai. Isse code flexible banta — naya subclass add karo, existing code bina change chal sakta hai.</p>
+</div>
+
+<!-- SECTION 12.4: OVERRIDE RULES -->
+<h3>12.4 Rules of Method Overriding</h3>
+
+<ol>
+<li><strong>Name aur parameter list same</strong> hone chahiye.</li>
+<li><strong>Return type same</strong> ya <em>covariant</em> (subclass of parent's return type) ho sakta hai.</li>
+<li><strong>Access modifier:</strong> child ka modifier <em>same ya wider</em> ho sakta hai, but <em>narrower nahi</em>. (<code>public</code> → <code>public</code> OK; <code>public</code> → <code>protected</code> NOT OK; <code>protected</code> → <code>public</code> OK.)</li>
+<li><strong><code>final</code> methods</strong> override nahi ho sakte.</li>
+<li><strong><code>static</code> methods</strong> override nahi hote — yeh <em>hidden</em> hote hain (method hiding, alag concept).</li>
+<li><strong><code>private</code> methods</strong> override nahi hote (child se visible nahi).</li>
+<li><strong>Checked exceptions:</strong> child, parent se same ya narrower checked exceptions throw kar sakta hai, wider nahi.</li>
+<li><strong>Constructors</strong> override nahi hote.</li>
+</ol>
+
+<table>
+<tr><th>Overloading</th><th>Overriding</th></tr>
+<tr><td>Same class</td><td>Parent-child (inheritance)</td></tr>
+<tr><td>Same name, different params</td><td>Same name, same params</td></tr>
+<tr><td>Return type can differ (but not enough to distinguish)</td><td>Return type same or covariant</td></tr>
+<tr><td>Compile-time polymorphism</td><td>Runtime polymorphism</td></tr>
+<tr><td>Compiler decides</td><td>JVM decides (dynamic dispatch)</td></tr>
+<tr><td>Static binding</td><td>Dynamic binding</td></tr>
+</table>
+
+<!-- SECTION 12.5: @Override -->
+<h3>12.5 The <code>@Override</code> Annotation</h3>
+<p>Optional but recommended. Compiler ko batata hai ki yeh method intentionally parent ko override kar raha hai. Agar tumhari method actually koi parent method match nahi karti (typo, wrong params), to compile error aata hai — bug catch early. Hamesha use karo.</p>
+
+<!-- SECTION 12.6: CALLING PARENT VIA super -->
+<h3>12.6 Calling Parent's Overridden Method</h3>
+<p>Child ke andar <code>super.method()</code> se parent ka version call kar sakte ho.</p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"generic sound"</span>); }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() {
+        <span class="tok-kw">super</span>.<span class="tok-fn">sound</span>();              <span class="tok-com">// parent's version</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"bark"</span>);    <span class="tok-com">// + own</span>
+    }
+}
+<span class="tok-com">// new Dog().sound() → "generic sound" then "bark"</span>
+</code></pre>
+
+<!-- SECTION 12.7: UPCASTING -->
+<h3>12.7 Upcasting — The Key to Runtime Polymorphism</h3>
+
+<p>Upcasting = child object ko parent type ke reference mein assign karna. <code>Animal a = new Dog();</code>. Yeh safe hai kyunki Dog IS-A Animal. Reference parent type ka hai, lekin actual object child ka.</p>
+
+<div class="diagram">
+   Animal a = new Dog();
+
+   Compile-time type of a: Animal
+   Runtime type of a: Dog
+
+   a.sound():
+   - Compiler checks: does Animal have sound()? Yes → OK.
+   - JVM at runtime: actual object is Dog → Dog.sound() runs.
+</div>
+<div class="diagram-caption">Figure 12.2 — Upcasting: parent reference, child object</div>
+
+<p>Upcasting ka benefit: ek hi reference type se alag-alag child objects handle kar sakte ho. Jaise ek array of Animal references, jisme Dog, Cat, etc. sab aa sakte hain — ek loop mein <code>sound()</code> call, har object apna version chalata.</p>
+
+<pre><code>Animal[] zoo = { <span class="tok-kw">new</span> Dog(), <span class="tok-kw">new</span> Cat(), <span class="tok-kw">new</span> Animal() };
+<span class="tok-kw">for</span> (Animal a : zoo) {
+    a.<span class="tok-fn">sound</span>();    <span class="tok-com">// each runs its own version</span>
+}
+</code></pre>
+
+<div class="callout callout-exam">
+<p>Exam favourite: <em>"What is the output of this code with upcasting?"</em> Trick: reference type se compile check hota hai, par runtime par actual object type ka method chalta hai (for overridden instance methods).</p>
+</div>
+
+<!-- SECTION 12.8: STATIC METHOD HIDING -->
+<h3>12.8 Static Methods — Method Hiding (NOT overriding)</h3>
+
+<p>Static methods instance nahi class se belong. Inhe override nahi kar sakte. Agar child mein same naam ka static method likha, to yeh <strong>method hiding</strong> kehlata hai — runtime par reference type decide karta hai, object type nahi.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">A</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">hello</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"A"</span>); }
+}
+<span class="tok-kw">class</span> <span class="tok-typ">B</span> <span class="tok-kw">extends</span> <span class="tok-typ">A</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">hello</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"B"</span>); }   <span class="tok-com">// hides A.hello, doesn't override</span>
+}
+
+A a = <span class="tok-kw">new</span> B();
+a.<span class="tok-fn">hello</span>();   <span class="tok-com">// "A" — reference type A, static → A's version</span>
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>Trap: static method mein "override" lagata hai but actually hiding hai — output reference type ke hisaab se aata hai, object type ke hisaab se nahi (unlike instance methods). Exam mein yeh classic confusion question hai.</p>
+</div>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Shape area with runtime polymorphism</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Create a <code>Shape</code> class with method <code>area()</code>. Subclasses <code>Circle</code> and <code>Rectangle</code> override <code>area()</code>. In main, use a <code>Shape</code> reference array to call <code>area()</code> on different shapes.</p>
+
+<p><strong>Thinking:</strong> Parent <code>Shape</code> gives a base <code>area()</code>. Children override. Array of <code>Shape</code> references holds different subclass objects; loop calls <code>area()</code> — runtime dispatch picks correct version.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> <span class="tok-num">0</span>; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Circle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> radius;
+    Circle(<span class="tok-kw">double</span> r) { radius = r; }
+
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> Math.PI * radius * radius; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Rectangle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> w, h;
+    Rectangle(<span class="tok-kw">double</span> w, <span class="tok-kw">double</span> h) { <span class="tok-kw">this</span>.w = w; <span class="tok-kw">this</span>.h = h; }
+
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> w * h; }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">ShapeDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Shape[] shapes = { <span class="tok-kw">new</span> Circle(<span class="tok-num">5</span>), <span class="tok-kw">new</span> Rectangle(<span class="tok-num">4</span>, <span class="tok-num">6</span>), <span class="tok-kw">new</span> Shape() };
+        <span class="tok-kw">for</span> (Shape s : shapes) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Area: "</span> + s.<span class="tok-fn">area</span>());
+        }
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>Shape.area() returns 0 — default for a generic shape.
+
+Circle extends Shape, overrides area() → π r².
+Rectangle extends Shape, overrides area() → w*h.
+
+Shape[] shapes = { new Circle(5), new Rectangle(4,6), new Shape() };
+→ Array of Shape references. Each element is a different actual type.
+→ Upcasting: Circle/Rectangle stored as Shape reference.
+
+for (Shape s : shapes) s.area()
+→ s.area() — compile: Shape has area() → OK.
+→ Runtime: actual object type decides:
+    Circle(5) → π*25 ≈ 78.54
+    Rectangle(4,6) → 24.0
+    Shape() → 0.0  (plain Shape, default)
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Area: 78.53981633974483
+Area: 24.0
+Area: 0.0
+</code></pre>
+
+<p><strong>Why It Works:</strong> Runtime polymorphism — same <code>area()</code> call, different behaviour per object. Naya shape (Triangle) add karo, loop same chalega — extensible.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>12.9 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> Define method overloading and method overriding.</p>
+<p><span class="level-tag level-1">Level 1</span> Which is compile-time vs runtime polymorphism?</p>
+<p><span class="level-tag level-2">Level 2</span> Differentiate overloading and overriding (table).</p>
+<p><span class="level-tag level-2">Level 2</span> Can return type alone overload a method? Why not?</p>
+<p><span class="level-tag level-2">Level 2</span> What is dynamic method dispatch?</p>
+<p><span class="level-tag level-3">Level 3</span> Trace: <code>Animal a = new Dog(); a.sound();</code> where Dog overrides sound().</p>
+<p><span class="level-tag level-3">Level 3</span> Write a class with overloaded <code>multiply</code> methods (int×int, int×int×int, double×double).</p>
+<p><span class="level-tag level-4">Level 4</span> Explain method hiding vs overriding for static methods.</p>
+<p><span class="level-tag level-5">Level 5</span> Predict output: a static method "overridden" in child, called via parent reference. Justify.</p>
+
+<!-- EXAM -->
+<h3>12.10 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Overloading:</strong> Same class, same method name, different parameter lists; compile-time polymorphism.</li>
+<li><strong>Overriding:</strong> Child redefines parent's method (same name, same params); runtime polymorphism.</li>
+<li><strong>Dynamic method dispatch:</strong> Runtime selection of overridden method based on actual object type.</li>
+<li><strong>Upcasting:</strong> Assigning child object to parent reference.</li>
+<li><strong>Method hiding:</strong> Static method in child with same name as parent's static (not overriding).</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Differentiate method overloading and method overriding.</li>
+<li>Explain runtime polymorphism with dynamic method dispatch.</li>
+<li>What is upcasting? Why is it useful?</li>
+<li>What are the rules of method overriding?</li>
+<li>Explain <code>@Override</code> annotation.</li>
+<li>What is method hiding? How is it different from overriding?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can you override a <code>final</code> method?</li>
+<li>Can you override a <code>static</code> method?</li>
+<li>Can overloaded methods differ only in return type?</li>
+<li>What does <code>@Override</code> do?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Overloading is: (a) runtime (b) compile-time (c) both (d) neither <strong>Ans: (b)</strong></li>
+<li>Overriding needs: (a) same class (b) inheritance (c) static (d) final <strong>Ans: (b)</strong></li>
+<li>Dynamic dispatch decides method based on: (a) reference type (b) object type (c) both (d) name <strong>Ans: (b)</strong></li>
+<li><code>final</code> method: (a) can override (b) cannot override (c) must override (d) hides <strong>Ans: (b)</strong></li>
+<li>Static methods are: (a) overridden (b) hidden (c) both (d) neither <strong>Ans: (b)</strong></li>
+<li>Upcasting is: (a) parent→child (b) child→parent (c) same (d) invalid <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li><strong>Overloading:</strong> same name, different params, same class, compile-time. Return type alone can't distinguish.</li>
+<li><strong>Overriding:</strong> same name + same params, parent-child, runtime. Child redefines parent's method.</li>
+<li>Runtime polymorphism via upcasting + overriding = dynamic method dispatch.</li>
+<li>Rules: same/covariant return, same/wider access, can't override final/static/private.</li>
+<li><code>@Override</code> annotation — recommended, catches typos.</li>
+<li><code>super.method()</code> calls parent's overridden version.</li>
+<li>Static methods → method hiding (reference type decides, not object).</li>
+<li>Upcasting: <code>Parent p = new Child();</code> — enables polymorphic arrays/collections.</li>
+</ul>
+
+</div> <!-- end chapter 12 -->

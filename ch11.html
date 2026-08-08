@@ -1,0 +1,537 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 11: INHERITANCE                                           -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch11">
+<h2 class="chapter-title">Chapter 11: Inheritance</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Inheritance kya hai, kyun use hota hai, deeply samajh sakte ho.</li>
+<li><code>extends</code>, <code>super</code> ka use kar sakte ho.</li>
+<li>Inheritance ke types (single, multilevel, hierarchical) aur Java mein supported/unsupported ones bata sakte ho.</li>
+<li>Constructor behaviour in inheritance trace kar sakte ho.</li>
+<li>Java mein multiple inheritance classes ke through kyu nahi hai, samajh sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 9 (classes/objects), Chapter 10 (constructors, <code>this</code>).</p>
+</div>
+
+<!-- SECTION 11.1: WHAT IS INHERITANCE -->
+<h3>11.1 What is Inheritance?</h3>
+
+<p>Inheritance ek OOP mechanism hai jisse ek nayi class (<strong>child / subclass / derived class</strong>) ek existing class (<strong>parent / superclass / base class</strong>) ke fields aur methods ko <strong>acquire (inherit)</strong> kar sakti hai. Inheritance ka main purpose <strong>code reuse</strong> aur existing class ke behaviour ko extend karna hai.</p>
+
+<div class="callout callout-intuition">
+<p>Inheritance ko real life mein <strong>parent-child</strong> relationship ki tarah samajh sakte ho. Bachcha parents se kuch properties/traits inherit karta hai (height, eye color), lekin apne unique traits bhi hote hain. Similarly, child class parent class ke code reuse karti hai aur apna extra code bhi add kar sakti hai.</p>
+<p>Example: <code>Animal</code> parent class hai jisme <code>eat()</code>, <code>sleep()</code> methods hain. <code>Dog</code> child class <code>Animal</code> se inherit karti hai — to <code>Dog</code> ko <code>eat()</code>, <code>sleep()</code> fir se likhne ki zaroorat nahi. <code>Dog</code> sirf apna <code>bark()</code> add karega.</p>
+</div>
+
+<h4>11.1.1 Why Inheritance?</h4>
+<ul>
+<li><strong>Code reuse:</strong> baar-baar same code likhne se bachao.</li>
+<li><strong>Extensibility:</strong> existing class ko bina modify kiye extend karo (Open-Closed Principle).</li>
+<li><strong>Hierarchy modeling:</strong> real-world relationships (Animal → Dog).</li>
+<li><strong>Polymorphism ka foundation:</strong> parent reference child object hold kar sakta hai.</li>
+<li><strong>Maintenance:</strong> bug fix parent mein, sab children benefit.</li>
+</ul>
+
+<!-- SECTION 11.2: SYNTAX -->
+<h3>11.2 Syntax — <code>extends</code></h3>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Parent</span> {
+    <span class="tok-com">// fields and methods</span>
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Child</span> <span class="tok-kw">extends</span> <span class="tok-typ">Parent</span> {
+    <span class="tok-com">// inherits Parent's accessible members</span>
+    <span class="tok-com">// + can add its own</span>
+}
+</code></pre>
+
+<h4>11.2.1 Basic Example</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> {
+    String name;
+
+    <span class="tok-kw">void</span> <span class="tok-fn">eat</span>() {
+        System.out.<span class="tok-fn">println</span>(name + <span class="tok-str">" is eating"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">bark</span>() {
+        System.out.<span class="tok-fn">println</span>(name + <span class="tok-str">" is barking"</span>);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">InhDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Dog d = <span class="tok-kw">new</span> Dog();
+        d.name = <span class="tok-str">"Tommy"</span>;
+        d.<span class="tok-fn">eat</span>();    <span class="tok-com">// inherited from Animal</span>
+        d.<span class="tok-fn">bark</span>();   <span class="tok-com">// Dog's own</span>
+    }
+}
+</code></pre>
+
+<h4>11.2.2 Line-by-Line Explanation</h4>
+<pre><code>class Animal { String name; void eat() {...} }
+→ Parent class. Field name aur method eat().
+
+class Dog extends Animal
+→ Dog child class, Animal se inherit karti hai (extends keyword).
+→ Dog ke paas apna bark() + Animal ka name aur eat() dono hain.
+
+Dog d = new Dog();
+→ Dog ka object bana.
+
+d.name = "Tommy";
+→ name field Animal se inherited hai, par Dog object ke through set ho jaata.
+
+d.eat();
+→ eat() inherited — chal jaata hai. Output: "Tommy is eating".
+
+d.bark();
+→ Dog ka apna method. Output: "Tommy is barking".
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Tommy is eating
+Tommy is barking
+</code></pre>
+
+<div class="diagram">
+            Animal  (parent / superclass)
+           /  name, eat()
+              │
+              │  extends
+              │
+            Dog   (child / subclass)
+        ┌─────────────────────────┐
+        │  bark()  (own method)   │
+        │  name    (inherited)    │  ← from Animal
+        │  eat()   (inherited)    │  ← from Animal
+        └─────────────────────────┘
+</div>
+<div class="diagram-caption">Figure 11.1 — Dog inherits Animal's members</div>
+
+<!-- SECTION 11.3: WHAT IS INHERITED -->
+<h3>11.3 What Gets Inherited?</h3>
+<ul>
+<li><strong>Public/protected/default fields and methods:</strong> yes (depending on access, Chapter 16).</li>
+<li><strong>Private members:</strong> technically exist in child object (memory-wise), but <strong>not directly accessible</strong> from child. Use getters/setters.</li>
+<li><strong>Constructors:</strong> NOT inherited. But child constructor can call parent constructor via <code>super(...)</code>.</li>
+<li><strong>Static members:</strong> inherited (accessible), but conceptually belong to class.</li>
+</ul>
+
+<div class="callout callout-mistake">
+<p>Common myth: "Private members are not inherited." Truth is nuanced — they exist in the child object's memory but are not accessible by name from the child class. For exams, the safe statement: private members are not directly accessible in the subclass.</p>
+</div>
+
+<!-- SECTION 11.4: SUPER -->
+<h3>11.4 The <code>super</code> Keyword</h3>
+
+<p><code>super</code> ek reference hai jo <strong>parent class ke object part</strong> ko point karta hai. <code>this</code> current object ko point karta hai; <code>super</code> parent portion ko. Do main uses:</p>
+
+<h4>11.4.1 Use 1 — Access parent's field/method (when shadowed/overridden)</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Parent</span> {
+    String name = <span class="tok-str">"ParentName"</span>;
+    <span class="tok-kw">void</span> <span class="tok-fn">show</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Parent show"</span>); }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Child</span> <span class="tok-kw">extends</span> <span class="tok-typ">Parent</span> {
+    String name = <span class="tok-str">"ChildName"</span>;     <span class="tok-com">// shadows parent's name</span>
+
+    <span class="tok-kw">void</span> <span class="tok-fn">show</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Child show"</span>); }   <span class="tok-com">// overrides</span>
+
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        System.out.<span class="tok-fn">println</span>(name);          <span class="tok-com">// ChildName (own)</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-kw">super</span>.name);     <span class="tok-com">// ParentName (parent's)</span>
+        <span class="tok-fn">show</span>();                       <span class="tok-com">// Child show (own)</span>
+        <span class="tok-kw">super</span>.<span class="tok-fn">show</span>();               <span class="tok-com">// Parent show (parent's)</span>
+    }
+}
+</code></pre>
+
+<h4>11.4.2 Use 2 — Call parent constructor (<code>super(...)</code>)</h4>
+<p>Child constructor parent constructor ko <code>super(args)</code> se call kar sakta hai. <strong><code>super(...)</code> bhi constructor ki pehli statement honi chahiye</strong> (agar likha to). Agar nahi likha, Java implicitly <code>super()</code> (parent ka no-arg) insert karta hai.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> {
+    String name;
+    Animal(String name) {
+        <span class="tok-kw">this</span>.name = name;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Animal constructor"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    String breed;
+    Dog(String name, String breed) {
+        <span class="tok-kw">super</span>(name);          <span class="tok-com">// call Animal(name) — MUST be first</span>
+        <span class="tok-kw">this</span>.breed = breed;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Dog constructor"</span>);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">SuperDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Dog d = <span class="tok-kw">new</span> Dog(<span class="tok-str">"Tommy"</span>, <span class="tok-str">"Labrador"</span>);
+        System.out.<span class="tok-fn">println</span>(d.name + <span class="tok-str">" - "</span> + d.breed);
+    }
+}
+</code></pre>
+
+<h4>11.4.3 Line-by-Line Explanation</h4>
+<pre><code>Animal(String name) { this.name = name; ... }
+→ Parent constructor, name set karta hai.
+
+Dog(String name, String breed)
+→ Child constructor, name aur breed dono leta hai.
+
+super(name);
+→ Parent ka constructor Animal(name) call kiya — pehli statement.
+→ Parent part pehle initialize hota hai (logical: parent pehle banta).
+
+this.breed = breed;
+→ Child ka apna field set.
+
+new Dog("Tommy", "Labrador")
+→ Dog constructor call. Pehle super(name) → Animal constructor →
+  "Animal constructor" print. Phir "Dog constructor" print.
+→ name="Tommy", breed="Labrador".
+
+d.name → "Tommy" (inherited field, set by parent constructor).
+d.breed → "Labrador".
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Animal constructor
+Dog constructor
+Tommy - Labrador
+</code></pre>
+
+<!-- SECTION 11.5: CONSTRUCTOR BEHAVIOR -->
+<h3>11.5 Constructor Behaviour in Inheritance</h3>
+
+<p>Bahut important rule:</p>
+<div class="callout callout-remember">
+<p><strong>Child object banate time, parent ka constructor pehle chalta hai, phir child ka.</strong> Constructor chaining top-to-bottom hoti hai — parent pehle initialize, phir child. Kyunki child parent par depend kar sakta hai (parent's fields use kar sakta hai).</p>
+</div>
+
+<p>Agar child constructor mein explicitly <code>super(...)</code> nahi likha, to Java automatically <code>super()</code> (parent ka no-arg constructor) insert karta hai — <strong>first statement</strong>. Agar parent ka no-arg constructor nahi hai (parent ka parameterized constructor likha aur no-arg nahi), to compile error aayega.</p>
+
+<div class="diagram">
+   new Dog("Tommy","Labrador")
+            │
+            ▼
+   Dog constructor starts
+            │
+            │  super(name)  ← first statement
+            ▼
+   Animal constructor runs → sets name → prints "Animal constructor"
+            │
+            │  returns
+            ▼
+   back in Dog constructor → sets breed → prints "Dog constructor"
+            │
+            ▼
+   object fully built → reference returned
+</div>
+<div class="diagram-caption">Figure 11.2 — Constructor chaining: parent first, then child</div>
+
+<div class="callout callout-mistake">
+<p>Agar parent class mein sirf parameterized constructor hai (no-arg nahi), aur child constructor mein <code>super(args)</code> explicitly nahi likha, to compile error: <em>"constructor X in class Y cannot be applied to given types"</em> ya <em>"implicit super constructor is undefined"</em>. Solution: ya to parent mein no-arg constructor likho, ya child mein <code>super(...)</code> explicitly call karo.</p>
+</div>
+
+<!-- SECTION 11.6: TYPES OF INHERITANCE -->
+<h3>11.6 Types of Inheritance</h3>
+
+<p>Inheritance ke kuch patterns hain. Java mein kuch support karta hai, kuch nahi.</p>
+
+<h4>11.6.1 Single Inheritance</h4>
+<p>Ek child, ek parent.</p>
+<div class="diagram">
+   Animal → Dog    (one parent, one child)
+</div>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> { ... }
+</code></pre>
+
+<h4>11.6.2 Multilevel Inheritance</h4>
+<p>Chain: A → B → C. Java supports this.</p>
+<div class="diagram">
+   Animal → Mammal → Dog    (chain of inheritance)
+</div>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Mammal</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Mammal</span> { ... }
+</code></pre>
+<p>Dog ko Animal aur Mammal dono ke members mil jaate hain.</p>
+
+<h4>11.6.3 Hierarchical Inheritance</h4>
+<p>Ek parent, multiple children. Java supports.</p>
+<div class="diagram">
+            Animal
+           /      \
+        Dog       Cat
+</div>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Cat</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> { ... }
+</code></pre>
+
+<h4>11.6.4 Multiple Inheritance — NOT supported (via classes)</h4>
+<p>Ek child, do parents. Java classes ke through yeh <strong>allow nahi karta</strong>.</p>
+<div class="diagram">
+         A       B       (two parents)
+          \     /
+            \ /
+             C          (multiple inheritance — NOT in Java classes)
+</div>
+
+<h4>11.6.5 Why No Multiple Inheritance in Java (classes)?</h4>
+
+<div class="callout callout-intuition">
+<p>Multiple inheritance ek famous problem laati hai jise <strong>"Diamond Problem"</strong> kehte hain. Socho class A mein method <code>fly()</code> hai. Class B (extends A) ne <code>fly()</code> override kiya. Class C (extends A) ne bhi <code>fly()</code> override kiya. Ab class D agar B aur C dono se inherit kare (multiple inheritance), to D ka <code>fly()</code> call karne par B wala chalega ya C wala? Ambiguity! Compiler confuse ho jaata.</p>
+</div>
+
+<div class="diagram">
+            A  (fly())
+           / \
+          B   C   (both override fly())
+           \ /
+            D   ← D.fly() calls B's or C's?  AMBIGUOUS → Diamond Problem
+</div>
+<div class="diagram-caption">Figure 11.3 — Diamond problem of multiple inheritance</div>
+
+<p>C++ ne virtual inheritance se ise solve kiya, lekin Java designers ne simpler choice kiya: <strong>classes ke through multiple inheritance allow nahi karna</strong>. Sirf single inheritance classes ke through.</p>
+
+<h4>11.6.6 How Interfaces Solve This</h4>
+<p>Interfaces ke through Java multiple inheritance <em>type</em> ka support karta hai — ek class multiple interfaces implement kar sakti hai. Kyunki interfaces (traditionally) sirf method <em>declarations</em> dete hain (no implementation), diamond problem nahi aata — koi ambiguity nahi ki kaunsa implementation chalega (class khud provide karti hai).</p>
+
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">Flyable</span> { <span class="tok-kw">void</span> <span class="tok-fn">fly</span>(); }
+<span class="tok-kw">interface</span> <span class="tok-typ">Swimmable</span> { <span class="tok-kw">void</span> <span class="tok-fn">swim</span>(); }
+
+<span class="tok-kw">class</span> <span class="tok-typ">Duck</span> <span class="tok-kw">implements</span> <span class="tok-typ">Flyable</span>, <span class="tok-typ">Swimmable</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">fly</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Duck flying"</span>); }
+    <span class="tok-kw">public void</span> <span class="tok-fn">swim</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Duck swimming"</span>); }
+}
+</code></pre>
+<p>(Interfaces detail mein Chapter 14 mein.)</p>
+
+<div class="callout callout-hood">
+<p>Modern Java (Java 8+) interfaces mein <code>default</code> methods allow karte hain (implementation ke saath). To technically multiple inheritance of default methods possible hai, aur diamond problem aa sakta hai. Java isey resolve karta hai: agar do interfaces same default method dete hain, class <strong>must override</strong> it — programmer resolves ambiguity explicitly.</p>
+</div>
+
+<h4>11.6.7 Summary of Types</h4>
+<table>
+<tr><th>Type</th><th>Java supports (classes)?</th><th>Diagram</th></tr>
+<tr><td>Single</td><td>Yes</td><td>A → B</td></tr>
+<tr><td>Multilevel</td><td>Yes</td><td>A → B → C</td></tr>
+<tr><td>Hierarchical</td><td>Yes</td><td>A → B, A → C</td></tr>
+<tr><td>Multiple</td><td>No (classes); Yes (interfaces)</td><td>A, B → C</td></tr>
+<tr><td>Hybrid</td><td>Not directly (combination)</td><td>—</td></tr>
+</table>
+
+<!-- SECTION 11.7: ALL CLASSES EXTEND OBJECT -->
+<h3>11.7 All Classes Implicitly Extend <code>Object</code></h3>
+
+<p>Java mein har class (chahe tum <code>extends</code> likho ya nahi) ultimately <code>java.lang.Object</code> class se inherit karti hai. Object Java ka root class hai. Agar tum <code>class A {}</code> likhte ho, to Java usko <code>class A extends Object {}</code> samajh lete hai.</p>
+
+<p>Isliye har object ko ye methods mil jaate hain (Object class se):</p>
+<ul>
+<li><code>toString()</code> — object ka string representation.</li>
+<li><code>equals(Object)</code> — equality check.</li>
+<li><code>hashCode()</code> — hash value.</li>
+<li><code>getClass()</code> — Class object (reflection ke liye).</li>
+</ul>
+
+<div class="diagram">
+   Object  (java.lang.Object — root)
+     │
+     ▼
+   Animal  (implicitly extends Object)
+     │
+     ▼
+   Dog
+</div>
+
+<!-- SECTION 11.8: IS-A VS HAS-A -->
+<h3>11.8 Inheritance (IS-A) vs Composition (HAS-A)</h3>
+
+<p>Inheritance ka relationship "IS-A" kehlata hai (Dog IS-A Animal). Composition ka relationship "HAS-A" kehlata hai (Car HAS-A Engine). Dono code reuse ke tareeke hain, lekin alag philosophy.</p>
+
+<table>
+<tr><th>Inheritance (IS-A)</th><th>Composition (HAS-A)</th></tr>
+<tr><td>Child IS-A type of parent</td><td>Class HAS-A reference to another</td></tr>
+<tr><td><code>extends</code></td><td>Field holding another object</td></tr>
+<tr><td>Tightly coupled</td><td>Loosely coupled</td></tr>
+<tr><td>Static (compile-time fixed)</td><td>Dynamic (can change at runtime)</td></tr>
+<tr><td>Dog extends Animal</td><td>Car has Engine field</td></tr>
+</table>
+
+<pre><code><span class="tok-com">// Inheritance (IS-A)</span>
+<span class="tok-kw">class</span> <span class="tok-typ">Animal</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> { ... }   <span class="tok-com">// Dog IS-A Animal</span>
+
+<span class="tok-com">// Composition (HAS-A)</span>
+<span class="tok-kw">class</span> <span class="tok-typ">Engine</span> { ... }
+<span class="tok-kw">class</span> <span class="tok-typ">Car</span> {
+    Engine engine;            <span class="tok-com">// Car HAS-A Engine</span>
+}
+</code></pre>
+
+<div class="callout callout-exam">
+<p>Design principle: <strong>"Favor composition over inheritance."</strong> Inheritance powerful hai but tightly coupled. Composition flexible hai — runtime par engine badal sakte ho, par Dog ka parent nahi badal sakte. Exams mein "IS-A vs HAS-A" frequently pucha jaata hai.</p>
+</div>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Multilevel inheritance with super</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Demonstrate multilevel inheritance: <code>Person → Employee → Manager</code>. Each has its own field and constructor using <code>super</code>. Show the constructor call order.</p>
+
+<p><strong>Thinking:</strong> Three-level chain. Manager extends Employee extends Person. Har level ka apna field. Constructor chaining se parent constructors pehle call honge.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Person</span> {
+    String name;
+    Person(String name) {
+        <span class="tok-kw">this</span>.name = name;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Person constructor"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Employee</span> <span class="tok-kw">extends</span> <span class="tok-typ">Person</span> {
+    <span class="tok-kw">double</span> salary;
+    Employee(String name, <span class="tok-kw">double</span> salary) {
+        <span class="tok-kw">super</span>(name);
+        <span class="tok-kw">this</span>.salary = salary;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Employee constructor"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Manager</span> <span class="tok-kw">extends</span> <span class="tok-typ">Employee</span> {
+    String dept;
+    Manager(String name, <span class="tok-kw">double</span> salary, String dept) {
+        <span class="tok-kw">super</span>(name, salary);
+        <span class="tok-kw">this</span>.dept = dept;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Manager constructor"</span>);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">MultiDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Manager m = <span class="tok-kw">new</span> Manager(<span class="tok-str">"Rahul"</span>, <span class="tok-num">50000</span>, <span class="tok-str">"Sales"</span>);
+        System.out.<span class="tok-fn">println</span>(m.name + <span class="tok-str">", "</span> + m.salary + <span class="tok-str">", "</span> + m.dept);
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>Person(String name) → sets name.
+Employee(String name, double salary)
+  → super(name) calls Person(name).
+  → sets salary.
+Manager(String name, double salary, String dept)
+  → super(name, salary) calls Employee(name, salary).
+  → sets dept.
+
+new Manager("Rahul", 50000, "Sales")
+→ Manager constructor: super("Rahul",50000) → Employee constructor:
+   super("Rahul") → Person constructor → "Person constructor" print,
+   name="Rahul". Back to Employee → salary=50000, "Employee constructor"
+   print. Back to Manager → dept="Sales", "Manager constructor" print.
+
+m.name → "Rahul" (from Person, inherited).
+m.salary → 50000.0 (from Employee, inherited).
+m.dept → "Sales" (Manager's own).
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Person constructor
+Employee constructor
+Manager constructor
+Rahul, 50000.0, Sales
+</code></pre>
+
+<p><strong>Why It Works:</strong> Constructor chaining top-down: parent pehle initialize, phir child. Fields inherit hote hain chain ke through, so Manager object mein name, salary, dept sab available.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>11.9 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is inheritance? Why use it?</p>
+<p><span class="level-tag level-1">Level 1</span> Which keyword is used for inheritance?</p>
+<p><span class="level-tag level-2">Level 2</span> Explain <code>super</code> keyword with two uses.</p>
+<p><span class="level-tag level-2">Level 2</span> What is the order of constructor execution in inheritance?</p>
+<p><span class="level-tag level-2">Level 2</span> Why does Java not support multiple inheritance through classes?</p>
+<p><span class="level-tag level-2">Level 2</span> Explain IS-A vs HAS-A relationship.</p>
+<p><span class="level-tag level-3">Level 3</span> Create a multilevel inheritance: <code>Vehicle → Car → SportsCar</code> with fields and constructors.</p>
+<p><span class="level-tag level-3">Level 3</span> Demonstrate hierarchical inheritance with <code>Shape → Circle, Rectangle</code>.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain the diamond problem. How do interfaces solve it?</p>
+<p><span class="level-tag level-5">Level 5</span> What happens if a parent has only a parameterized constructor and the child doesn't call <code>super(...)</code>? Explain with code and error.</p>
+
+<!-- EXAM -->
+<h3>11.10 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Inheritance:</strong> Mechanism by which a class acquires members of another class.</li>
+<li><strong>Superclass:</strong> The parent class whose members are inherited.</li>
+<li><strong>Subclass:</strong> The child class that inherits.</li>
+<li><strong>super:</strong> Reference to the parent class portion of the current object.</li>
+<li><strong>Diamond problem:</strong> Ambiguity arising from multiple inheritance.</li>
+<li><strong>IS-A:</strong> Inheritance relationship; <strong>HAS-A:</strong> composition relationship.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is inheritance? Explain with example.</li>
+<li>Explain types of inheritance. Which are supported by Java?</li>
+<li>Why doesn't Java support multiple inheritance through classes?</li>
+<li>Explain <code>super</code> keyword with uses.</li>
+<li>Explain constructor execution order in inheritance.</li>
+<li>Differentiate IS-A and HAS-A relationships.</li>
+<li>How do interfaces solve the multiple inheritance problem?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Are constructors inherited?</li>
+<li>What happens if you don't call <code>super()</code> in a child constructor?</li>
+<li>Can a class extend multiple classes?</li>
+<li>Which class is the root of all Java classes?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Inheritance keyword: (a) implements (b) extends (c) inherits (d) super <strong>Ans: (b)</strong></li>
+<li>Constructor execution order: (a) child then parent (b) parent then child (c) random (d) only child <strong>Ans: (b)</strong></li>
+<li>Java supports multiple inheritance via: (a) classes (b) interfaces (c) both (d) neither <strong>Ans: (b)</strong></li>
+<li><code>super</code> refers to: (a) current object (b) parent class part (c) child (d) method <strong>Ans: (b)</strong></li>
+<li>All classes extend: (a) Class (b) Object (c) Super (d) Base <strong>Ans: (b)</strong></li>
+<li>Dog extends Animal is: (a) HAS-A (b) IS-A (c) USES-A (d) none <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Inheritance = child class parent ke members acquire karti hai (<code>extends</code>).</li>
+<li>Purpose: code reuse, extensibility, polymorphism foundation.</li>
+<li><code>super</code> = parent reference; uses: access parent field/method, call parent constructor <code>super(...)</code> (first statement).</li>
+<li>Constructor order: parent first, then child (chaining top-down).</li>
+<li>If no <code>super(...)</code> written, Java inserts implicit <code>super()</code>.</li>
+<li>Types: single, multilevel, hierarchical (supported); multiple (NOT via classes).</li>
+<li>Diamond problem → Java avoids by disallowing class multiple inheritance; interfaces allow multiple type inheritance.</li>
+<li>IS-A (inheritance) vs HAS-A (composition); favor composition over inheritance.</li>
+<li>Har class implicitly <code>Object</code> ko extend karti hai.</li>
+</ul>
+
+</div> <!-- end chapter 11 -->

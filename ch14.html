@@ -1,0 +1,368 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 14: INTERFACES                                            -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch14">
+<h2 class="chapter-title">Chapter 14: Interfaces</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Interface kya hai, kyun exist karta hai, deeply samajh sakte ho.</li>
+<li><code>implements</code>, interface references, multiple interfaces use kar sakte ho.</li>
+<li>Interface vs abstract class ka difference aur when-to-use bata sakte ho.</li>
+<li>Default aur static methods in interfaces (Java 8+) samajh sakte ho.</li>
+<li>Multiple inheritance through interfaces explain kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 11 (inheritance, multiple inheritance limitation), Chapter 13 (abstract classes).</p>
+</div>
+
+<!-- SECTION 14.1: WHAT IS AN INTERFACE -->
+<h3>14.1 What is an Interface?</h3>
+
+<p>Interface ek <strong>pure contract</strong> (specification) hai — yeh batata hai ki "kaunse methods honge" lekin (traditionally) unka implementation nahi deta. Class jo interface ko <code>implements</code> karti hai, wo us contract ko fulfil karti hai (sab methods implement karti hai).</p>
+
+<div class="callout callout-intuition">
+<p>Interface ko ek <strong>"contract" ya "rule book"</strong> ki tarah samjho. Jaise ek building ka safety rule-book batata hai ki har floor mein fire-exit hona chahiye — lekin kaunsa door, kaisa design, wo builder decide karta hai. Similarly, interface batata hai ki implementing class ko kaunse methods provide karne hain, lekin implementation class khud likhti hai.</p>
+<p>Real example: <code>Comparable</code> interface — agar tumhari class <code>Comparable</code> implement karti hai, to tum contract dete ho ki <code>compareTo()</code> method provide karoge. Phir Java ke sorting tools (<code>Collections.sort</code>) tumhari objects ko sort kar sakte hain — kyunki contract guarantee hai.</p>
+</div>
+
+<h4>14.1.1 Why Interfaces Exist</h4>
+<ul>
+<li><strong>Contract / specification:</strong> "what" without "how".</li>
+<li><strong>Multiple inheritance of type:</strong> ek class multiple interfaces implement kar sakti hai (classes se nahi, diamond problem).</li>
+<li><strong>Loose coupling:</strong> code interface par depend kare, implementation par nahi — easily swap implementations.</li>
+<li><strong>Polymorphism:</strong> interface reference se different implementations handle karo.</li>
+<li><strong>Standardization:</strong> sab classes ek common protocol follow kare.</li>
+</ul>
+
+<!-- SECTION 14.2: SYNTAX -->
+<h3>14.2 Interface Syntax</h3>
+
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">InterfaceName</span> {
+    <span class="tok-com">// method signatures (implicitly public abstract)</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">methodName</span>(<span class="tok-kw">params</span>);
+
+    <span class="tok-com">// constants (implicitly public static final)</span>
+    <span class="tok-kw">int</span> CONSTANT = <span class="tok-num">10</span>;
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">ClassName</span> <span class="tok-kw">implements</span> <span class="tok-typ">InterfaceName</span> {
+    <span class="tok-com">// must implement all methods</span>
+    <span class="tok-kw">public void</span> <span class="tok-fn">methodName</span>(<span class="tok-kw">params</span>) { ... }
+}
+</code></pre>
+
+<h4>14.2.1 Traditional Rules (pre-Java 8)</h4>
+<ul>
+<li>Interface ke methods implicitly <code>public abstract</code> hote (no body).</li>
+<li>Interface ke fields implicitly <code>public static final</code> (constants) hote.</li>
+<li>Interface ka khud koi object nahi banta.</li>
+<li>Implementing class ko <em>sab</em> methods implement karne padte.</li>
+</ul>
+
+<h4>14.2.2 Example</h4>
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">Drawable</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">draw</span>();          <span class="tok-com">// implicitly public abstract</span>
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Circle</span> <span class="tok-kw">implements</span> <span class="tok-typ">Drawable</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">draw</span>() {        <span class="tok-com">// must be public (widen from default)</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Drawing Circle"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Square</span> <span class="tok-kw">implements</span> <span class="tok-typ">Drawable</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">draw</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Drawing Square"</span>);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">InterfaceDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Drawable[] items = { <span class="tok-kw">new</span> Circle(), <span class="tok-kw">new</span> Square() };
+        <span class="tok-kw">for</span> (Drawable d : items) {
+            d.<span class="tok-fn">draw</span>();    <span class="tok-com">// polymorphism via interface</span>
+        }
+    }
+}
+</code></pre>
+
+<h4>14.2.3 Line-by-Line Explanation</h4>
+<pre><code>interface Drawable { void draw(); }
+→ Interface Drawable. draw() implicitly public abstract (no body).
+
+class Circle implements Drawable
+→ Circle Drawable contract fulfil karta hai.
+
+public void draw() { ... }
+→ MUST be public (interface methods are public; implementing class
+  can't narrow access). If you omit public → compile error.
+
+Drawable[] items = { new Circle(), new Square() }
+→ Interface reference array, different implementing objects (upcasting).
+
+for (Drawable d : items) d.draw()
+→ d.draw() — compile: Drawable has draw() → OK.
+→ Runtime: actual object's draw() → Circle/Square version.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Drawing Circle
+Drawing Square
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>Bahut common error: implementing method ko <code>public</code> lagana bhul jaana. Interface methods implicitly <code>public</code> hote, aur overriding method access narrow nahi kar sakta. Default (package-private) se public tak allowed, par public ko default nahi. <code>void draw()</code> (default) → error. <code>public void draw()</code> → sahi.</p>
+</div>
+
+<!-- SECTION 14.3: MULTIPLE INTERFACES -->
+<h3>14.3 Multiple Interfaces</h3>
+
+<p>Ek class multiple interfaces implement kar sakti hai — yahi Java ka multiple inheritance (of type) hai. No diamond problem kyunki interfaces traditionally implementation nahi dete.</p>
+
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">Flyable</span> { <span class="tok-kw">void</span> <span class="tok-fn">fly</span>(); }
+<span class="tok-kw">interface</span> <span class="tok-typ">Swimmable</span> { <span class="tok-kw">void</span> <span class="tok-fn">swim</span>(); }
+
+<span class="tok-kw">class</span> <span class="tok-typ">Duck</span> <span class="tok-kw">implements</span> <span class="tok-typ">Flyable</span>, <span class="tok-typ">Swimmable</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">fly</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Duck flying"</span>); }
+    <span class="tok-kw">public void</span> <span class="tok-fn">swim</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Duck swimming"</span>); }
+}
+</code></pre>
+<p>Duck ko dono interfaces ke saare methods implement karne padte.</p>
+
+<h4>14.3.1 Interface Extending Interface</h4>
+<p>Ek interface doosre interface ko <code>extends</code> kar sakta hai (inherit contracts).</p>
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">A</span> { <span class="tok-kw">void</span> <span class="tok-fn">a</span>(); }
+<span class="tok-kw">interface</span> <span class="tok-typ">B</span> <span class="tok-kw">extends</span> <span class="tok-typ">A</span> { <span class="tok-kw">void</span> <span class="tok-fn">b</span>(); }   <span class="tok-com">// B has a() + b()</span>
+
+<span class="tok-kw">class</span> <span class="tok-typ">C</span> <span class="tok-kw">implements</span> <span class="tok-typ">B</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">a</span>() { ... }   <span class="tok-com">// must implement both</span>
+    <span class="tok-kw">public void</span> <span class="tok-fn">b</span>() { ... }
+}
+</code></pre>
+
+<p>Interface ek se zyada interface ko bhi extend kar sakta hai (multiple inheritance of interfaces allowed):</p>
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">C</span> <span class="tok-kw">extends</span> <span class="tok-typ">A</span>, <span class="tok-typ">B</span> { ... }
+</code></pre>
+
+<!-- SECTION 14.4: INTERFACE REFERENCES -->
+<h3>14.4 Interface References (Polymorphism)</h3>
+<p>Interface type ka reference bana sakte ho jo implementing class object ko point kare.</p>
+<pre><code>Drawable d = <span class="tok-kw">new</span> Circle();
+d.<span class="tok-fn">draw</span>();   <span class="tok-com">// Circle's draw</span>
+</code></pre>
+<p>Benefit: code interface par depend karta hai, implementation par nahi. Naya <code>Triangle implements Drawable</code> banao, to purana code (jo <code>Drawable</code> use karta) bina change chalega.</p>
+
+<!-- SECTION 14.5: INTERFACE VS ABSTRACT CLASS -->
+<h3>14.5 Interface vs Abstract Class — The Big Comparison</h3>
+
+<p>Yeh exam ka favourite question hai. Table yaad rakho.</p>
+
+<table>
+<tr><th>Aspect</th><th>Interface</th><th>Abstract Class</th></tr>
+<tr><td>Purpose</td><td>Contract / specification</td><td>Base with partial implementation</td></tr>
+<tr><td>Keyword</td><td><code>interface</code> / <code>implements</code></td><td><code>abstract class</code> / <code>extends</code></td></tr>
+<tr><td>Multiple inheritance</td><td>Yes (implement many)</td><td>No (extend one)</td></tr>
+<tr><td>Methods (traditional)</td><td>All public abstract (no body)</td><td>Mix of abstract + concrete</td></tr>
+<tr><td>Fields</td><td>Only public static final constants</td><td>Any fields (instance, static)</td></tr>
+<tr><td>Constructors</td><td>No</td><td>Yes</td></tr>
+<tr><td>Access modifiers (methods)</td><td>Implicitly public</td><td>Any (public, protected, private)</td></tr>
+<tr><td>State</td><td>No state (no instance fields)</td><td>Can have state</td></tr>
+<tr><td>Version</td><td>Default/static methods since Java 8</td><td>Always</td></tr>
+<tr><td>When to use</td><td>Define capability across unrelated classes</td><td>Share code among related classes</td></tr>
+</table>
+
+<div class="callout callout-exam">
+<p>Rule of thumb: <strong>Interface</strong> use when unrelated classes ek common capability share karengi (jaise <code>Flyable</code> — Bird aur Aeroplane dono fly karte, lekin unrelated). <strong>Abstract class</strong> use when related classes share common code aur state (jaise <code>Animal</code> base with shared <code>eat()</code>).</p>
+</div>
+
+<!-- SECTION 14.6: DEFAULT METHODS -->
+<h3>14.6 Default Methods (Java 8+)</h3>
+
+<p>Java 8 se interfaces mein <strong>default methods</strong> allowed hain — methods with a body, marked <code>default</code>. Yeh ek default implementation dete hain jo implementing class override kar sakti hai (ya nahi).</p>
+
+<h4>14.6.1 Why Default Methods?</h4>
+<div class="callout callout-intuition">
+<p>Problem: maan lo <code>Drawable</code> interface bahut saare classes implement kar rahe hain. Ab tumhe ek naya method <code>draw3D()</code> add karna hai. Agar tum interface mein sirf <code>void draw3D();</code> likhoge (abstract), to <em>sab</em> implementing classes compile error dengi — unhe bhi implement karna padega! Yeh painful hai, especially standard library ke liye.</p>
+<p>Solution: <code>default</code> method — ek default implementation do. Existing classes ko break nahi karta; woh default use karte hain, ya override karte hain.</p>
+</div>
+
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">Drawable</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">draw</span>();                       <span class="tok-com">// abstract</span>
+
+    <span class="tok-kw">default void</span> <span class="tok-fn">draw3D</span>() {           <span class="tok-com">// default implementation</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Default 3D drawing"</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Circle</span> <span class="tok-kw">implements</span> <span class="tok-typ">Drawable</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">draw</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Circle"</span>); }
+    <span class="tok-com">// draw3D() not overridden → uses default</span>
+}
+</code></pre>
+
+<h4>14.6.2 Diamond Problem with Default Methods</h4>
+<p>Agar do interfaces same default method dete hain aur class dono implement karti hai, to ambiguity → <strong>class must override</strong> that method to resolve.</p>
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">A</span> { <span class="tok-kw">default void</span> <span class="tok-fn">hello</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"A"</span>); } }
+<span class="tok-kw">interface</span> <span class="tok-typ">B</span> { <span class="tok-kw">default void</span> <span class="tok-fn">hello</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"B"</span>); } }
+
+<span class="tok-kw">class</span> <span class="tok-typ">C</span> <span class="tok-kw">implements</span> <span class="tok-typ">A</span>, <span class="tok-typ">B</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">hello</span>() {           <span class="tok-com">// MUST override to resolve</span>
+        A.<span class="tok-kw">super</span>.<span class="tok-fn">hello</span>();          <span class="tok-com">// optionally call A's</span>
+    }
+}
+</code></pre>
+
+<h4>14.6.3 Static Methods in Interfaces</h4>
+<p>Java 8+ se interfaces mein static methods (with body) bhi allowed hain. Utility methods ke liye.</p>
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">MathUtil</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">square</span>(<span class="tok-kw">int</span> x) { <span class="tok-kw">return</span> x * x; }
+}
+<span class="tok-kw">int</span> r = MathUtil.<span class="tok-fn">square</span>(<span class="tok-num">5</span>);   <span class="tok-com">// 25</span>
+</code></pre>
+
+<!-- SECTION 14.7: PRACTICAL USE CASES -->
+<h3>14.7 Practical Use Cases of Interfaces</h3>
+<ul>
+<li><strong>Standard Java interfaces:</strong> <code>Comparable</code> (sorting), <code>Runnable</code> (threads), <code>Iterable</code>/<code>Iterator</code> (loops), <code>Comparator</code> (custom sorting), <code>Serializable</code> (marker interface).</li>
+<li><strong>Strategy pattern:</strong> behavior ko interface se inject karo.</li>
+<li><strong>Dependency injection:</strong> Spring mein <code>AuthService</code> interface, different implementations inject hote.</li>
+<li><strong>APIs / libraries:</strong> public interface stable rakho, implementation change karo.</li>
+<li><strong>Collections:</strong> <code>List</code>, <code>Set</code>, <code>Map</code> interfaces, multiple implementations (<code>ArrayList</code>, <code>LinkedList</code>).</li>
+</ul>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Multiple interfaces with default method</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Create interfaces <code>Printer</code> (method <code>print()</code>, default <code>greet()</code>) and <code>Scanner</code> (method <code>scan()</code>). Class <code>MultiFunctionDevice</code> implements both. Demonstrate.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">Printer</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">print</span>(String doc);
+
+    <span class="tok-kw">default void</span> <span class="tok-fn">greet</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Printer ready"</span>);
+    }
+}
+
+<span class="tok-kw">interface</span> <span class="tok-typ">Scanner</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">scan</span>(String doc);
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">MultiFunctionDevice</span> <span class="tok-kw">implements</span> <span class="tok-typ">Printer</span>, <span class="tok-typ">Scanner</span> {
+    <span class="tok-kw">public void</span> <span class="tok-fn">print</span>(String doc) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Printing: "</span> + doc);
+    }
+
+    <span class="tok-kw">public void</span> <span class="tok-fn">scan</span>(String doc) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Scanning: "</span> + doc);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">MFDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        MultiFunctionDevice mfd = <span class="tok-kw">new</span> MultiFunctionDevice();
+        mfd.<span class="tok-fn">greet</span>();              <span class="tok-com">// default from Printer</span>
+        mfd.<span class="tok-fn">print</span>(<span class="tok-str">"report.pdf"</span>);
+        mfd.<span class="tok-fn">scan</span>(<span class="tok-str">"photo.jpg"</span>);
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>interface Printer
+→ print(String) abstract.
+→ default greet() — has body, default impl.
+
+interface Scanner
+→ scan(String) abstract.
+
+class MultiFunctionDevice implements Printer, Scanner
+→ Multiple interfaces. Must implement print() AND scan() (both abstract).
+→ greet() not overridden → uses Printer's default.
+
+mfd.greet() → "Printer ready" (default).
+mfd.print("report.pdf") → "Printing: report.pdf".
+mfd.scan("photo.jpg") → "Scanning: photo.jpg".
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Printer ready
+Printing: report.pdf
+Scanning: photo.jpg
+</code></pre>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>14.8 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is an interface? Why use it?</p>
+<p><span class="level-tag level-1">Level 1</span> Which keyword implements an interface?</p>
+<p><span class="level-tag level-2">Level 2</span> Differentiate interface and abstract class (table).</p>
+<p><span class="level-tag level-2">Level 2</span> Can a class implement multiple interfaces?</p>
+<p><span class="level-tag level-2">Level 2</span> What are default methods? Why introduced?</p>
+<p><span class="level-tag level-3">Level 3</span> Create <code>Flyable</code>, <code>Swimmable</code> interfaces; <code>Duck</code> implements both.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain the diamond problem with default methods and how to resolve.</p>
+<p><span class="level-tag level-5">Level 5</span> When would you choose interface over abstract class? Give a real design example.</p>
+
+<!-- EXAM -->
+<h3>14.9 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Interface:</strong> A pure contract specifying method signatures (and constants) that implementing classes must fulfill.</li>
+<li><code>implements</code>: Keyword to implement an interface.</li>
+<li><strong>Default method:</strong> A method with body in an interface, marked <code>default</code> (Java 8+).</li>
+<li><strong>Marker interface:</strong> An empty interface used to "mark" a class (e.g. <code>Serializable</code>).</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is an interface? Why are interfaces used?</li>
+<li>Differentiate interface and abstract class.</li>
+<li>How does Java achieve multiple inheritance? Explain.</li>
+<li>What are default methods? Why were they introduced?</li>
+<li>Explain interface extending interface.</li>
+<li>Give practical use cases of interfaces.</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can an interface have constructors?</li>
+<li>Can an interface have instance fields?</li>
+<li>What happens if implementing class doesn't implement a method?</li>
+<li>What is a marker interface? Example?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Interface fields are implicitly: (a) private (b) public static final (c) default (d) protected <strong>Ans: (b)</strong></li>
+<li>A class can implement: (a) one interface (b) multiple interfaces (c) none (d) only abstract <strong>Ans: (b)</strong></li>
+<li>Interface methods are implicitly: (a) private (b) public abstract (c) static (d) final <strong>Ans: (b)</strong></li>
+<li>Default methods introduced in: (a) Java 5 (b) Java 8 (c) Java 11 (d) Java 17 <strong>Ans: (b)</strong></li>
+<li>Interfaces can have constructors: (a) yes (b) no (c) sometimes (d) only default <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Interface = pure contract (what, not how); <code>implements</code> se fulfil.</li>
+<li>Traditional: methods public abstract (no body); fields public static final.</li>
+<li>Multiple interfaces implement kar sakte → Java's multiple inheritance of type (no diamond).</li>
+<li>Interface references → polymorphism, loose coupling.</li>
+<li>Interface vs abstract class: contract vs partial implementation; no state vs state; multiple vs single.</li>
+<li>Default methods (Java 8+): default impl, don't break existing classes.</li>
+<li>Diamond with default methods → class must override.</li>
+<li>Static methods in interfaces (Java 8+) for utilities.</li>
+<li>Use interface for capability across unrelated classes; abstract class for shared code among related.</li>
+</ul>
+
+</div> <!-- end chapter 14 -->

@@ -1,0 +1,280 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 17: PACKAGES                                              -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch17">
+<h2 class="chapter-title">Chapter 17: Packages</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Package kya hai, kyun chahiye, samajh sakte ho.</li>
+<li>Apne packages create aur import kar sakte ho.</li>
+<li>Folder/package relationships visualize kar sakte ho.</li>
+<li>Standard Java packages (java.lang, java.util, etc.) identify kar sakte ho.</li>
+<li>Access control across packages samajh sakte ho (links Chapter 16).</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 16 (access modifiers — protected/default ka concept).</p>
+</div>
+
+<!-- SECTION 17.1: WHAT IS A PACKAGE -->
+<h3>17.1 What is a Package?</h3>
+
+<p>Package Java mein <strong>related classes aur interfaces ka collection</strong> hai — ek namespace jisme classes grouped hoti hain. Conceptually yeh computer filesystem mein ek <strong>folder/directory</strong> jaisa hai. Ek package ke andar ki classes ek dusre se related hote (jaise <code>java.util</code> mein utility classes).</p>
+
+<div class="callout callout-intuition">
+<p>Package ko ek <strong>library ka shelf</strong> ya <strong>folder</strong> ki tarah samjho. Jaise tumhare computer mein "College" folder ke andar "Notes", "Assignments", "Results" subfolders hote hain — organized. Similarly, Java mein <code>com.company.project</code> package structure code ko organize karta hai. Bina packages ke, sab classes ek flat namespace mein hote — naming conflicts aur chaos.</p>
+</div>
+
+<h4>17.1.1 Why Packages?</h4>
+<ul>
+<li><strong>Namespace / naming conflict avoidance:</strong> do classes same naam ki ho sakti hain alag packages mein (jaise <code>java.util.Date</code> aur <code>java.sql.Date</code>).</li>
+<li><strong>Organization:</strong> related classes saath rakho.</li>
+<li><strong>Access control:</strong> default (package-private) access package ke andar hi work karta hai (Chapter 16).</li>
+<li><strong>Reusability &amp; distribution:</strong> package ek JAR mein bundle kar sakte ho.</li>
+<li><strong>Security:</strong> package-level encapsulation.</li>
+</ul>
+
+<!-- SECTION 17.2: NAMING CONVENTIONS -->
+<h3>17.2 Package Naming Conventions</h3>
+
+<p>Package names lowercase hote hain. Reverse-DNS convention common hai (company domain reverse):</p>
+<ul>
+<li><code>com.google.gson</code></li>
+<li><code>org.apache.commons</code></li>
+<li><code>in.ac.iitb.cse</code></li>
+</ul>
+<p>Yeh uniqueness guarantee karta hai — domain names unique hote, isliye reverse-DNS packages globally unique.</p>
+
+<!-- SECTION 17.3: CREATING A PACKAGE -->
+<h3>17.3 Creating a Package</h3>
+
+<p>Class ki sabse pehli line mein <code>package</code> keyword likho.</p>
+
+<pre><code><span class="tok-com">// File: mypack/MathUtil.java</span>
+<span class="tok-kw">package</span> mypack;
+
+<span class="tok-kw">public class</span> <span class="tok-typ">MathUtil</span> {
+    <span class="tok-kw">public static int</span> <span class="tok-fn">square</span>(<span class="tok-kw">int</span> x) {
+        <span class="tok-kw">return</span> x * x;
+    }
+}
+</code></pre>
+
+<div class="callout callout-remember">
+<p>Folder structure <strong>package name se match karna chahiye</strong>. Package <code>mypack</code> hai to file <code>mypack/</code> folder mein honi chahiye. Package <code>com.company.util</code> hai to <code>com/company/util/</code> nested folders mein.</p>
+</div>
+
+<!-- SECTION 17.4: IMPORTING -->
+<h3>17.4 Importing Packages</h3>
+
+<p>Dusri class mein package ke classes use karne ke liye <code>import</code> keyword.</p>
+
+<pre><code><span class="tok-com">// File: Test.java (default package or another)</span>
+<span class="tok-kw">import</span> mypack.MathUtil;       <span class="tok-com">// import specific class</span>
+
+<span class="tok-kw">public class</span> <span class="tok-typ">Test</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(MathUtil.<span class="tok-fn">square</span>(<span class="tok-num">5</span>));   <span class="tok-com">// 25</span>
+    }
+}
+</code></pre>
+
+<h4>17.4.1 Import Variations</h4>
+<pre><code><span class="tok-kw">import</span> mypack.MathUtil;          <span class="tok-com">// single class</span>
+<span class="tok-kw">import</span> mypack.*;                 <span class="tok-com">// all classes in mypack (not subpackages!)</span>
+<span class="tok-kw">import static</span> java.lang.Math.*;  <span class="tok-com">// static import (use members without class name)</span>
+</code></pre>
+
+<div class="callout callout-mistake">
+<p><code>import mypack.*;</code> sirf <code>mypack</code> ke direct classes import karta hai — <strong>subpackages nahi</strong>. <code>mypack.util</code> ke liye alag se <code>import mypack.util.*;</code> chahiye.</p>
+</div>
+
+<h4>17.4.2 Fully-Qualified Name (no import)</h4>
+<p>Bina import ke, poora naam likho:</p>
+<pre><code>System.out.<span class="tok-fn">println</span>(mypack.MathUtil.<span class="tok-fn">square</span>(<span class="tok-num">5</span>));
+</code></pre>
+<p>Useful jab do packages mein same naam ki class ho (conflict resolve).</p>
+
+<!-- SECTION 17.5: FOLDER STRUCTURE -->
+<h3>17.5 Folder / Package Relationship</h3>
+
+<div class="diagram">
+   src/
+   ├── mypack/
+   │   ├── MathUtil.java      package mypack;
+   │   └── StringHelper.java  package mypack;
+   └── test/
+       └── Test.java          package test;  (imports mypack.MathUtil)
+</div>
+<div class="diagram-caption">Figure 17.1 — Folder structure mirrors package names</div>
+
+<!-- SECTION 17.6: COMPILING & RUNNING -->
+<h3>17.6 Compiling &amp; Running Packaged Code</h3>
+
+<p>Package wali class compile aur run karne ka tareeka thoda alag hai. Root directory se:</p>
+
+<pre><code><span class="tok-com"># Compile (from src):</span>
+javac -d . mypack/MathUtil.java
+
+<span class="tok-com"># -d . tells compiler to put .class files into folder structure based on package</span>
+<span class="tok-com"># creates ./mypack/MathUtil.class</span>
+
+<span class="tok-com"># Run (from src):</span>
+java test.Test        <span class="tok-com"># fully-qualified class name</span>
+</code></pre>
+
+<div class="callout callout-hood">
+<p><code>-d .</code> option compiler ko batata hai ki compiled <code>.class</code> files ko package structure ke according directories mein rakho. Bina iske, sab <code>.class</code> files current folder mein aa jaate aur runtime par JVM unhe nahi dhundh pata.</p>
+</div>
+
+<!-- SECTION 17.7: STANDARD PACKAGES -->
+<h3>17.7 Standard Java Packages</h3>
+<table>
+<tr><th>Package</th><th>Purpose</th></tr>
+<tr><td><code>java.lang</code></td><td>Core language classes — <code>String</code>, <code>System</code>, <code>Math</code>, <code>Object</code>, <code>Thread</code>, exceptions. Auto-imported.</td></tr>
+<tr><td><code>java.util</code></td><td>Collections (<code>List</code>, <code>Map</code>, <code>Set</code>), dates, random, scanners.</td></tr>
+<tr><td><code>java.io</code></td><td>Input/output streams, files.</td></tr>
+<tr><td><code>java.nio</code></td><td>New I/O, channels, buffers.</td></tr>
+<tr><td><code>java.net</code></td><td>Networking — sockets, URLs.</td></tr>
+<tr><td><code>java.math</code></td><td><code>BigInteger</code>, <code>BigDecimal</code>.</td></tr>
+<tr><td><code>java.sql</code></td><td>JDBC database access.</td></tr>
+<tr><td><code>java.time</code></td><td>Modern date/time API (Java 8+).</td></tr>
+</table>
+
+<div class="callout callout-remember">
+<p><code>java.lang</code> package <strong>automatically imported</strong> hota hai har Java program mein. Isliye <code>String</code>, <code>System</code>, etc. bina import ke use ho paate. Baaki packages explicitly import karne padte.</p>
+</div>
+
+<!-- SECTION 17.8: ACCESS ACROSS PACKAGES -->
+<h3>17.8 Access Control Across Packages</h3>
+
+<p>Yeh Chapter 16 ka extension hai. Recap with package context:</p>
+<ul>
+<li><code>private</code>: sirf same class.</li>
+<li><strong>default</strong>: sirf same package. Dusre package se nahi (chahe subclass ho).</li>
+<li><code>protected</code>: same package + subclasses in <em>any</em> package.</li>
+<li><code>public</code>: any package.</li>
+</ul>
+
+<p>Dusre package se use karne ke liye class <code>public</code> honi chahiye <em>and</em> member bhi <code>public</code> (ya <code>protected</code> agar subclass).</p>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Create and use a package</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Create a package <code>geometry</code> with a class <code>Circle</code> (method <code>area(radius)</code>). Use it from a class in the default package.</p>
+
+<p><strong>Thinking:</strong> <code>geometry</code> folder mein <code>Circle.java</code> with <code>package geometry;</code>. <code>Circle</code> aur <code>area</code> dono <code>public</code> (default package se use karne ke liye). Test class <code>import geometry.Circle;</code>.</p>
+
+<p><strong>Code — geometry/Circle.java:</strong></p>
+<pre><code><span class="tok-kw">package</span> geometry;
+
+<span class="tok-kw">public class</span> <span class="tok-typ">Circle</span> {
+    <span class="tok-kw">public static double</span> <span class="tok-fn">area</span>(<span class="tok-kw">double</span> radius) {
+        <span class="tok-kw">return</span> Math.PI * radius * radius;
+    }
+}
+</code></pre>
+
+<p><strong>Code — Test.java (default package):</strong></p>
+<pre><code><span class="tok-kw">import</span> geometry.Circle;
+
+<span class="tok-kw">public class</span> <span class="tok-typ">Test</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Area: "</span> + Circle.<span class="tok-fn">area</span>(<span class="tok-num">5</span>));
+    }
+}
+</code></pre>
+
+<p><strong>Compilation &amp; Run:</strong></p>
+<pre><code>mkdir geometry
+<span class="tok-com"># save geometry/Circle.java</span>
+javac -d . geometry/Circle.java
+javac Test.java
+java Test
+</code></pre>
+
+<p><strong>Output:</strong> <code>Area: 78.53981633974483</code></p>
+
+<p><strong>Why It Works:</strong> <code>Circle</code> aur <code>area</code> dono <code>public</code> — dusre package se accessible. <code>import geometry.Circle;</code> se class name available. Package folder structure (<code>geometry/</code>) JVM ko compiled class dhundhne mein help karta hai.</p>
+
+<p><strong>Common Mistakes:</strong></p>
+<ul>
+<li>Class ya method <code>public</code> nahi lagaya → dusre package se access nahi milega.</li>
+<li>Folder structure package name se match nahi kiya → runtime <code>NoClassDefFoundError</code>.</li>
+<li><code>-d</code> option bina compile kiya → class files wrong location par.</li>
+</ul>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>17.9 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is a package? Why use it?</p>
+<p><span class="level-tag level-1">Level 1</span> Which package is auto-imported?</p>
+<p><span class="level-tag level-2">Level 2</span> Explain naming convention for packages.</p>
+<p><span class="level-tag level-2">Level 2</span> Difference between <code>import x.*</code> and <code>import x.Y</code>.</p>
+<p><span class="level-tag level-2">Level 2</span> Does <code>import x.*</code> import subpackages?</p>
+<p><span class="level-tag level-3">Level 3</span> Create a package <code>maths</code> with a class <code>Operations</code> (add, multiply) and use it from another class.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain how access modifiers work across packages.</p>
+<p><span class="level-tag level-5">Level 5</span> Two classes named <code>Date</code> exist in <code>java.util</code> and <code>java.sql</code>. How do you use both in the same file?</p>
+
+<!-- EXAM -->
+<h3>17.10 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Package:</strong> A namespace that groups related classes and interfaces.</li>
+<li><strong>Import:</strong> Statement to bring a class/package into scope.</li>
+<li><strong>Fully-qualified name:</strong> Full name including package (e.g. <code>java.util.List</code>).</li>
+<li><strong>Default package:</strong> No package declared; classes in same folder.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is a package? Why are packages used?</li>
+<li>How do you create a package?</li>
+<li>Explain package naming conventions.</li>
+<li>How do you import classes from another package?</li>
+<li>List common standard Java packages.</li>
+<li>Explain access control across packages.</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Is <code>java.lang</code> auto-imported?</li>
+<li>What does <code>-d</code> flag do in <code>javac</code>?</li>
+<li>Can two classes in different packages have the same name?</li>
+<li>Does <code>import x.*</code> import subpackages?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Auto-imported package: (a) java.util (b) java.io (c) java.lang (d) java.net <strong>Ans: (c)</strong></li>
+<li>Package statement must be: (a) last line (b) first line (c) anywhere (d) in main <strong>Ans: (b)</strong></li>
+<li><code>import x.*</code> imports: (a) all classes + subpackages (b) only direct classes (c) nothing (d) one class <strong>Ans: (b)</strong></li>
+<li>Default access is visible in: (a) all packages (b) same package (c) subclasses (d) same class <strong>Ans: (b)</strong></li>
+<li>Package names should be: (a) uppercase (b) lowercase (c) mixed (d) any <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Package = namespace grouping related classes; like a folder.</li>
+<li>Benefits: namespace, organization, access control, distribution.</li>
+<li>Create: <code>package name;</code> first line; folder structure must match.</li>
+<li>Import: <code>import pkg.Class;</code> or <code>import pkg.*;</code> (subpackages not included).</li>
+<li><code>java.lang</code> auto-imported; others need explicit import.</li>
+<li>Fully-qualified name alternative: <code>pkg.Class</code> inline.</li>
+<li>Naming: reverse-DNS, lowercase (e.g., <code>com.company.proj</code>).</li>
+<li>Cross-package access: class + member both <code>public</code> (or <code>protected</code> for subclasses).</li>
+<li>Compile with <code>-d</code> to maintain folder structure.</li>
+</ul>
+
+</div> <!-- end chapter 17 -->

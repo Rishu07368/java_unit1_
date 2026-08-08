@@ -1,0 +1,662 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 1: INTRODUCTION TO JAVA & ARCHITECTURE                    -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch1">
+<h2 class="chapter-title">Chapter 1: Introduction to Java &amp; Architecture</h2>
+
+<!-- LEARNING OBJECTIVES -->
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Java ke history aur uske main features explain kar sakte ho.</li>
+<li>JDK, JRE, JVM ke beech ka difference samajh sakte ho.</li>
+<li>Source code se execution tak ka complete path trace kar sakte ho.</li>
+<li>Bytecode kya hai aur kaise kaam karta hai, explain kar sakte ho.</li>
+<li>"Write Once, Run Anywhere" ka actual meaning bata sakte ho.</li>
+<li>Reflection ka basic idea aur use explain kar sakte ho.</li>
+</ul>
+</div>
+
+<!-- PREREQUISITES -->
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Koi programming ka prior experience zaroori nahi hai. Bas itna samajh lo ki computer instructions step-by-step execute karta hai, aur har instruction ek specific kaam karti hai.</p>
+</div>
+
+<!-- SECTION 1.1: WHAT IS JAVA -->
+<h3>1.1 What is Java?</h3>
+
+<p>Java ek high-level, object-oriented, platform-independent programming language hai. Isko Sun Microsystems ke <strong>James Gosling</strong> aur unki team ne 1995 mein develop kiya tha (baad mein Sun Microsystems ko Oracle ne acquire kar liya).</p>
+
+<p>Java ka design ek main philosophy par based hai:</p>
+
+<div class="callout callout-intuition">
+<p>Java ko aise banaya gaya ki programmer ko <strong>"low-level system ki tension"</strong> na leni pade. C/C++ mein memory manually manage karni padti thi (pointers, malloc/free), jisse bahut errors aate the. Java ne ye sab automatically handle kar diya — garbage collector memory free karta hai, pointers hata diye gaye, aur safety checks add kiye gaye.</p>
+</div>
+
+<p>Java ka original slogan tha: <em>"Write Once, Run Anywhere"</em> (WORA). Iska matlab — ek baar Java program likho, aur wo kisi bhi operating system par chalega jisme JVM available ho, chahe wo Windows ho, Linux, ya Mac. Yeh Java ka sabse powerful feature hai, jisko hum detail mein samjhenge.</p>
+
+<!-- SECTION 1.2: FEATURES OF JAVA -->
+<h3>1.2 Features of Java</h3>
+
+<p>Java ke features ko samajhna important hai kyunki university exams mein ye question bahut aata hai: <em>"Explain the features of Java."</em> Chalo ek-ek karke samajhte hain.</p>
+
+<h4>1.2.1 Simple (Saadhaaran / Easy to Learn)</h4>
+<p>Java simple hai isliye ki iski syntax C/C++ jaisi hai, lekin C/C++ ke complex parts hata diye gaye. Jaise:</p>
+<ul>
+<li><code>goto</code> statement remove kar diya (confusing flow banata tha).</li>
+<li>Pointers hata diye (security aur safety ke liye).</li>
+<li>Multiple inheritance classes ke through nahi diya (complexity hatane ke liye).</li>
+<li>Operator overloading nahi diya (code confuse kar sakta hai).</li>
+</ul>
+
+<div class="callout callout-hood">
+<p>Agar tum C++ jaante ho, to Java seekhna bahut easy hai. Lekin agar nahi jaante, to bhi koi baat nahi — Java ki syntax intuitive hai aur beginner ke liye design ki gayi hai.</p>
+</div>
+
+<h4>1.2.2 Object-Oriented</h4>
+<p>Java mein <strong>sab kuch object ke around organised hai</strong>. Java mein stand-alone functions bhi nahi hote (C++ ki tarah) — har function kisi class ke andar hona chahiye. Java ke six core OOP concepts hain jo hum Chapter 2 mein detail mein padhenge:</p>
+<ul>
+<li>Class &amp; Object</li>
+<li>Encapsulation</li>
+<li>Abstraction</li>
+<li>Inheritance</li>
+<li>Polymorphism</li>
+</ul>
+
+<h4>1.2.3 Platform-Independent</h4>
+<p>Yeh Java ka sabse famous feature hai. Platform independence ka matlab: compiled Java program kisi bhi OS par chalta hai.</p>
+
+<div class="callout callout-intuition">
+<p><strong>C/C++ mein kya hota hai?</strong> C++ ka compiler source code ko directly <em>machine code</em> mein convert karta hai. Lekin har OS ka machine code alag hota hai. Isliye Windows par compiled C++ program Linux par nahi chalega. Tumhe Linux ke liye separately compile karna padega.</p>
+<p><strong>Java mein kya hota hai?</strong> Java compiler source code ko machine code mein nahi, balki ek intermediate form mein convert karta hai jise <strong>bytecode</strong> kehte hain. Yeh bytecode OS-neutral hai. Phir har OS ke liye ek alag <strong>JVM (Java Virtual Machine)</strong> hota hai jo us bytecode ko us OS ke machine code mein translate karke chalata hai. Isliye ek hi bytecode sab jagah chalti hai.</p>
+</div>
+
+<h4>1.2.4 Secured</h4>
+<p>Java security ke liye design kiya gaya hai. Iske karan:</p>
+<ul>
+<li>Pointers nahi hote — direct memory access nahi milta.</li>
+<li>Bytecode verifier bytecode ko check karta hai ki wo malicious to nahi.</li>
+<li>Sandbox model — untrusted code (jaise applets) restricted environment mein chalta tha.</li>
+<li>Access modifiers (<code>private</code>, <code>protected</code>) se data protect hota hai.</li>
+</ul>
+
+<h4>1.2.5 Robust (Strong / Reliable)</h4>
+<p>Java ko robust kehte hain kyunki:</p>
+<ul>
+<li><strong>Automatic garbage collection:</strong> programmer ko memory manually free nahi karni padti.</li>
+<li><strong>Strong type checking:</strong> compile-time aur runtime dono par errors catch hote hain.</li>
+<li><strong>Exception handling:</strong> errors ko gracefully handle kiya ja sakta hai (Chapter 18).</li>
+<li>No pointers, so no memory corruption issues.</li>
+</ul>
+
+<h4>1.2.6 Architecture-Neutral / Portable</h4>
+<p>Java mein data types ka size fixed hai. Jaise <code>int</code> hamesha 32-bit hota hai, chahe program kisi bhi OS par compile ho. C/C++ mein ye OS par depend karta tha. Isse Java portable banati hai.</p>
+
+<table>
+<tr><th>Data Type</th><th>Size in Java</th><th>Note</th></tr>
+<tr><td><code>int</code></td><td>4 bytes (32 bits)</td><td>Fixed across all platforms</td></tr>
+<tr><td><code>char</code></td><td>2 bytes (16 bits)</td><td>Unicode support</td></tr>
+<tr><td><code>long</code></td><td>8 bytes (64 bits)</td><td>Fixed</td></tr>
+<tr><td><code>double</code></td><td>8 bytes (64 bits)</td><td>Fixed</td></tr>
+</table>
+
+<h4>1.2.7 Multithreaded</h4>
+<p>Java mein ek hi program ke andar multiple threads simultaneously chala sakte ho. Yeh useful hai jab ek saath kai kaam karne hain (jaise server jisme kai clients ka request handle karna ho).</p>
+
+<h4>1.2.8 Distributed</h4>
+<p>Java mein networking aur distributed computing ke liye built-in support hai (RMI, sockets, etc.). Tum easily programs bana sakte ho jo alag-alag machines par chal rahe components se baat karein.</p>
+
+<h4>1.2.9 Dynamic</h4>
+<p>Java programs runtime par classes load kar sakte hain. Yeh feature reflection aur dynamic class loading ke through milta hai. Isliye Java dynamic language hai.</p>
+
+<h4>1.2.10 High Performance</h4>
+<p>Java generally interpreted languages se fast hoti hai kyunki usme <strong>JIT (Just-In-Time) compiler</strong> hota hai. JIT frequently-executed bytecode ko native machine code mein compile kar deta hai, jisse execution speed bahut badh jati hai.</p>
+
+<div class="callout callout-remember">
+<p>Java ek <strong>hybrid</strong> model use karta hai — pehle bytecode compile hoti hai (compilation), phir JVM usko interpret karta hai (interpretation), aur JIT hot bytecode ko native code mein compile karta hai. Isliye Java ko "compile-and-interpret" bhi kehte hain.</p>
+</div>
+
+<h4>1.2.11 Interpreted</h4>
+<p>Java bytecode ko JVM interpret karta hai. Yeh feature platform independence possible banata hai.</p>
+
+<!-- SECTION 1.3: JAVA ARCHITECTURE / COMPILATION & EXECUTION -->
+<h3>1.3 Java Architecture — From Source Code to Execution</h3>
+
+<p>Yeh section bahut important hai. University exam mein frequently pucha jaata hai: <em>"Explain the compilation and execution process of Java."</em> Chalo step-by-step samajhte hain.</p>
+
+<h4>1.3.1 The Complete Flow</h4>
+
+<p>Java program banane se lekar uske chalne tak ka complete path yeh hai:</p>
+
+<div class="diagram">
+Java Source Code (.java file)
+        |
+        |  (1) javac compiler
+        v
+  Bytecode (.class file)   -- platform-independent
+        |
+        |  (2) JVM (class loader loads .class)
+        v
+  Bytecode Verifier (checks safety)
+        |
+        v
+  Interpreter + JIT Compiler
+        |
+        |  (3) translates to native machine code
+        v
+  Operating System + CPU
+        |
+        v
+    Program Output
+</div>
+<div class="diagram-caption">Figure 1.1 — Java compilation and execution pipeline (simplified conceptual model)</div>
+
+<h4>1.3.2 Step-by-Step Explanation</h4>
+
+<p><strong>Step 1: Writing source code.</strong> Programmer Java code ek <code>.java</code> file mein likhta hai. Yeh plain text hai.</p>
+
+<p><strong>Step 2: Compilation with <code>javac</code>.</strong> Tum terminal mein likhte ho:</p>
+<pre><code><span class="tok-com">// Filename must be Hello.java</span>
+<span class="tok-kw">public class</span> <span class="tok-typ">Hello</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hello, World!"</span>);
+    }
+}
+</code></pre>
+
+<pre><code>javac Hello.java
+</code></pre>
+
+<p><code>javac</code> (Java Compiler) source code ko padhta hai, syntax check karta hai, aur agar sab sahi hai to ek <code>.class</code> file banata hai jisme <strong>bytecode</strong> hoti hai. Is <code>.class</code> file ka naam class ke naam par based hota hai, file ke naam par nahi.</p>
+
+<div class="callout callout-mistake">
+<p>Agar tumhari file ka naam <code>Hello.java</code> hai aur usme <code>public class Hello</code> hai, to rule hai ki <strong>public class ka naam aur file ka naam same hona chahiye</strong>. Agar nahi hai to compile error aayega. Non-public classes ke liye ye rule zaroori nahi.</p>
+</div>
+
+<p><strong>Step 3: Bytecode generation.</strong> <code>Hello.class</code> file ban jati hai. Yeh file platform-independent hai — yani isko tum Windows, Linux, ya Mac par le ja sakte ho aur chala sakte ho. Bytecode ek set of instructions hai jo JVM samajhta hai, lekin CPU directly nahi samajhta.</p>
+
+<p><strong>Step 4: Running with <code>java</code>.</strong></p>
+<pre><code>java Hello
+</code></pre>
+<p><code>java</code> command JVM ko start karti hai, jo <code>Hello.class</code> ko load karti hai, verify karti hai, aur execute karti hai.</p>
+
+<p><strong>Step 5: Inside the JVM.</strong></p>
+<ul>
+<li><strong>Class Loader:</strong> <code>.class</code> file ko memory mein load karta hai.</li>
+<li><strong>Bytecode Verifier:</strong> check karta hai ki bytecode safe hai, koi security rule violated nahi ho raha, stack overflow issues nahi hain.</li>
+<li><strong>Execution Engine:</strong> bytecode ko line-by-line interpret karta hai. JIT compiler hot code ko native machine code mein compile karta hai.</li>
+</ul>
+
+<p><strong>Step 6: Output.</strong> Program chalta hai aur output dikhata hai: <code>Hello, World!</code></p>
+
+<div class="callout callout-exam">
+<p>Exam mein jab pucha jaaye "how Java achieves platform independence", to ye answer likho: Java compiler source code ko platform-neutral <strong>bytecode</strong> mein convert karta hai (machine code mein nahi). Har OS ke liye ek alag <strong>JVM</strong> implementation hoti hai jo us bytecode ko us OS ke machine instructions mein translate karti hai. Isliye ek hi <code>.class</code> file har OS par chalti hai.</p>
+</div>
+
+<!-- SECTION 1.4: JDK, JRE, JVM -->
+<h3>1.4 JDK, JRE &amp; JVM — The Three Pillars</h3>
+
+<p>Teen terms bahut confuse karte hain. Inko clearly samajhte hain.</p>
+
+<h4>1.4.1 JVM (Java Virtual Machine)</h4>
+<p>JVM ek <strong>abstract machine</strong> hai jo Java bytecode ko execute karti hai. Yeh ek specification hai — har OS ke liye uska alag implementation hota hai. JVM ka kaam hai:</p>
+<ul>
+<li>Bytecode ko load karna (class loader).</li>
+<li>Bytecode verify karna.</li>
+<li>Bytecode ko execute karna (interpreter + JIT).</li>
+<li>Runtime data areas provide karna (heap, stack, method area, etc.).</li>
+<li>Garbage collection handle karna.</li>
+</ul>
+
+<div class="callout callout-hood">
+<p>JVM ek <em>specification</em> hai. Iske multiple implementations hain — HotSpot (Oracle), OpenJ9 (IBM), GraalVM, etc. Tum conceptually samajh lo: JVM wo "engine" hai jo bytecode ko chalata hai.</p>
+</div>
+
+<h4>1.4.2 JRE (Java Runtime Environment)</h4>
+<p>JRE = JVM + <strong>core libraries</strong> (jaise <code>java.lang</code>, <code>java.util</code>, etc.) + supporting files. JRE wo environment hai jisme Java program <em>run</em> hota hai. Agar tumhe sirf Java programs chalane hain (develop nahi karna), to JRE kaafi hai.</p>
+
+<div class="callout callout-remember">
+<p><strong>JRE mein <code>javac</code> nahi hota.</strong> <code>javac</code> ek development tool hai, jo JDK mein aata hai. Isliye agar tumhe compile bhi karna hai, to JRE kaafi nahi — JDK chahiye.</p>
+</div>
+
+<h4>1.4.3 JDK (Java Development Kit)</h4>
+<p>JDK = JRE + <strong>development tools</strong> (jaise <code>javac</code>, <code>java</code>, <code>javadoc</code>, <code>jdb</code> debugger, etc.). JDK wo complete kit hai jo ek Java developer ko chahiye — program likhne, compile karne, aur chalane ke liye.</p>
+
+<h4>1.4.4 Relationship Diagram</h4>
+
+<div class="diagram">
+        JDK (Java Development Kit)
+   ┌──────────────────────────────────────┐
+   │  Development Tools (javac, java,     │
+   │  javadoc, jdb, jar, ...)             │
+   │  ┌────────────────────────────────┐  │
+   │  │      JRE (Runtime Environment) │  │
+   │  │  ┌──────────────────────────┐  │  │
+   │  │  │   JVM (Virtual Machine)  │  │  │
+   │  │  │   + Core Libraries       │  │  │
+   │  │  │   (java.lang, java.util, │  │  │
+   │  │  │    java.io, ...)         │  │  │
+   │  │  └──────────────────────────┘  │  │
+   │  └────────────────────────────────┘  │
+   └──────────────────────────────────────┘
+
+   JDK ⊃ JRE ⊃ JVM
+</div>
+<div class="diagram-caption">Figure 1.2 — JDK, JRE, JVM relationship (JDK contains JRE, JRE contains JVM)</div>
+
+<table>
+<tr><th>Term</th><th>Full Form</th><th>Purpose</th><th>Contains</th></tr>
+<tr><td><strong>JVM</strong></td><td>Java Virtual Machine</td><td>Bytecode execute karna</td><td>(specification + implementation)</td></tr>
+<tr><td><strong>JRE</strong></td><td>Java Runtime Environment</td><td>Programs run karna</td><td>JVM + libraries</td></tr>
+<tr><td><strong>JDK</strong></td><td>Java Development Kit</td><td>Programs develop + run karna</td><td>JRE + dev tools (javac etc.)</td></tr>
+</table>
+
+<!-- SECTION 1.5: BYTECODE -->
+<h3>1.5 Bytecode</h3>
+
+<p>Bytecode Java architecture ka core concept hai. Isko deeply samajhna zaroori hai.</p>
+
+<h4>1.5.1 What is Bytecode?</h4>
+<p>Bytecode ek <strong>intermediate, platform-independent representation</strong> hai of your Java program. Jab <code>javac</code> <code>.java</code> file ko compile karta hai, to wo machine code (jo CPU-specific hota hai) nahi banata, balki bytecode banata hai jo <code>.class</code> file mein store hoti hai.</p>
+
+<p>Bytecode essentially ek set of instructions hai jo JVM ke instruction set ke liye likhi gayi hai — na ki kisi specific CPU ke liye.</p>
+
+<div class="callout callout-hood">
+<p>Bytecode bytes ke ek sequence mein hoti hai. Har instruction generally 1 byte ka opcode hota hai (isliye naam "bytecode"), followed by operands. Agar tum <code>Hello.class</code> ko text editor mein khologe to weird characters dikhenge — kyunki wo binary format hai. Java mein <code>javap -c Hello</code> command chala ke tum bytecode ko human-readable disassembly mein dekh sakte ho.</p>
+</div>
+
+<h4>1.5.2 Bytecode Interpretation</h4>
+<p>JVM bytecode ko <em>interpret</em> karta hai — yani ek-ek instruction padhta hai aur usko execute karta hai. Is process ko humne Section 1.3 mein dekha. Lekin interpretation slow ho sakta hai, isliye JIT compiler use hota hai.</p>
+
+<h4>1.5.3 Bytecode Verification</h4>
+<p>JVM bytecode ko execute karne se pehle usko <strong>verify</strong> karta hai. Bytecode verifier check karta hai:</p>
+<ul>
+<li>Code stack underflow ya overflow to nahi karta.</li>
+<li>Types correctly use ho rahe hain.</li>
+<li>No illegal type conversions.</li>
+<li>Access modifiers respected hain.</li>
+</ul>
+<p>Yeh security aur safety ke liye zaroori hai — kyunki bytecode kisi untrusted source se bhi aa sakti hai (jaise internet se download ki gayi class).</p>
+
+<h4>1.5.4 Why Bytecode? (Advantages)</h4>
+<ul>
+<li><strong>Platform independence:</strong> ek hi bytecode sab OS par chalti hai.</li>
+<li><strong>Security:</strong> bytecode verification se malicious code catch hota hai.</li>
+<li><strong>Compact:</strong> bytecode compact hoti hai, network transfer easy hai.</li>
+<li><strong>Language independence (somewhat):</strong> Scala, Kotlin, Groovy bhi JVM bytecode banate hain — isliye Java ke saath interoperate karte hain.</li>
+</ul>
+
+<div class="callout callout-exam">
+<p>Common exam question: <em>"Why does Java use bytecode instead of direct machine code?"</em><br>
+Answer: Platform independence ke liye. Direct machine code OS-specific hoti hai. Bytecode OS-neutral hai, aur har OS ke JVM usko apne machine code mein translate karte hain. Isse "Write Once, Run Anywhere" possible hota hai. Saath hi bytecode verification security provide karti hai.</p>
+</div>
+
+<!-- SECTION 1.6: COMPILER, INTERPRETER, JIT -->
+<h3>1.6 Compiler, Interpreter &amp; JIT</h3>
+
+<p>Java mein teen cheezein confusion karti hain. Chalo compare karte hain.</p>
+
+<h4>1.6.1 Compiler (<code>javac</code>)</h4>
+<p>Yeh source code (<code>.java</code>) ko bytecode (<code>.class</code>) mein convert karta hai. Yeh ek <strong>compile-time</strong> process hai. Yeh syntax errors, type errors catch karta hai.</p>
+
+<h4>1.6.2 Interpreter (inside JVM)</h4>
+<p>JVM ka interpreter bytecode ko line-by-line padh ke execute karta hai. Yeh <strong>runtime</strong> par hota hai. Interpreter slow ho sakta hai kyunki same bytecode baar-baar interpret karni padti hai.</p>
+
+<h4>1.6.3 JIT Compiler (Just-In-Time)</h4>
+<p>JIT compiler ek optimization hai. Wo runtime par dekhta hai ki kaunse code "hot" hai (bahut baar execute ho raha hai). Un hot portions ko <strong>native machine code</strong> mein compile kar deta hai. Phir jab wahi code dubara execute ho, to direct native code chalti hai — interpretation ki zaroorat nahi. Isse performance bahut improve hoti hai.</p>
+
+<div class="diagram">
+   Bytecode
+     |
+     v
+  Interpreter starts executing
+     |
+     |  (detects "hot" methods - called many times)
+     v
+  JIT Compiler compiles hot bytecode
+     |
+     v
+  Native Machine Code (cached)
+     |
+     v
+  Next time: runs native code directly (FAST)
+</div>
+<div class="diagram-caption">Figure 1.3 — How JIT compiler speeds up execution</div>
+
+<table>
+<tr><th>Component</th><th>When</th><th>Input</th><th>Output</th><th>Speed</th></tr>
+<tr><td>Compiler (<code>javac</code>)</td><td>Compile-time</td><td>Source code (.java)</td><td>Bytecode (.class)</td><td>—</td></tr>
+<tr><td>Interpreter</td><td>Runtime</td><td>Bytecode</td><td>Execution</td><td>Slower</td></tr>
+<tr><td>JIT Compiler</td><td>Runtime (lazy)</td><td>Hot bytecode</td><td>Native machine code</td><td>Faster</td></tr>
+</table>
+
+<!-- SECTION 1.7: REFLECTION -->
+<h3>1.7 Reflection</h3>
+
+<p>Reflection syllabus ka ek part hai. Bahut log isko lightly lete hain, lekin isko properly samajhna chahiye.</p>
+
+<h4>1.7.1 What is Reflection?</h4>
+<p>Reflection ek feature hai jisse ek program <strong>runtime par</strong> apne hi structure ko inspect aur modify kar sakta hai — yani classes, methods, fields, constructors ke baare mein information nikal sakta hai, aur unko invoke bhi kar sakta hai, <em>bina compile time par unka naam jaane</em>.</p>
+
+<div class="callout callout-intuition">
+<p>Normally, jab tum Java program likhte ho, to tumhe pehle se pata hota hai ki kaunsi class hai, kaunsa method call karna hai. Tum code likhte ho aur compiler check karta hai. Lekin kuch situations mein aisa hota hai ki tumhe runtime par pata chalta hai kaunsi class load karni hai — jaise ek framework jo user ki configuration padh ke decide karta hai kaunsa object banana hai. Aise cases mein reflection use hota hai.</p>
+<p>Real example: Spring framework, Jackson (JSON library), Hibernate, JUnit — sab reflection use karte hain. Jab tum ek class pe <code>@Test</code> annotation lagate ho aur JUnit us method ko automatically run karta hai, to wo reflection se method dhundhta hai.</p>
+</div>
+
+<h4>1.7.2 Why Reflection Exists</h4>
+<ul>
+<li><strong>Dynamic behavior:</strong> runtime par decide karna hai kaunsi class/method use karni hai.</li>
+<li><strong>Frameworks &amp; libraries:</strong> jaise dependency injection, serialization, testing.</li>
+<li><strong>IDE features:</strong> code completion, refactoring tools reflection use karte hain.</li>
+<li><strong>Debugging &amp; inspection tools.</strong></li>
+</ul>
+
+<h4>1.7.3 The <code>Class</code> Object</h4>
+<p>Reflection ka entry point hai <code>java.lang.Class</code> class. Har loaded class ke liye JVM ek <code>Class</code> object banata hai jo us class ki metadata hold karta hai. Is <code>Class</code> object se tum us class ke methods, fields, constructors, etc. ke baare mein jaan sakte ho.</p>
+
+<p><code>Class</code> object kaise milta hai? Teen tareeke:</p>
+
+<pre><code><span class="tok-com">// Method 1: .class syntax</span>
+<span class="tok-typ">Class</span>&lt;<span class="tok-typ">String</span>&gt; c1 = String.<span class="tok-kw">class</span>;
+
+<span class="tok-com">// Method 2: getClass() on an object</span>
+String s = <span class="tok-str">"hello"</span>;
+<span class="tok-typ">Class</span>&lt;?&gt; c2 = s.<span class="tok-fn">getClass</span>();
+
+<span class="tok-com">// Method 3: Class.forName() (runtime par, by name)</span>
+<span class="tok-typ">Class</span>&lt;?&gt; c3 = Class.<span class="tok-fn">forName</span>(<span class="tok-str">"java.lang.String"</span>);
+</code></pre>
+
+<h4>1.7.4 Basic Reflection Example</h4>
+
+<p>Chalo ek example dekhte hain jisme hum ek class ke methods inspect karte hain.</p>
+
+<pre><code><span class="tok-kw">import</span> java.lang.reflect.*;
+
+<span class="tok-kw">public class</span> <span class="tok-typ">ReflectionDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) <span class="tok-kw">throws</span> <span class="tok-typ">ClassNotFoundException</span> {
+        <span class="tok-com">// String class ka Class object lo</span>
+        <span class="tok-typ">Class</span>&lt;?&gt; c = Class.<span class="tok-fn">forName</span>(<span class="tok-str">"java.lang.String"</span>);
+
+        <span class="tok-com">// Class ka naam print karo</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Class name: "</span> + c.<span class="tok-fn">getName</span>());
+
+        <span class="tok-com">// Saare declared methods nikalo</span>
+        Method[] methods = c.<span class="tok-fn">getDeclaredMethods</span>();
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Number of methods: "</span> + methods.length);
+
+        <span class="tok-com">// Pehle 5 methods ke naam print karo</span>
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; Math.<span class="tok-fn">min</span>(<span class="tok-num">5</span>, methods.length); i++) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"  - "</span> + methods[i].<span class="tok-fn">getName</span>());
+        }
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+
+<pre><code>import java.lang.reflect.*;
+→ Reflection se related classes (Method, Field, etc.) import kiye.
+  Actually java.lang.* automatically import hota hai, reflect package explicitly import karna padta hai.
+
+public class ReflectionDemo
+→ Class ka naam.
+
+public static void main(String[] args) throws ClassNotFoundException
+→ main method. throws ClassNotFoundException likha kyunki Class.forName()
+  exception throw kar sakta hai agar class na mile (Chapter 18 mein detail).
+
+Class&lt;?&gt; c = Class.forName("java.lang.String");
+→ "java.lang.String" naam ki class ko runtime par load karke uska Class object return kiya.
+  Class&lt;?&gt; ka matlab: kisi bhi type ka Class object (wildcard).
+
+System.out.println("Class name: " + c.getName());
+→ c.getName() class ka fully-qualified name deta hai: "java.lang.String".
+
+Method[] methods = c.getDeclaredMethods();
+→ String class ke saare declared methods (including private) ke Method objects ka array mila.
+
+System.out.println("Number of methods: " + methods.length);
+→ kitne methods hain wo print kiya.
+
+for (int i = 0; i &lt; Math.min(5, methods.length); i++)
+→ Loop jo 5 baar chalega (ya agar methods 5 se kam hain to utni baar).
+
+System.out.println("  - " + methods[i].getName());
+→ Har method ka naam print kiya.
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>Class name: java.lang.String
+Number of methods: 95
+  - checkIndex
+  - copyValueOf
+  - ...
+</code></pre>
+<p>(Exact methods aur count Java version par depend karta hai.)</p>
+
+<h4>1.7.5 Inspecting Fields &amp; Invoking Methods</h4>
+
+<p>Reflection se tum private fields bhi access kar sakte ho (kuch restrictions ke saath), aur methods ko invoke bhi kar sakte ho. Ek simple example:</p>
+
+<pre><code><span class="tok-kw">import</span> java.lang.reflect.*;
+
+<span class="tok-kw">class</span> <span class="tok-typ">Person</span> {
+    <span class="tok-kw">private</span> String name = <span class="tok-str">"Rahul"</span>;   <span class="tok-com">// private field!</span>
+
+    <span class="tok-kw">public void</span> <span class="tok-fn">sayHello</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hello from "</span> + name);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">ReflectInvoke</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) <span class="tok-kw">throws</span> <span class="tok-typ">Exception</span> {
+        <span class="tok-typ">Class</span>&lt;?&gt; c = Class.<span class="tok-fn">forName</span>(<span class="tok-str">"Person"</span>);
+        <span class="tok-typ">Object</span> obj = c.<span class="tok-fn">getDeclaredConstructor</span>().<span class="tok-fn">newInstance</span>();  <span class="tok-com">// new Person()</span>
+
+        <span class="tok-com">// private field "name" ko access karo</span>
+        Field f = c.<span class="tok-fn">getDeclaredField</span>(<span class="tok-str">"name"</span>);
+        f.<span class="tok-fn">setAccessible</span>(<span class="tok-kw">true</span>);              <span class="tok-com">// private field ko accessible banao</span>
+        <span class="tok-typ">Object</span> value = f.<span class="tok-fn">get</span>(obj);
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"name = "</span> + value);
+
+        <span class="tok-com">// method "sayHello" ko invoke karo</span>
+        Method m = c.<span class="tok-fn">getDeclaredMethod</span>(<span class="tok-str">"sayHello"</span>);
+        m.<span class="tok-fn">invoke</span>(obj);                     <span class="tok-com">// obj.sayHello()</span>
+    }
+}
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>name = Rahul
+Hello from Rahul
+</code></pre>
+
+<div class="callout callout-hood">
+<p>Dhyan rakho — <code>setAccessible(true)</code> private members ko access karne deta hai. Yeh reflection ki power hai, lekin yeh security risk bhi hai. Isliye modern Java mein <strong>module system</strong> (Java 9+) restrictions lagata hai kuch internal classes ke liye. Naive reflection kaam kar sakta hai user-defined classes par.</p>
+</div>
+
+<h4>1.7.6 Advantages of Reflection</h4>
+<ul>
+<li>Runtime par flexibility — dynamic class loading, method invocation.</li>
+<li>Frameworks banane ke liye essential (Spring, Hibernate, JUnit).</li>
+<li>Generic code likhna jo kisi bhi class par kaam kare.</li>
+<li>Serialization/deserialization (JSON ↔ objects).</li>
+</ul>
+
+<h4>1.7.7 Disadvantages of Reflection</h4>
+<ul>
+<li><strong>Performance overhead:</strong> reflection normal calls se slow hota hai (names lookup, type checks, etc.).</li>
+<li><strong>Security risk:</strong> private members access ho sakte hain, jo encapsulation todta hai.</li>
+<li><strong>Loses compile-time safety:</strong> errors runtime par aate hain, compile time par nahi.</li>
+<li><strong>Code harder to read &amp; maintain.</strong></li>
+<li>Can break with refactoring (method names change karoge to reflection code break ho sakta hai).</li>
+</ul>
+
+<div class="callout callout-mistake">
+<p>Reflection ko tab tak avoid karo jab tak zaroori na ho. Agar tumhe sirf normal programming karni hai, to reflection ki zaroorat nahi. Frameworks aur libraries use karte hain; tumhare application code mein rarely chahiye.</p>
+</div>
+
+<h4>1.7.8 Real-World Applications of Reflection</h4>
+<ul>
+<li>Spring Framework — dependency injection, component scanning.</li>
+<li>Jackson / Gson — JSON ko objects mein convert karna.</li>
+<li>Hibernate — database rows ko entities mein map karna.</li>
+<li>JUnit — <code>@Test</code> annotated methods automatically discover karna.</li>
+<li>JavaBeans — property introspection.</li>
+<li>Annotation processing.</li>
+</ul>
+
+<div class="callout callout-exam">
+<p>Viva/Exam question: <em>"What is reflection in Java? Give one use case."</em><br>
+Answer: Reflection ek feature hai jisse program runtime par apni classes, methods, fields, constructors ko inspect aur invoke kar sakta hai. Use case: Spring framework DI ke liye, ya JUnit testing methods discover karne ke liye reflection use karta hai. Disadvantage: slow hai aur security risk.</p>
+</div>
+
+<!-- SECTION 1.8: FIRST JAVA PROGRAM -->
+<h3>1.8 Your First Java Program — Anatomy</h3>
+
+<p>Ab hum ek proper Java program dekhte hain aur uske har part ko samajhte hain.</p>
+
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">FirstProgram</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"My first Java program"</span>);
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Learning Java is fun"</span>);
+    }
+}
+</code></pre>
+
+<h4>1.8.1 Line-by-Line Explanation</h4>
+
+<pre><code>public class FirstProgram
+→ public: ye class kahin se bhi accessible hai.
+→ class: ek class define kar rahe hain.
+→ FirstProgram: class ka naam (identifier).
+  Rule: public class ka naam file ke naam se match karna chahiye (FirstProgram.java).
+
+public static void main(String[] args)
+→ public: JVM ise kahin se call kar sakta hai.
+→ static: main ko chalane ke liye object banana nahi padta.
+   (Object banane ke liye program chalna chahiye, lekin program chalane ke liye
+    pehle hi main chalna chahiye. Chicken-and-egg problem solve karne ke liye static.)
+→ void: main kuch return nahi karta.
+→ main: method ka naam — JVM specifically isi naam ko dhundhta hai.
+→ String[] args: command-line arguments ka array.
+
+System.out.println("My first Java program");
+→ System: ek class (java.lang package).
+→ out: System class ka static field (PrintStream type ka object).
+→ println: out ka method jo text print karta hai aur newline deta hai.
+→ "My first Java program": ek string literal (text).
+</code></pre>
+
+<div class="callout callout-remember">
+<p><code>main</code> method ka exact signature: <code>public static void main(String[] args)</code>. Exam mein yeh pucha jaata hai ki kyun <code>public</code>, kyun <code>static</code>. <code>public</code> taaki JVM access kar sake; <code>static</code> taaki object banaye bina call ho sake.</p>
+</div>
+
+<!-- SECTION 1.9: PLATFORM INDEPENDENCE SUMMARY -->
+<h3>1.9 "Write Once, Run Anywhere" — Deep Understanding</h3>
+
+<p>Yeh phrase Java ka identity hai. Iska precise meaning samajhte hain.</p>
+
+<p>Ek Java program likho Windows machine par, compile karo — <code>.class</code> file banti hai. Ab usi <code>.class</code> file ko Linux ya Mac par copy karo aur <code>java</code> command se chalao. Wo chalegi!</p>
+
+<p>Yeh possible hai kyunki:</p>
+<ol>
+<li><code>.class</code> file <strong>bytecode</strong> contain karti hai jo OS-neutral hai.</li>
+<li>Har OS ke liye ek alag <strong>JVM implementation</strong> hai jo bytecode ko us OS ke machine code mein translate karti hai.</li>
+</ol>
+
+<div class="diagram">
+   Windows: javac → bytecode(.class) ──┐
+                                       ├──→ Same bytecode
+   Linux:                              │    runs on all
+   ┌───────────────┐                   │    because each
+   │ Windows JVM   │←──┐               │    OS has its
+   └───────────────┘   │               │    own JVM
+   ┌───────────────┐   │               │
+   │  Linux JVM    │←──┼── bytecode ───┘
+   └───────────────┘   │
+   ┌───────────────┐   │
+   │   Mac JVM     │←──┘
+   └───────────────┘
+</div>
+<div class="diagram-caption">Figure 1.4 — Same bytecode runs on different JVM implementations</div>
+
+<div class="callout callout-hood">
+<p>"Write Once, Run Anywhere" <em>perfectly</em> true nahi hota. Kuch edge cases hain: agar tumhari program OS-specific features use karta hai (jaise file paths, native libraries), to behavior thoda alag ho sakta hai. Lekin pure Java standard library ke andar, behavior consistent rehta hai.</p>
+</div>
+
+<!-- CHAPTER 1 PRACTICE -->
+<h3>1.10 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is the file extension of Java source code?</p>
+<p><span class="level-tag level-1">Level 1</span> Which command is used to compile a Java program?</p>
+<p><span class="level-tag level-2">Level 2</span> Explain the difference between JDK and JRE.</p>
+<p><span class="level-tag level-2">Level 2</span> What is bytecode? Why is it important for platform independence?</p>
+<p><span class="level-tag level-2">Level 2</span> Trace the journey of a Java program from <code>.java</code> to output.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a Java program that prints your name and roll number on separate lines.</p>
+<p><span class="level-tag level-3">Level 3</span> Explain the role of the JIT compiler. How does it improve performance?</p>
+<p><span class="level-tag level-4">Level 4</span> What is reflection? Write a program that lists all methods of <code>java.lang.Math</code> using reflection.</p>
+<p><span class="level-tag level-5">Level 5</span> Compare compiled languages, interpreted languages, and Java's hybrid model. Why is Java's approach considered a good trade-off?</p>
+
+<!-- EXAM PREP -->
+<h3>1.11 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Java:</strong> A high-level, object-oriented, platform-independent programming language.</li>
+<li><strong>JVM:</strong> An abstract machine that executes Java bytecode.</li>
+<li><strong>JRE:</strong> JVM + core libraries; the runtime environment needed to run Java programs.</li>
+<li><strong>JDK:</strong> JRE + development tools (javac, etc.); needed to develop Java programs.</li>
+<li><strong>Bytecode:</strong> A platform-independent intermediate representation of a Java program, stored in <code>.class</code> files.</li>
+<li><strong>JIT Compiler:</strong> Compiles frequently-executed bytecode to native machine code at runtime for performance.</li>
+<li><strong>Reflection:</strong> A feature allowing a program to inspect and modify its own structure (classes, methods, fields) at runtime.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Explain the features of Java.</li>
+<li>Describe the architecture of Java with a neat diagram.</li>
+<li>Differentiate between JDK, JRE, and JVM.</li>
+<li>What is bytecode? Explain bytecode verification.</li>
+<li>How does Java achieve platform independence?</li>
+<li>Explain the compilation and execution process of a Java program.</li>
+<li>What is reflection? Mention its advantages and disadvantages.</li>
+<li>Why is Java called "compile-and-interpret"?</li>
+<li>What is the role of the JIT compiler?</li>
+<li>Why is the <code>main</code> method declared <code>public static void</code>?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can a Java program run without a JVM?</li>
+<li>What happens if you name your file <code>Test.java</code> but the class is <code>public class Demo</code>?</li>
+<li>What is the difference between <code>javac</code> and <code>java</code>?</li>
+<li>Why doesn't Java compile to machine code directly?</li>
+<li>Give one real-world use of reflection.</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Java compiler produces: (a) machine code (b) bytecode (c) assembly (d) source code <strong>Ans: (b)</strong></li>
+<li>Which is NOT part of JVM? (a) class loader (b) bytecode verifier (c) javac (d) execution engine <strong>Ans: (c)</strong></li>
+<li>JDK contains: (a) only JRE (b) only JVM (c) JRE + dev tools (d) only compiler <strong>Ans: (c)</strong></li>
+<li><code>main</code> method is static because: (a) it's faster (b) it can be called without an object (c) it's private (d) none <strong>Ans: (b)</strong></li>
+<li>Reflection is used to inspect a class at: (a) compile time (b) runtime (c) both (d) neither <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Java ek high-level, OOP, platform-independent language hai, developed by James Gosling (Sun Microsystems, 1995).</li>
+<li>Main features: simple, object-oriented, platform-independent, secured, robust, multithreaded, portable, high-performance (JIT), dynamic.</li>
+<li>Java flow: source (<code>.java</code>) → <code>javac</code> → bytecode (<code>.class</code>) → JVM → execution.</li>
+<li>JDK ⊃ JRE ⊃ JVM. JDK = dev tools + JRE. JRE = JVM + libraries. JVM = bytecode executor.</li>
+<li>Bytecode platform-neutral hai, har OS ka apna JVM usko native code mein translate karta hai → "Write Once, Run Anywhere".</li>
+<li>JIT compiler hot bytecode ko native code mein compile karke performance improve karta hai.</li>
+<li>Reflection se runtime par class/method/field inspect aur invoke kar sakte hain — frameworks ke liye essential, but slow aur security risk.</li>
+<li><code>main</code> method <code>public static void main(String[] args)</code> — public for JVM access, static for object-less invocation.</li>
+</ul>
+
+</div> <!-- end chapter 1 -->

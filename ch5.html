@@ -1,0 +1,346 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 5: ARRAYS                                                 -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch5">
+<h2 class="chapter-title">Chapter 5: Arrays</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Arrays kya hain, kyun use hote hain, samajh sakte ho.</li>
+<li>1D aur 2D arrays declare, initialize, aur access kar sakte ho.</li>
+<li>Array memory layout visualize kar sakte ho.</li>
+<li>Common array operations (traversal, sum, max, reverse) likh sakte ho.</li>
+<li><code>ArrayIndexOutOfBoundsException</code> samajh aur avoid kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 3 (data types) aur Chapter 4 (loops). Arrays aur loops saath mein aate hain.</p>
+</div>
+
+<!-- SECTION 5.1: WHAT IS AN ARRAY -->
+<h3>5.1 What is an Array?</h3>
+
+<p>Array ek <strong>collection of elements of the same type</strong> hai jo memory mein <strong>contiguous (ek saath)</strong> store hote hain. Ek hi naam se multiple values manage kar sakte ho.</p>
+
+<div class="callout callout-intuition">
+<p>Socho tumhe 100 students ke marks store karne hain. Agar tum 100 alag-alag variables banao (<code>m1, m2, m3, ... m100</code>) to kitna painful hoga! Array ek hi naam <code>marks</code> ke andar 100 values rakh deta hai, aur index se access kar sakte ho — <code>marks[0]</code>, <code>marks[1]</code>, ..., <code>marks[99]</code>. Loops se easily process kar sakte ho.</p>
+<p>Real-world analogy: ek <strong>row of lockers</strong>. Sab lockers ek row mein, har locker ka ek number (index). Ek hi row ka naam, alag-alag compartments.</p>
+</div>
+
+<h4>5.1.1 Key Characteristics</h4>
+<ul>
+<li><strong>Fixed size:</strong> ek baar array ban gaya, uska size badal nahi sakta.</li>
+<li><strong>Same type:</strong> sab elements same data type ke.</li>
+<li><strong>Contiguous memory:</strong> elements ek saath store hote hain.</li>
+<li><strong>Zero-indexed:</strong> first element index 0 par, last index <code>length-1</code> par.</li>
+<li><strong>Array is an object</strong> in Java (heap par banta hai, <code>length</code> property hoti hai).</li>
+</ul>
+
+<!-- SECTION 5.2: 1D ARRAYS -->
+<h3>5.2 One-Dimensional Arrays</h3>
+
+<h4>5.2.1 Declaration</h4>
+<pre><code><span class="tok-com">// Two valid styles (prefer first):</span>
+<span class="tok-kw">int</span>[] arr;        <span class="tok-com">// recommended</span>
+<span class="tok-kw">int</span> arr[];        <span class="tok-com">// C-style, also valid</span>
+</code></pre>
+
+<h4>5.2.2 Creation (with <code>new</code>)</h4>
+<pre><code><span class="tok-kw">int</span>[] arr = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[<span class="tok-num">5</span>];   <span class="tok-com">// 5 elements, all default 0</span>
+</code></pre>
+
+<h4>5.2.3 Initialization (literal)</h4>
+<pre><code><span class="tok-kw">int</span>[] arr = {<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>, <span class="tok-num">40</span>, <span class="tok-num">50</span>};
+</code></pre>
+
+<h4>5.2.4 Memory Layout</h4>
+<div class="diagram">
+   arr (reference on stack)
+     │
+     ▼
+   HEAP (array object)
+   ┌────┬────┬────┬────┬────┐
+   │ 10 │ 20 │ 30 │ 40 │ 50 │
+   └────┴────┴────┴────┴────┘
+     [0] [1] [2] [3] [4]
+     length = 5
+</div>
+<div class="diagram-caption">Figure 5.1 — 1D array memory layout (simplified)</div>
+
+<h4>5.2.5 Accessing &amp; Traversing</h4>
+<pre><code><span class="tok-kw">int</span>[] arr = {<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>, <span class="tok-num">40</span>, <span class="tok-num">50</span>};
+
+System.out.<span class="tok-fn">println</span>(arr[<span class="tok-num">0</span>]);     <span class="tok-com">// 10 (first element)</span>
+System.out.<span class="tok-fn">println</span>(arr[<span class="tok-num">4</span>]);     <span class="tok-com">// 50 (last element)</span>
+System.out.<span class="tok-fn">println</span>(arr.length);   <span class="tok-com">// 5</span>
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; arr.length; i++) {
+    System.out.<span class="tok-fn">print</span>(arr[i] + <span class="tok-str">" "</span>);   <span class="tok-com">// 10 20 30 40 50</span>
+}
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>Index out of range access karne par <code>ArrayIndexOutOfBoundsException</code> aata hai. <code>arr</code> ka length 5 hai, to valid indices 0–4 hain. <code>arr[5]</code> ya <code>arr[-1]</code> error dega. Hamesha <code>i &lt; arr.length</code> use karo (not <code>&lt;=</code>).</p>
+</div>
+
+<h4>5.2.6 Line-by-Line Explanation</h4>
+<pre><code>int[] arr = {10, 20, 30, 40, 50};
+→ 5-element int array, literal initialization.
+
+arr[0]
+→ Index 0 → first element → 10.
+
+arr.length
+→ Array ka size property → 5.
+  Note: length ek field hai (property), method nahi — parentheses nahi.
+
+for (int i = 0; i &lt; arr.length; i++)
+→ i = 0 to 4. i &lt; 5 (length), so i=4 tak, i=5 par exit.
+
+arr[i]
+→ Har iteration mein arr ka i-th element.
+</code></pre>
+
+<!-- SECTION 5.3: DEFAULT VALUES -->
+<h3>5.3 Default Values in Array</h3>
+<p>Jab <code>new</code> se array banate ho, elements ko default values milti hain (kyunki array object hai):</p>
+<table>
+<tr><th>Type</th><th>Default</th></tr>
+<tr><td>int, short, byte, long</td><td>0</td></tr>
+<tr><td>float, double</td><td>0.0</td></tr>
+<tr><td>boolean</td><td>false</td></tr>
+<tr><td>char</td><td>'\u0000' (null char)</td></tr>
+<tr><td>reference types (String, etc.)</td><td>null</td></tr>
+</table>
+
+<!-- SECTION 5.4: 2D ARRAYS -->
+<h3>5.4 Two-Dimensional Arrays</h3>
+
+<p>2D array ek "array of arrays" hai — matrix/table jaisa. Rows aur columns.</p>
+
+<h4>5.4.1 Declaration &amp; Creation</h4>
+<pre><code><span class="tok-kw">int</span>[][] matrix = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[<span class="tok-num">3</span>][<span class="tok-num">4</span>];   <span class="tok-com">// 3 rows, 4 columns</span>
+</code></pre>
+
+<h4>5.4.2 Literal Initialization</h4>
+<pre><code><span class="tok-kw">int</span>[][] m = {
+    {<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>},
+    {<span class="tok-num">4</span>, <span class="tok-num">5</span>, <span class="tok-num">6</span>},
+    {<span class="tok-num">7</span>, <span class="tok-num">8</span>, <span class="tok-num">9</span>}
+};
+</code></pre>
+
+<h4>5.4.3 Memory Layout</h4>
+<div class="diagram">
+   m (reference)
+     │
+     ▼
+   ┌───┬───┬───┐        each row is itself an array
+   │ ● │ ● │ ● │
+   └─┬─┴─┬─┴─┬─┘
+     │   │   │
+     ▼   ▼   ▼
+   [1,2,3] [4,5,6] [7,8,9]
+   (row 0)  (row 1) (row 2)
+</div>
+<div class="diagram-caption">Figure 5.2 — 2D array as array of array references (simplified)</div>
+
+<h4>5.4.4 Traversing a 2D Array</h4>
+<pre><code><span class="tok-kw">int</span>[][] m = {{<span class="tok-num">1</span>,<span class="tok-num">2</span>,<span class="tok-num">3</span>},{<span class="tok-num">4</span>,<span class="tok-num">5</span>,<span class="tok-num">6</span>},{<span class="tok-num">7</span>,<span class="tok-num">8</span>,<span class="tok-num">9</span>}};
+
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; m.length; i++) {            <span class="tok-com">// rows</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">0</span>; j &lt; m[i].length; j++) {      <span class="tok-com">// columns</span>
+        System.out.<span class="tok-fn">print</span>(m[i][j] + <span class="tok-str">" "</span>);
+    }
+    System.out.<span class="tok-fn">println</span>();
+}
+</code></pre>
+<p><code>m.length</code> = number of rows (3). <code>m[i].length</code> = columns in row i (3).</p>
+
+<!-- SECTION 5.5: SOLVED EXAMPLES -->
+<div class="solution-box">
+<h4>Solved Problem — Find max element in array</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Given an array <code>{12, 45, 7, 89, 23}</code>, find the maximum element.</p>
+
+<p><strong>Thinking:</strong> Assume first element is max. Phir baaki elements se compare karo. Agar koi element current max se bada hai, to max update karo.</p>
+
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>Assume <code>max = arr[0]</code></li>
+<li>For each element from index 1 to end:</li>
+<li>&nbsp;&nbsp;If <code>arr[i] &gt; max</code>, set <code>max = arr[i]</code></li>
+<li>Return/print <code>max</code></li>
+</ol>
+
+<p><strong>Pseudocode:</strong></p>
+<pre><code>max ← arr[0]
+for i ← 1 to length-1:
+    if arr[i] &gt; max:
+        max ← arr[i]
+print max
+</code></pre>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">MaxElement</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">12</span>, <span class="tok-num">45</span>, <span class="tok-num">7</span>, <span class="tok-num">89</span>, <span class="tok-num">23</span>};
+        <span class="tok-kw">int</span> max = arr[<span class="tok-num">0</span>];
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt; arr.length; i++) {
+            <span class="tok-kw">if</span> (arr[i] &gt; max) {
+                max = arr[i];
+            }
+        }
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Max = "</span> + max);
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>int[] arr = {12, 45, 7, 89, 23};
+→ Array with 5 elements.
+
+int max = arr[0];
+→ max = 12 (assume first is max).
+
+for (int i = 1; i &lt; arr.length; i++)
+→ i from 1 to 4 (skip index 0, already in max).
+
+if (arr[i] &gt; max) max = arr[i];
+→ Compare and update if larger.
+
+System.out.println("Max = " + max);
+→ Print final max.
+</code></pre>
+
+<p><strong>Dry Run:</strong></p>
+<table class="dryrun">
+<tr><th>i</th><th>arr[i]</th><th>max (before)</th><th>arr[i] &gt; max?</th><th>max (after)</th></tr>
+<tr><td>1</td><td>45</td><td>12</td><td>yes</td><td>45</td></tr>
+<tr><td>2</td><td>7</td><td>45</td><td>no</td><td>45</td></tr>
+<tr><td>3</td><td>89</td><td>45</td><td>yes</td><td>89</td></tr>
+<tr><td>4</td><td>23</td><td>89</td><td>no</td><td>89</td></tr>
+</table>
+
+<p><strong>Output:</strong> <code>Max = 89</code></p>
+
+<p><strong>Complexity:</strong> Time O(n), Space O(1).</p>
+
+<p><strong>Why It Works:</strong> Har element ko current max se compare karte hain, aur max hamesha "ab tak dekha hua sabse bada" hold karta hai. End tak poore array ka max mil jaata hai.</p>
+
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solved Problem — Reverse an array in place</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Reverse the array <code>{1, 2, 3, 4, 5}</code> in place (without using another array).</p>
+
+<p><strong>Thinking:</strong> Two-pointer technique. Ek pointer start par (i=0), ek end par (j=length-1). Elements swap karo, i aage badhao, j peeche karo, jab tak i &lt; j.</p>
+
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>i = 0, j = length - 1</li>
+<li>While i &lt; j:</li>
+<li>&nbsp;&nbsp;swap arr[i] and arr[j]</li>
+<li>&nbsp;&nbsp;i++, j--</li>
+</ol>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">ReverseArray</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>, <span class="tok-num">5</span>};
+        <span class="tok-kw">int</span> i = <span class="tok-num">0</span>, j = arr.length - <span class="tok-num">1</span>;
+
+        <span class="tok-kw">while</span> (i &lt; j) {
+            <span class="tok-kw">int</span> temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            i++;
+            j--;
+        }
+
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> n : arr) System.out.<span class="tok-fn">print</span>(n + <span class="tok-str">" "</span>);
+    }
+}
+</code></pre>
+
+<p><strong>Dry Run:</strong></p>
+<table class="dryrun">
+<tr><th>Step</th><th>i</th><th>j</th><th>Array after swap</th></tr>
+<tr><td>initial</td><td>0</td><td>4</td><td>[1,2,3,4,5]</td></tr>
+<tr><td>1</td><td>0</td><td>4</td><td>[5,2,3,4,1]</td></tr>
+<tr><td>2</td><td>1</td><td>3</td><td>[5,4,3,2,1]</td></tr>
+<tr><td>3</td><td>2</td><td>2</td><td>i==j, stop</td></tr>
+</table>
+
+<p><strong>Output:</strong> <code>5 4 3 2 1</code></p>
+
+<p><strong>Complexity:</strong> Time O(n), Space O(1).</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>5.5 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> Declare an int array of size 10 with default values.</p>
+<p><span class="level-tag level-1">Level 1</span> What is the index of the last element of an array of length n?</p>
+<p><span class="level-tag level-2">Level 2</span> What is <code>ArrayIndexOutOfBoundsException</code>? When does it occur?</p>
+<p><span class="level-tag level-2">Level 2</span> Trace the output of a given array traversal loop.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program to calculate the sum and average of array elements.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program to count even and odd numbers in an array.</p>
+<p><span class="level-tag level-4">Level 4</span> Multiply two 3x3 matrices and print the result.</p>
+<p><span class="level-tag level-5">Level 5</span> Find the second largest element in an array in a single pass.</p>
+
+<!-- EXAM -->
+<h3>5.6 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Array:</strong> A fixed-size, ordered collection of elements of the same type stored contiguously.</li>
+<li><strong>Index:</strong> The position of an element (0-based).</li>
+<li><strong>2D array:</strong> An array of arrays (matrix form).</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is an array? Why are arrays used?</li>
+<li>Explain 1D and 2D arrays with memory diagrams.</li>
+<li>What are the default values of array elements?</li>
+<li>How is an array different from a normal variable?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Is an array in Java an object or a primitive?</li>
+<li>Can you change the size of an array after creation?</li>
+<li>What does <code>arr.length</code> return?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>First index of array is: (a) 1 (b) 0 (c) -1 (d) depends <strong>Ans: (b)</strong></li>
+<li>Default value of int array element: (a) null (b) 0 (c) garbage (d) 1 <strong>Ans: (b)</strong></li>
+<li><code>arr[5]</code> on array of length 5: (a) last element (b) error (c) 0 (d) null <strong>Ans: (b)</strong></li>
+<li>Array in Java is stored in: (a) stack (b) heap (c) register (d) cache <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Array = fixed-size, same-type, contiguous collection. Zero-indexed.</li>
+<li>1D: <code>int[] arr = new int[n];</code> or <code>{...}</code>.</li>
+<li>2D: array of arrays; <code>m[i][j]</code> access; <code>m.length</code> = rows, <code>m[i].length</code> = cols.</li>
+<li>Default values: 0 / 0.0 / false / null.</li>
+<li>Out-of-range index → <code>ArrayIndexOutOfBoundsException</code>.</li>
+<li>Array object hai Java mein (heap), <code>length</code> property (not method).</li>
+</ul>
+
+</div> <!-- end chapter 5 -->

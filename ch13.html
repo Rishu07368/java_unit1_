@@ -1,0 +1,397 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 13: ABSTRACT CLASSES                                     -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch13">
+<h2 class="chapter-title">Chapter 13: Abstract Classes</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Abstraction kyun chahiye aur abstract class kya hai, samajh sakte ho.</li>
+<li>Abstract method aur concrete method ka difference bata sakte ho.</li>
+<li>Abstract class ke rules (variables, constructors, static methods, instantiation) bata sakte ho.</li>
+<li>Abstract class ko subclass ke saath implement kar sakte ho.</li>
+<li>Abstract class vs interface vs concrete class compare kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 2 (abstraction), Chapter 11 (inheritance), Chapter 12 (overriding).</p>
+</div>
+
+<!-- SECTION 13.1: WHY ABSTRACT CLASSES -->
+<h3>13.1 Why Abstract Classes?</h3>
+
+<p>Kabhi-kabhi ek class sirf ek <em>concept</em> represent karti hai, aur uska independent object banane ka koi matlab nahi. Jaise <code>Shape</code> — har specific shape (Circle, Rectangle) ka apna area formula hai, lekin "generic Shape" ka area kya hoga? Ambiguous. <code>Shape</code> sirf ek <em>idea</em> hai. Aise cases mein hum <strong>abstract class</strong> use karte hain.</p>
+
+<div class="callout callout-intuition">
+<p>Abstract class ko ek <strong>"incomplete blueprint"</strong> ki tarah samjho. Wo batati hai ki subclasses kya <em>karna</em> hain, lekin khud har kaam ka implementation nahi deti — kuch methods subclasses ko implement karne ke liye chhod deti hai (abstract methods). Parent sirf contract deti hai, children execution karte hain.</p>
+<p>Real example: ek company ka "Employee" template. Har employee ka <code>calculateSalary()</code> alag hota hai (Manager, Developer, Intern). "Employee" khud ek generic concept hai — uska direct object banane ka matlab nahi. So Employee abstract class banata hai, <code>calculateSalary()</code> abstract method, aur subclasses implement karti hain.</p>
+</div>
+
+<h4>13.1.1 Why Abstraction is Needed</h4>
+<ul>
+<li><strong>Force subclasses to provide implementation:</strong> parent sirf naam deti hai.</li>
+<li><strong>Prevent direct instantiation</strong> of incomplete classes.</li>
+<li><strong>Common code sharing:</strong> abstract class mein concrete methods bhi ho sakte hain jo sab children share karte hain.</li>
+<li><strong>Polymorphism:</strong> parent reference se different children handle karo.</li>
+</ul>
+
+<!-- SECTION 13.2: ABSTRACT CLASS & METHOD -->
+<h3>13.2 Abstract Class and Abstract Method</h3>
+
+<h4>13.2.1 Syntax</h4>
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">ClassName</span> {
+    <span class="tok-com">// fields (can be any)</span>
+    <span class="tok-com">// concrete methods (with body)</span>
+
+    <span class="tok-kw">abstract</span> <span class="tok-kw">returnType</span> <span class="tok-fn">methodName</span>(<span class="tok-kw">params</span>);   <span class="tok-com">// no body! semicolon</span>
+}
+</code></pre>
+
+<p>Key points:</p>
+<ul>
+<li><code>abstract</code> keyword class aur method dono par lag sakta hai.</li>
+<li><strong>Abstract method</strong> ka sirf declaration (signature) hota hai, body nahi — subclasses ko implement karna padta hai.</li>
+<li><strong>Abstract class</strong> ko <code>new</code> se instantiate nahi kar sakte (object nahi bana sakte directly).</li>
+</ul>
+
+<h4>13.2.2 Example</h4>
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">Shape</span> {
+    String name;
+
+    <span class="tok-com">// concrete method — shared by all subclasses</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">describe</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"I am a "</span> + name);
+    }
+
+    <span class="tok-com">// abstract method — subclasses MUST implement</span>
+    <span class="tok-kw">abstract double</span> <span class="tok-fn">area</span>();
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Circle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> radius;
+    Circle(<span class="tok-kw">double</span> r) {
+        name = <span class="tok-str">"Circle"</span>;
+        radius = r;
+    }
+
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() {
+        <span class="tok-kw">return</span> Math.PI * radius * radius;
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">AbstractDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-com">// Shape s = new Shape();   // ERROR! abstract class can't be instantiated</span>
+        Shape s = <span class="tok-kw">new</span> Circle(<span class="tok-num">5</span>);
+        s.<span class="tok-fn">describe</span>();               <span class="tok-com">// I am a Circle</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Area: "</span> + s.<span class="tok-fn">area</span>());   <span class="tok-com">// 78.53...</span>
+    }
+}
+</code></pre>
+
+<h4>13.2.3 Line-by-Line Explanation</h4>
+<pre><code>abstract class Shape
+→ abstract keyword → can't instantiate directly.
+
+String name;
+→ field. Abstract classes CAN have fields.
+
+void describe() { ... }
+→ concrete method — has body. Inherited by all subclasses as-is.
+
+abstract double area();
+→ abstract method — NO body, only signature + semicolon.
+→ Subclasses MUST override (provide body).
+
+class Circle extends Shape
+→ Circle subclass.
+
+name = "Circle"; radius = r;
+→ In constructor, set inherited field name.
+
+@Override double area() { return π r²; }
+→ Implements the abstract area(). @Override recommended.
+
+// Shape s = new Shape();
+→ ERROR: Shape is abstract. Can't make object directly.
+
+Shape s = new Circle(5);
+→ Upcasting: Shape reference holds Circle object.
+→ s.describe() → inherited concrete method → "I am a Circle".
+
+s.area()
+→ area() abstract in Shape, overridden in Circle → Circle's version.
+→ π*25 ≈ 78.54.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>I am a Circle
+Area: 78.53981633974483
+</code></pre>
+
+<!-- SECTION 13.3: RULES -->
+<h3>13.3 Rules of Abstract Classes (Exam-Important)</h3>
+
+<p>Yeh rules exam mein frequently puche jaate hain. Har ek ka answer clear hona chahiye.</p>
+
+<h4>13.3.1 Can abstract classes have variables?</h4>
+<p><strong>Yes.</strong> Abstract classes regular fields (instance aur static) rakh sakti hain. Wo sirf "abstract methods only" nahi hoti.</p>
+
+<h4>13.3.2 Can abstract classes have static methods?</h4>
+<p><strong>Yes.</strong> Static methods (with body) allowed. Static methods class-level hote hain, object nahi chahiye, isliye abstract class bina object ke unhe call kar sakte.</p>
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">A</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">hello</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"hi"</span>); }
+}
+A.<span class="tok-fn">hello</span>();   <span class="tok-com">// OK</span>
+</code></pre>
+<div class="callout callout-remember">
+<p>Static methods <strong>abstract nahi ho sakte</strong>. <code>abstract static</code> combination invalid hai — kyunki static methods object ke bina call hote hain, aur abstract ka matlab hai "subclass ko implement karo", jo static ke liye contradict karta hai.</p>
+</div>
+
+<h4>13.3.3 Can abstract classes have constructors?</h4>
+<p><strong>Yes!</strong> Abstract class ke constructors hote hain. Wo direct call nahi hote (kyunki <code>new AbstractClass()</code> nahi), lekin jab subclass ka object banta hai, to <code>super(...)</code> ke through parent (abstract) class ka constructor chalta hai — parent part initialize karne ke liye.</p>
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">Animal</span> {
+    String name;
+    Animal(String name) { <span class="tok-kw">this</span>.name = name; }   <span class="tok-com">// constructor in abstract class</span>
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    Dog() { <span class="tok-kw">super</span>(<span class="tok-str">"Dog"</span>); }   <span class="tok-com">// calls Animal's constructor</span>
+}
+</code></pre>
+
+<h4>13.3.4 Can we instantiate an abstract class?</h4>
+<p><strong>No.</strong> <code>new AbstractClass()</code> compile error dega. Abstract class incomplete hai (at least one abstract method bina body ke), isliye uska direct object banane ka matlab nahi.</p>
+<p>Lekin — abstract class ka <em>reference</em> bana sakte ho, jo concrete subclass object ko point kare: <code>Shape s = new Circle();</code>. Yeh instantiation nahi, upcasting hai.</p>
+
+<h4>13.3.5 Must abstract class have at least one abstract method?</h4>
+<p><strong>No.</strong> Ek class ko sirf <code>abstract</code> declare karne se wo abstract ban jaati hai, chahe usme koi abstract method na ho. Reasons for abstract class without abstract methods:</p>
+<ul>
+<li>Sirf instantiation prevent karna ho (e.g., utility base class).</li>
+<li>Future mein abstract methods add karne ka scope rakhna.</li>
+</ul>
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">Base</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">show</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"base"</span>); }   <span class="tok-com">// no abstract method, still abstract class</span>
+}
+<span class="tok-com">// Base b = new Base();  // ERROR</span>
+</code></pre>
+
+<h4>13.3.6 If a class has an abstract method, must the class be abstract?</h4>
+<p><strong>Yes.</strong> Agar class mein ek bhi abstract method hai, to class ko <code>abstract</code> declare karna <em>zaroori</em> hai. Warna compile error: <em>"X is not abstract and does not override abstract method Y"</em>.</p>
+
+<h4>13.3.7 Does a subclass have to implement all abstract methods?</h4>
+<p>Agar subclass <strong>concrete</strong> (non-abstract) hai, to usko <em>sab</em> abstract methods implement karne padte hain. Agar subclass khud <code>abstract</code> declare hai, to kuch abstract methods bina implement chhod sakti hai (unhe further subclass handle karega).</p>
+
+<h4>13.3.8 Rules Summary Table</h4>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Can abstract class have variables?</td><td>Yes</td></tr>
+<tr><td>Can abstract class have static methods?</td><td>Yes (with body)</td></tr>
+<tr><td>Can static methods be abstract?</td><td>No (<code>abstract static</code> invalid)</td></tr>
+<tr><td>Can abstract class have constructors?</td><td>Yes</td></tr>
+<tr><td>Can we instantiate abstract class?</td><td>No</td></tr>
+<tr><td>Can abstract class have concrete methods?</td><td>Yes</td></tr>
+<tr><td>Must abstract class have abstract method?</td><td>No</td></tr>
+<tr><td>If class has abstract method, must class be abstract?</td><td>Yes</td></tr>
+<tr><td>Must concrete subclass implement all abstract methods?</td><td>Yes</td></tr>
+</table>
+
+<!-- SECTION 13.4: CONCRETE VS ABSTRACT VS INTERFACE -->
+<h3>13.4 Concrete Class vs Abstract Class vs Interface</h3>
+<table>
+<tr><th>Aspect</th><th>Concrete Class</th><th>Abstract Class</th><th>Interface</th></tr>
+<tr><td><code>new</code> possible?</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Abstract methods</td><td>No</td><td>Yes (zero or more)</td><td>Yes (historically all)</td></tr>
+<tr><td>Concrete methods</td><td>Yes</td><td>Yes</td><td>Yes (default, since Java 8)</td></tr>
+<tr><td>Fields</td><td>Any</td><td>Any</td><td>public static final only</td></tr>
+<tr><td>Constructors</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Inheritance</td><td>extends one</td><td>extends one</td><td>implements many</td></tr>
+<tr><td>Keyword</td><td>class</td><td>abstract class</td><td>interface</td></tr>
+</table>
+<p>(Interfaces detail in Chapter 14.)</p>
+
+<!-- SECTION 13.6: COMMON MISCONCEPTIONS -->
+<h3>13.5 Common Misconceptions</h3>
+<div class="callout callout-mistake">
+<ul>
+<li><strong>Myth:</strong> "Abstract class can't have any code." <strong>Fact:</strong> It can have fields, concrete methods, static methods, constructors.</li>
+<li><strong>Myth:</strong> "Abstract class must have an abstract method." <strong>Fact:</strong> Optional; <code>abstract</code> keyword alone makes it abstract.</li>
+<li><strong>Myth:</strong> "Abstract class can be instantiated via anonymous class." <strong>Fact:</strong> Yeh technically ek anonymous <em>subclass</em> banata hai, not the abstract class itself.</li>
+<li><strong>Myth:</strong> "Abstract methods can be static." <strong>Fact:</strong> <code>abstract static</code> invalid.</li>
+<li><strong>Myth:</strong> "Abstract class constructors never run." <strong>Fact:</strong> They run via <code>super()</code> when subclass object is created.</li>
+</ul>
+</div>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Employee abstract class</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Create an abstract class <code>Employee</code> with field <code>name</code>, a constructor, a concrete method <code>showName()</code>, and an abstract method <code>calculateSalary()</code>. Subclasses <code>Manager</code> (salary = base + bonus) and <code>Developer</code> (salary = hours × rate). Demonstrate.</p>
+
+<p><strong>Thinking:</strong> Employee abstract hai kyunki "generic employee" ka salary formula nahi. Each subclass apna formula. Common <code>name</code> field aur <code>showName()</code> parent mein.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">Employee</span> {
+    String name;
+
+    Employee(String name) {
+        <span class="tok-kw">this</span>.name = name;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">showName</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Employee: "</span> + name);
+    }
+
+    <span class="tok-kw">abstract double</span> <span class="tok-fn">calculateSalary</span>();
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Manager</span> <span class="tok-kw">extends</span> <span class="tok-typ">Employee</span> {
+    <span class="tok-kw">double</span> base, bonus;
+    Manager(String name, <span class="tok-kw">double</span> base, <span class="tok-kw">double</span> bonus) {
+        <span class="tok-kw">super</span>(name);
+        <span class="tok-kw">this</span>.base = base;
+        <span class="tok-kw">this</span>.bonus = bonus;
+    }
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">double</span> <span class="tok-fn">calculateSalary</span>() { <span class="tok-kw">return</span> base + bonus; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Developer</span> <span class="tok-kw">extends</span> <span class="tok-typ">Employee</span> {
+    <span class="tok-kw">double</span> hours, rate;
+    Developer(String name, <span class="tok-kw">double</span> hours, <span class="tok-kw">double</span> rate) {
+        <span class="tok-kw">super</span>(name);
+        <span class="tok-kw">this</span>.hours = hours;
+        <span class="tok-kw">this</span>.rate = rate;
+    }
+    <span class="tok-com">@Override</span>
+    <span class="tok-kw">double</span> <span class="tok-fn">calculateSalary</span>() { <span class="tok-kw">return</span> hours * rate; }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">EmpDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Employee[] staff = {
+            <span class="tok-kw">new</span> Manager(<span class="tok-str">"Rahul"</span>, <span class="tok-num">50000</span>, <span class="tok-num">10000</span>),
+            <span class="tok-kw">new</span> Developer(<span class="tok-str">"Priya"</span>, <span class="tok-num">160</span>, <span class="tok-num">500</span>)
+        };
+        <span class="tok-kw">for</span> (Employee e : staff) {
+            e.<span class="tok-fn">showName</span>();
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"  Salary: "</span> + e.<span class="tok-fn">calculateSalary</span>());
+        }
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>abstract class Employee
+→ abstract, can't instantiate.
+
+Employee(String name) { this.name = name; }
+→ Constructor — runs via super(name) in subclasses.
+
+void showName() { ... }
+→ concrete method, shared by all employees.
+
+abstract double calculateSalary();
+→ no formula here — subclasses must define.
+
+class Manager extends Employee
+→ super(name) calls Employee constructor → name set.
+→ base, bonus fields.
+→ calculateSalary() → base + bonus.
+
+class Developer extends Employee
+→ super(name) → name set.
+→ hours, rate fields.
+→ calculateSalary() → hours * rate.
+
+Employee[] staff = { new Manager(...), new Developer(...) }
+→ Array of Employee references, different concrete types (upcasting).
+
+for each e:
+  e.showName() → concrete, inherited.
+  e.calculateSalary() → runtime: each subclass's version.
+    Manager("Rahul",50000,10000) → 60000.0
+    Developer("Priya",160,500) → 80000.0
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Employee: Rahul
+  Salary: 60000.0
+Employee: Priya
+  Salary: 80000.0
+</code></pre>
+
+<p><strong>Why It Works:</strong> Abstraction + polymorphism. Common code (name, showName) parent mein; specific logic (salary) children mein. Naya employee type (Intern) add karo, loop same chalega.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>13.6 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is an abstract class? An abstract method?</p>
+<p><span class="level-tag level-1">Level 1</span> Can we instantiate an abstract class?</p>
+<p><span class="level-tag level-2">Level 2</span> Can abstract classes have constructors? When do they run?</p>
+<p><span class="level-tag level-2">Level 2</span> Can abstract classes have static methods? Can static methods be abstract?</p>
+<p><span class="level-tag level-2">Level 2</span> Differentiate abstract class and concrete class.</p>
+<p><span class="level-tag level-3">Level 3</span> Create an abstract class <code>Vehicle</code> with abstract <code>start()</code> and concrete <code>stop()</code>. Subclasses <code>Car</code>, <code>Bike</code>.</p>
+<p><span class="level-tag level-4">Level 4</span> Compare abstract class vs interface (table).</p>
+<p><span class="level-tag level-5">Level 5</span> Why can't static methods be abstract? Reason from first principles.</p>
+
+<!-- EXAM -->
+<h3>13.7 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Abstract class:</strong> A class declared <code>abstract</code>; cannot be instantiated; may have abstract methods.</li>
+<li><strong>Abstract method:</strong> A method with no body; subclasses must implement it.</li>
+<li><strong>Concrete method:</strong> A method with a body.</li>
+<li><strong>Concrete class:</strong> A non-abstract class that can be instantiated.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is an abstract class? Why is it used?</li>
+<li>Can abstract classes have constructors, variables, static methods?</li>
+<li>Can we instantiate an abstract class?</li>
+<li>What are the rules of abstract methods?</li>
+<li>Differentiate abstract class, concrete class, and interface.</li>
+<li>Why can't static methods be abstract?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can an abstract class have zero abstract methods?</li>
+<li>Does an abstract class constructor ever execute?</li>
+<li>If a subclass doesn't implement all abstract methods, what happens?</li>
+<li>Can you create a reference of an abstract class?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Abstract class can be instantiated: (a) yes (b) no (c) sometimes (d) only with abstract methods <strong>Ans: (b)</strong></li>
+<li>Abstract method has: (a) body (b) no body (c) default (d) static <strong>Ans: (b)</strong></li>
+<li>Abstract class can have: (a) variables (b) constructors (c) static methods (d) all <strong>Ans: (d)</strong></li>
+<li><code>abstract static</code> is: (a) valid (b) invalid (c) recommended (d) default <strong>Ans: (b)</strong></li>
+<li>Concrete subclass must implement: (a) some (b) all abstract methods (c) none (d) static <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Abstract class = incomplete blueprint; <code>new</code> se instantiate nahi.</li>
+<li>Abstract method = no body; subclasses must implement.</li>
+<li>Abstract class can have: fields, concrete methods, static methods, constructors. (NOT abstract static methods.)</li>
+<li>Constructor runs via <code>super()</code> when subclass object created.</li>
+<li>Class with any abstract method must be declared abstract.</li>
+<li>Abstract class with no abstract method is still abstract (just can't instantiate).</li>
+<li>Concrete subclass must implement all inherited abstract methods.</li>
+<li>Use when: shared code + force subclasses to define specific behaviour.</li>
+</ul>
+
+</div> <!-- end chapter 13 -->

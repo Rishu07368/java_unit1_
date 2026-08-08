@@ -1,0 +1,409 @@
+<!-- ================================================================ -->
+<!-- MASTER REVISION SECTION & FINAL TEST                              -->
+<!-- ================================================================ -->
+<div class="chapter" id="master">
+<h2 class="chapter-title">Master Revision Section &amp; Final Test</h2>
+
+<p>Yeh section poore syllabus ka quick revision hai. Exam se pehle yaha se revise karo. Har topic ka one-page summary, cheat sheets, comparison tables, common mistakes, aur ek complete final test (with answer key) included hai.</p>
+
+<!-- 1. ONE PAGE PER TOPIC -->
+<h3>1. One-Page-Per-Topic Revision</h3>
+
+<h4>Java Fundamentals</h4>
+<ul>
+<li>Java = high-level, OOP, platform-independent (James Gosling, 1995, Sun/Oracle).</li>
+<li>Flow: <code>.java</code> → <code>javac</code> → bytecode (<code>.class</code>) → JVM → execution.</li>
+<li>JDK ⊃ JRE ⊃ JVM. JDK = dev tools + JRE; JRE = JVM + libs; JVM = bytecode executor.</li>
+<li>Bytecode = OS-neutral; each OS has its own JVM → "Write Once, Run Anywhere".</li>
+<li>JIT compiles hot bytecode to native code → performance.</li>
+<li>8 primitives: byte(1), short(2), int(4), long(8), float(4), double(8), char(2), boolean.</li>
+<li>3 variable types: local (no default), instance (per object), static (per class).</li>
+<li>Java strictly pass-by-value.</li>
+<li>Operators: arithmetic, relational, logical (&&/|| short-circuit), bitwise, assignment, ternary, instanceof.</li>
+<li>Control: if/else-if/switch (selection); while/do-while/for (iteration); break/continue.</li>
+</ul>
+
+<h4>OOP Four Pillars</h4>
+<ul>
+<li>Encapsulation: bundle data+methods, data private (getters/setters).</li>
+<li>Abstraction: hide implementation (abstract class / interface).</li>
+<li>Inheritance: <code>extends</code>, code reuse; constructor order parent→child.</li>
+<li>Polymorphism: overloading (compile-time) + overriding (runtime).</li>
+</ul>
+
+<h4>Classes</h4>
+<ul>
+<li>Class = fields + methods + constructors + static members.</li>
+<li>Object = <code>new</code>; reference on stack, object on heap.</li>
+<li>Instance per-object; static per-class shared.</li>
+<li>Constructor: name=class, no return type, auto with <code>new</code>; default/parameterized/overloaded.</li>
+<li><code>this</code> = current object (shadowing, chaining); <code>super</code> = parent.</li>
+<li>Inheritance types: single, multilevel, hierarchical (supported); multiple (not via classes).</li>
+<li>All classes extend <code>Object</code> implicitly.</li>
+</ul>
+
+<h4>Polymorphism</h4>
+<ul>
+<li>Overloading: same name, different params, compile-time.</li>
+<li>Overriding: same name+params, parent-child, runtime (dynamic dispatch).</li>
+<li>Upcasting: <code>Parent p = new Child();</code> enables runtime polymorphism.</li>
+<li>Static methods → method hiding (reference type decides, not object).</li>
+<li><code>@Override</code> recommended.</li>
+</ul>
+
+<h4>Abstract &amp; Interface</h4>
+<ul>
+<li>Abstract class: <code>abstract</code>, no <code>new</code>, can have fields/constructors/concrete methods; abstract method = no body.</li>
+<li>Interface: pure contract; <code>implements</code>; multiple allowed; default/static methods (Java 8+).</li>
+<li>Interface vs abstract: contract+no state vs partial impl+state.</li>
+</ul>
+
+<h4>Inner Classes</h4>
+<ul>
+<li>Static nested (no outer obj), Inner (member, needs outer obj, accesses private), Local (in method), Anonymous (nameless, one-time).</li>
+</ul>
+
+<h4>Access Control</h4>
+<ul>
+<li><code>private</code> &lt; default &lt; <code>protected</code> &lt; <code>public</code>.</li>
+<li>Top-level class: only public or default.</li>
+</ul>
+
+<h4>Packages</h4>
+<ul>
+<li>Package = namespace grouping; folder mirrors name.</li>
+<li><code>import pkg.Class;</code> / <code>import pkg.*;</code> (no subpackages).</li>
+<li><code>java.lang</code> auto-imported.</li>
+</ul>
+
+<h4>Exception Handling</h4>
+<ul>
+<li>Hierarchy: Throwable → Error / Exception → IOException(checked) / RuntimeException(unchecked).</li>
+<li>try (risky) / catch (handle) / finally (always) / throw (object) / throws (declare).</li>
+<li>Checked = compile-enforced; Unchecked = RuntimeException subclasses.</li>
+<li>Custom exception: extend Exception (checked) or RuntimeException (unchecked).</li>
+</ul>
+
+<h4>Algorithms</h4>
+<ul>
+<li>Linear search: O(n), unsorted OK.</li>
+<li>Binary search: O(log n), needs sorted.</li>
+<li>Bubble: O(n²), stable, adjacent swaps.</li>
+<li>Selection: O(n²) always, not stable, few swaps.</li>
+<li>Insertion: best O(n), worst O(n²), stable, great for nearly-sorted.</li>
+</ul>
+
+<!-- 2. JAVA SYNTAX CHEAT SHEET -->
+<h3>2. Java Syntax Cheat Sheet</h3>
+
+<pre><code><span class="tok-com">// Program structure</span>
+<span class="tok-kw">public class</span> <span class="tok-typ">Name</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hello"</span>);
+    }
+}
+
+<span class="tok-com">// Class with fields/methods</span>
+<span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    String name;
+    <span class="tok-kw">int</span> roll;
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() { }
+    <span class="tok-kw">static int</span> count;
+}
+
+<span class="tok-com">// Constructor</span>
+Student(String name, <span class="tok-kw">int</span> roll) {
+    <span class="tok-kw">this</span>.name = name; <span class="tok-kw">this</span>.roll = roll;
+}
+
+<span class="tok-com">// Inheritance</span>
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> { }
+<span class="tok-kw">super</span>(args);  <span class="tok-com">// first statement in constructor</span>
+
+<span class="tok-com">// Interface</span>
+<span class="tok-kw">interface</span> <span class="tok-typ">Drawable</span> { <span class="tok-kw">void</span> <span class="tok-fn">draw</span>(); }
+<span class="tok-kw">class</span> <span class="tok-typ">C</span> <span class="tok-kw">implements</span> <span class="tok-typ">Drawable</span> { <span class="tok-kw">public void</span> <span class="tok-fn">draw</span>() { } }
+
+<span class="tok-kw">// Abstract</span>
+<span class="tok-kw">abstract class</span> <span class="tok-typ">Shape</span> { <span class="tok-kw">abstract double</span> <span class="tok-fn">area</span>(); }
+
+<span class="tok-com">// Exception</span>
+<span class="tok-kw">try</span> { } <span class="tok-kw">catch</span> (<span class="tok-typ">Exception</span> e) { } <span class="tok-kw">finally</span> { }
+<span class="tok-kw">throw new</span> <span class="tok-typ">ArithmeticException</span>(<span class="tok-str">"msg"</span>);
+<span class="tok-kw">void</span> <span class="tok-fn">m</span>() <span class="tok-kw">throws</span> <span class="tok-typ">IOException</span> { }
+
+<span class="tok-com">// Loop</span>
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i=<span class="tok-num">0</span>; i&lt;n; i++) { }
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : arr) { }
+
+<span class="tok-com">// Array</span>
+<span class="tok-kw">int</span>[] a = <span class="tok-kw">new int</span>[<span class="tok-num">5</span>];
+<span class="tok-kw">int</span>[] b = {<span class="tok-num">1</span>,<span class="tok-num">2</span>,<span class="tok-num">3</span>};
+<span class="tok-kw">int</span>[][] m = <span class="tok-kw">new int</span>[<span class="tok-num">3</span>][<span class="tok-num">4</span>];
+
+<span class="tok-com">// Package</span>
+<span class="tok-kw">package</span> mypack;
+<span class="tok-kw">import</span> mypack.Class;
+</code></pre>
+
+<!-- 3. OOP CHEAT SHEET -->
+<h3>3. OOP Cheat Sheet</h3>
+<table>
+<tr><th>Concept</th><th>Definition</th><th>Keyword</th></tr>
+<tr><td>Class</td><td>Blueprint</td><td>class</td></tr>
+<tr><td>Object</td><td>Instance</td><td>new</td></tr>
+<tr><td>Encapsulation</td><td>Bundle + protect data</td><td>private + getters</td></tr>
+<tr><td>Abstraction</td><td>Hide impl</td><td>abstract / interface</td></tr>
+<tr><td>Inheritance</td><td>Acquire parent</td><td>extends</td></tr>
+<tr><td>Polymorphism</td><td>Many forms</td><td>overload / override</td></tr>
+</table>
+
+<!-- 4. CONSTRUCTOR CHEAT SHEET -->
+<h3>4. Constructor Cheat Sheet</h3>
+<table>
+<tr><th>Aspect</th><th>Rule</th></tr>
+<tr><td>Name</td><td>Same as class</td></tr>
+<tr><td>Return type</td><td>None (not even void)</td></tr>
+<tr><td>Called</td><td>Automatically with new</td></tr>
+<tr><td>Default</td><td>Java provides if none written; vanishes if any written</td></tr>
+<tr><td>Overloading</td><td>Yes, different param lists</td></tr>
+<tr><td>this(...)</td><td>Call another constructor; must be first</td></tr>
+<tr><td>Inherited?</td><td>No (but called via super)</td></tr>
+</table>
+
+<!-- 5. INHERITANCE CHEAT SHEET -->
+<h3>5. Inheritance Cheat Sheet</h3>
+<table>
+<tr><th>Aspect</th><th>Rule</th></tr>
+<tr><td>Keyword</td><td>extends</td></tr>
+<tr><td>Constructor order</td><td>Parent first, then child</td></tr>
+<tr><td>super(...)</td><td>Call parent constructor; first statement</td></tr>
+<tr><td>super.method/field</td><td>Access parent's (shadowed/overridden)</td></tr>
+<tr><td>Private inherited?</td><td>Exist but not directly accessible</td></tr>
+<tr><td>Multiple inheritance</td><td>No (classes); Yes (interfaces)</td></tr>
+<tr><td>Root</td><td>Object (all extend)</td></tr>
+<tr><td>IS-A vs HAS-A</td><td>Inheritance vs Composition</td></tr>
+</table>
+
+<!-- 6. POLYMORPHISM CHEAT SHEET -->
+<h3>6. Polymorphism Cheat Sheet</h3>
+<table>
+<tr><th>Overloading</th><th>Overriding</th></tr>
+<tr><td>Same class</td><td>Parent-child</td></tr>
+<tr><td>Different params</td><td>Same params</td></tr>
+<tr><td>Compile-time</td><td>Runtime</td></tr>
+<tr><td>Static binding</td><td>Dynamic binding</td></tr>
+<tr><td>Return type can differ (not distinguishing)</td><td>Same or covariant</td></tr>
+<tr><td>Access: any</td><td>Same or wider</td></tr>
+<tr><td>final: can overload</td><td>final: cannot override</td></tr>
+<tr><td>static: can overload</td><td>static: hiding not overriding</td></tr>
+</table>
+
+<!-- 7. ACCESS MODIFIER TABLE -->
+<h3>7. Access Modifier Table</h3>
+<table>
+<tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (diff pkg)</th><th>World</th></tr>
+<tr><td>private</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+<tr><td>default</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+<tr><td>protected</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+<tr><td>public</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+</table>
+
+<!-- 8. EXCEPTION HANDLING CHEAT SHEET -->
+<h3>8. Exception Handling Cheat Sheet</h3>
+<table>
+<tr><th>Keyword</th><th>Use</th></tr>
+<tr><td>try</td><td>Risky code</td></tr>
+<tr><td>catch</td><td>Handle matching exception</td></tr>
+<tr><td>finally</td><td>Always runs (cleanup)</td></tr>
+<tr><td>throw</td><td>Throw an exception object</td></tr>
+<tr><td>throws</td><td>Declare possible exception (method signature)</td></tr>
+</table>
+<table>
+<tr><th>Checked</th><th>Unchecked</th></tr>
+<tr><td>IOException, SQLException, FileNotFoundException</td><td>ArithmeticException, NullPointerException, ArrayIndexOutOfBounds, NumberFormatException</td></tr>
+<tr><td>Compile-enforced</td><td>Not compile-enforced</td></tr>
+<tr><td>Subclass of Exception (not RuntimeException)</td><td>Subclass of RuntimeException</td></tr>
+</table>
+
+<!-- 9. SEARCHING & SORTING COMPLEXITY TABLE -->
+<h3>9. Searching &amp; Sorting Complexity Table</h3>
+<table>
+<tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th><th>Sorted needed?</th></tr>
+<tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>—</td><td>No</td></tr>
+<tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td><td>—</td><td>Yes</td></tr>
+<tr><td>Bubble Sort</td><td>O(n)*</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td><td>—</td></tr>
+<tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td><td>—</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td><td>—</td></tr>
+</table>
+<p><em>* Bubble O(n) only with swap-flag optimization.</em></p>
+
+<!-- 10. IMPORTANT JAVA KEYWORDS -->
+<h3>10. Important Java Keywords</h3>
+<table>
+<tr><th>Keyword</th><th>Meaning</th></tr>
+<tr><td>class</td><td>Define a class</td></tr>
+<tr><td>interface</td><td>Define an interface</td></tr>
+<tr><td>abstract</td><td>Abstract class/method</td></tr>
+<tr><td>extends</td><td>Inherit a class</td></tr>
+<tr><td>implements</td><td>Implement an interface</td></tr>
+<tr><td>new</td><td>Create an object</td></tr>
+<tr><td>this</td><td>Current object</td></tr>
+<tr><td>super</td><td>Parent reference</td></tr>
+<tr><td>static</td><td>Class-level member</td></tr>
+<tr><td>final</td><td>Constant / non-overridable / non-inheritable</td></tr>
+<tr><td>public/private/protected</td><td>Access modifiers</td></tr>
+<tr><td>void</td><td>No return value</td></tr>
+<tr><td>return</td><td>Return a value / exit method</td></tr>
+<tr><td>if/else/switch</td><td>Selection</td></tr>
+<tr><td>for/while/do</td><td>Iteration</td></tr>
+<tr><td>break/continue</td><td>Loop control</td></tr>
+<tr><td>try/catch/finally</td><td>Exception handling</td></tr>
+<tr><td>throw/throws</td><td>Throw/declare exception</td></tr>
+<tr><td>package/import</td><td>Package declaration/import</td></tr>
+<tr><td>instanceof</td><td>Type check</td></tr>
+<tr><td>enum</td><td>Enumeration</td></tr>
+</table>
+
+<!-- 11. COMMON MISTAKES -->
+<h3>11. Common Mistakes</h3>
+<div class="callout callout-mistake">
+<ul>
+<li>Forgetting <code>i++</code> in while loop → infinite loop.</li>
+<li>Using <code>=</code> instead of <code>==</code> in conditions.</li>
+<li>Integer division: <code>5/2 = 2</code>, not <code>2.5</code>.</li>
+<li><code>float f = 3.14;</code> without <code>f</code> → error.</li>
+<li>Array index out of range → <code>ArrayIndexOutOfBoundsException</code>.</li>
+<li>Comparing Strings with <code>==</code> instead of <code>.equals()</code>.</li>
+<li>Local variable used without initialization.</li>
+<li>Forgetting <code>break</code> in switch → fall-through.</li>
+<li>Constructor with return type → becomes a method, not constructor.</li>
+<li><code>this.name = name</code> missing <code>this</code> → field unchanged (shadowing).</li>
+<li>Implementing interface method without <code>public</code> → compile error.</li>
+<li>Not calling <code>super(args)</code> when parent has only parameterized constructor.</li>
+<li>Catching generic <code>Exception</code> before specific → "already caught" error.</li>
+<li>Confusing <code>throw</code> (action) with <code>throws</code> (declaration).</li>
+<li>Top-level class declared <code>private</code> → invalid.</li>
+<li>Forgetting <code>-d</code> when compiling packaged code → runtime class not found.</li>
+<li>Assuming static methods are overridden (they're hidden).</li>
+</ul>
+</div>
+
+<!-- 12. FREQUENTLY CONFUSED CONCEPTS -->
+<h3>12. Frequently Confused Concepts</h3>
+<table>
+<tr><th>Concept A</th><th>Concept B</th><th>Key difference</th></tr>
+<tr><td>Class</td><td>Object</td><td>Blueprint vs instance</td></tr>
+<tr><td>Encapsulation</td><td>Abstraction</td><td>Protect data vs hide implementation</td></tr>
+<tr><td>Overloading</td><td>Overriding</td><td>Compile-time vs runtime</td></tr>
+<tr><td>Abstract class</td><td>Interface</td><td>Partial impl + state vs pure contract</td></tr>
+<tr><td>Inheritance</td><td>Composition</td><td>IS-A vs HAS-A</td></tr>
+<tr><td>this</td><td>super</td><td>Current object vs parent</td></tr>
+<tr><td>static</td><td>instance</td><td>Per-class vs per-object</td></tr>
+<tr><td>throw</td><td>throws</td><td>Action vs declaration</td></tr>
+<tr><td>Checked</td><td>Unchecked</td><td>Compile-enforced vs runtime</td></tr>
+<tr><td>JDK</td><td>JRE</td><td>Dev tools + JRE vs JVM + libs</td></tr>
+<tr><td>==</td><td>.equals()</td><td>Reference vs content</td></tr>
+<tr><td>Static nested</td><td>Inner</td><td>No outer obj vs needs outer obj</td></tr>
+</table>
+
+<!-- 13. UNIVERSITY EXAM CHECKLIST -->
+<h3>13. University Exam Checklist</h3>
+<p>Exam se pehle confirm karo ki tum in sab topics par confident ho:</p>
+<ul>
+<li>☐ Java features + architecture diagram (javac→bytecode→JVM).</li>
+<li>☐ JDK/JRE/JVM difference + relationship diagram.</li>
+<li>☐ Bytecode + platform independence explanation.</li>
+<li>☐ Reflection basics + use cases.</li>
+<li>☐ OOP four pillars with examples + analogies.</li>
+<li>☐ Class vs object (table + memory diagram).</li>
+<li>☐ Constructors: types, overloading, this, super, execution order.</li>
+<li>☐ Inheritance: types, super, constructor chain, why no multiple (classes).</li>
+<li>☐ Overloading vs overriding (table).</li>
+<li>☐ Dynamic method dispatch + upcasting trace.</li>
+<li>☐ Abstract class rules (all the "can it have..." questions).</li>
+<li>☐ Interface vs abstract class (table).</li>
+<li>☐ Default methods + diamond resolution.</li>
+<li>☐ Nested class types + differences.</li>
+<li>☐ Access modifier table.</li>
+<li>☐ Packages: create, import, -d flag.</li>
+<li>☐ Exception hierarchy + try/catch/finally/throw/throws.</li>
+<li>☐ Checked vs unchecked.</li>
+<li>☐ Custom exceptions.</li>
+<li>☐ Linear + binary search (algorithm, complexity).</li>
+<li>☐ Bubble + selection + insertion sort (algorithm, dry run, complexity, stability).</li>
+</ul>
+
+<!-- 14. FINAL PRACTICE TEST -->
+<h3>14. Final Practice Test</h3>
+
+<p>Poore syllabus ko cover karne wala test. Pehle khud solve karo, phir answer key (next section) se check karo.</p>
+
+<h4>Section A — Multiple Choice (1 mark each)</h4>
+<ol>
+<li>Java compiler produces: (a) machine code (b) bytecode (c) source (d) assembly</li>
+<li>Size of <code>int</code> in Java: (a) 2 bytes (b) 4 bytes (c) 8 bytes (d) depends on OS</li>
+<li><code>5 / 2</code> evaluates to: (a) 2.5 (b) 2 (c) 3 (d) error</li>
+<li>Default value of <code>boolean</code> instance variable: (a) 0 (b) null (c) false (d) true</li>
+<li>Which is NOT a primitive? (a) int (b) String (c) char (d) boolean</li>
+<li>Keyword for inheritance: (a) implements (b) extends (c) inherits (d) super</li>
+<li>Constructor return type: (a) void (b) class name (c) none (d) int</li>
+<li>Overloading is which polymorphism: (a) runtime (b) compile-time (c) both (d) neither</li>
+<li><code>finally</code> executes: (a) only on exception (b) only if no exception (c) always (d) never</li>
+<li><code>NullPointerException</code> is: (a) checked (b) unchecked (c) error (d) none</li>
+<li>Binary search requires: (a) sorted array (b) unsorted (c) any (d) empty</li>
+<li>Which sort is best for nearly-sorted data? (a) bubble (b) selection (c) insertion (d) none</li>
+<li>Auto-imported package: (a) java.util (b) java.io (c) java.lang (d) java.net</li>
+<li>Top-level class can be: (a) private (b) public or default (c) protected (d) all</li>
+<li>All classes implicitly extend: (a) Class (b) Object (c) Super (d) Base</li>
+<li>Interface fields are implicitly: (a) private (b) public static final (c) default (d) protected</li>
+<li><code>throw</code> is used to: (a) declare (b) throw object (c) catch (d) ignore</li>
+<li>Worst case of binary search: (a) O(1) (b) O(log n) (c) O(n) (d) O(n²)</li>
+<li>Which sort is NOT stable? (a) bubble (b) insertion (c) selection (d) merge</li>
+<li><code>super(...)</code> must be: (a) last statement (b) first statement (c) anywhere (d) optional always</li>
+</ol>
+
+<h4>Section B — Short Answer (2-3 marks each)</h4>
+<ol start="21">
+<li>Differentiate JDK, JRE, and JVM.</li>
+<li>What is bytecode? Why is it important?</li>
+<li>Explain the four pillars of OOP briefly.</li>
+<li>Differentiate class and object.</li>
+<li>What is method overloading? Give an example.</li>
+<li>What is dynamic method dispatch?</li>
+<li>Differentiate <code>throw</code> and <code>throws</code>.</li>
+<li>What is the difference between checked and unchecked exceptions?</li>
+<li>Explain <code>this</code> and <code>super</code> keywords.</li>
+<li>What is the use of <code>finally</code> block?</li>
+<li>Differentiate abstract class and interface.</li>
+<li>What is the diamond problem? How does Java avoid it?</li>
+<li>List the four types of nested classes.</li>
+<li>Draw the exception hierarchy.</li>
+<li>Explain IS-A vs HAS-A relationship.</li>
+</ol>
+
+<h4>Section C — Long Answer (5-6 marks each)</h4>
+<ol start="36">
+<li>Explain Java architecture with a diagram (source → bytecode → execution). Mention JIT.</li>
+<li>Explain inheritance in Java. Discuss types, <code>super</code>, constructor order. Why no multiple inheritance via classes?</li>
+<li>Explain polymorphism in Java with overloading and overriding examples. Include dynamic dispatch.</li>
+<li>Explain exception handling with <code>try/catch/finally/throw/throws</code> and a complete example with dry run.</li>
+<li>Explain abstract classes with all rules (variables, constructors, static methods, instantiation).</li>
+<li>Explain interfaces. Compare with abstract classes. Explain default methods and multiple inheritance.</li>
+<li>Explain linear search and binary search with algorithms, dry runs, and complexity comparison.</li>
+<li>Explain bubble sort with algorithm, dry run on [5,3,8,1], and complexity.</li>
+</ol>
+
+<h4>Section D — Programming (5 marks each)</h4>
+<ol start="44">
+<li>Write a Java program to create a <code>Student</code> class with fields, constructor, and a method to display details. Create 2 objects.</li>
+<li>Implement a <code>BankAccount</code> class with private balance, deposit/withdraw methods, and demonstrate encapsulation.</li>
+<li>Create an abstract class <code>Shape</code> with abstract <code>area()</code>. Subclasses <code>Circle</code>, <code>Rectangle</code>. Use a Shape reference array.</li>
+<li>Write a program demonstrating method overloading (add for 2 int, 3 int, 2 double).</li>
+<li>Implement binary search and demonstrate on a sorted array.</li>
+<li>Write a program that handles <code>ArrayIndexOutOfBoundsException</code> and <code>ArithmeticException</code> with try-catch-finally.</li>
+<li>Create a custom exception <code>InvalidAgeException</code> and use it in a voting eligibility checker.</li>
+<li>Demonstrate multilevel inheritance: <code>Person → Employee → Manager</code> with constructors using <code>super</code>.</li>
+</ol>
+
+</div> <!-- end master revision part 1 -->

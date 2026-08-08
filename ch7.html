@@ -1,0 +1,507 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 7: SORTING ALGORITHMS                                     -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch7">
+<h2 class="chapter-title">Chapter 7: Sorting Algorithms</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Bubble Sort, Selection Sort, aur Insertion Sort ko intuition se samajh sakte ho.</li>
+<li>Teenon ka algorithm, pseudocode, code, dry run, aur complexity bata sakte ho.</li>
+<li>Array transformations step-by-step visualize kar sakte ho.</li>
+<li>Teenon mein compare karke best situation choose kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 4 (loops, nested loops) aur Chapter 5 (arrays).</p>
+</div>
+
+<!-- SECTION 7.1: WHAT IS SORTING -->
+<h3>7.1 What is Sorting?</h3>
+
+<p>Sorting ka matlab hai: array ke elements ko ek specific order (ascending ya descending) mein arrange karna. Sorting bahut important hai kyunki:</p>
+<ul>
+<li>Searching fast hoti hai (binary search sorted array par kaam karta hai).</li>
+<li>Data readable aur organized hota hai.</li>
+<li>Bahut saare algorithms sorted data assume karte hain.</li>
+</ul>
+
+<p>Hum teen basic sorting algorithms padhenge: <strong>Bubble Sort</strong>, <strong>Selection Sort</strong>, <strong>Insertion Sort</strong>. Teenon O(n²) average/worst complexity ke hain, lekin different strategies use karte hain.</p>
+
+<!-- BUBBLE SORT -->
+<h3>7.2 Bubble Sort</h3>
+
+<h4>7.2.1 Problem Statement</h4>
+<p>Sort an array of n numbers in ascending order using Bubble Sort.</p>
+
+<h4>7.2.2 Intuition</h4>
+<div class="callout callout-intuition">
+<p>Bubble sort ka idea: baar-baar adjacent pairs compare karo, aur agar order galat hai to swap kar do. Har full pass ke baad, sabse bada element "bubble" ki tarah end tak pahunch jaata hai — isliye naam "bubble" sort. Jaise paani mein bubble upar aata hai, waise sabse bada element right end tak aata hai.</p>
+<p>Example: socho students height ke order mein line mein lagne hain. Har student apne padosi se compare kare, agar chhota hai to aage aa jaaye. Baar-baar karne se sabse bada student end tak jaata hai.</p>
+</div>
+
+<h4>7.2.3 Algorithm</h4>
+<ol>
+<li>For <code>i</code> from 0 to n-1 (number of passes):</li>
+<li>&nbsp;&nbsp;For <code>j</code> from 0 to n-1-i-1:</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;If <code>arr[j] &gt; arr[j+1]</code>, swap them.</li>
+<li>After n-1 passes, array is sorted.</li>
+</ol>
+
+<h4>7.2.4 Pseudocode</h4>
+<pre><code>function bubbleSort(arr):
+    n ← length(arr)
+    for i ← 0 to n-2:
+        for j ← 0 to n-2-i:
+            if arr[j] &gt; arr[j+1]:
+                swap(arr[j], arr[j+1])
+</code></pre>
+
+<h4>7.2.5 Visual Representation (Array Transformation)</h4>
+<p>arr = [5, 3, 8, 1]</p>
+<div class="diagram">
+Pass 1 (i=0): j goes 0..2
+  j=0: 5,3 → swap → [3,5,8,1]
+  j=1: 5,8 → no swap → [3,5,8,1]
+  j=2: 8,1 → swap → [3,5,1,8]    ← 8 (largest) at end
+Pass 2 (i=1): j goes 0..1
+  j=0: 3,5 → no swap → [3,5,1,8]
+  j=1: 5,1 → swap → [3,1,5,8]    ← 5 in place
+Pass 3 (i=2): j goes 0..0
+  j=0: 3,1 → swap → [1,3,5,8]    ← sorted!
+</div>
+<div class="diagram-caption">Figure 7.1 — Bubble sort passes on [5,3,8,1]</div>
+
+<h4>7.2.6 Java Implementation</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">BubbleSort</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">sort</span>(<span class="tok-kw">int</span>[] arr) {
+        <span class="tok-kw">int</span> n = arr.length;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n - <span class="tok-num">1</span>; i++) {
+            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">0</span>; j &lt; n - <span class="tok-num">1</span> - i; j++) {
+                <span class="tok-kw">if</span> (arr[j] &gt; arr[j + <span class="tok-num">1</span>]) {
+                    <span class="tok-kw">int</span> temp = arr[j];
+                    arr[j] = arr[j + <span class="tok-num">1</span>];
+                    arr[j + <span class="tok-num">1</span>] = temp;
+                }
+            }
+        }
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">5</span>, <span class="tok-num">3</span>, <span class="tok-num">8</span>, <span class="tok-num">1</span>};
+        <span class="tok-fn">sort</span>(arr);
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : arr) System.out.<span class="tok-fn">print</span>(x + <span class="tok-str">" "</span>);
+    }
+}
+</code></pre>
+
+<h4>7.2.7 Line-by-Line Explanation</h4>
+<pre><code>int n = arr.length;
+→ Array size.
+
+for (int i = 0; i &lt; n - 1; i++)
+→ n-1 passes chahiye. (Last element automatically sort ho jaata.)
+
+for (int j = 0; j &lt; n - 1 - i; j++)
+→ Inner loop adjacent pairs check karta hai.
+→ "n - 1 - i" kyunki har pass ke baad i elements end mein
+  sorted ho chuke hote hain, unhe compare karne ki zaroorat nahi.
+
+if (arr[j] &gt; arr[j + 1])
+→ Agar left element right se bada (wrong order).
+
+swap
+→ temp use karke do values exchange ki.
+</code></pre>
+
+<h4>7.2.8 Dry Run</h4>
+<p>arr = [5, 3, 8, 1]</p>
+<table class="dryrun">
+<tr><th>Pass (i)</th><th>j</th><th>Compare</th><th>Swap?</th><th>Array after</th></tr>
+<tr><td>0</td><td>0</td><td>5,3</td><td>yes</td><td>[3,5,8,1]</td></tr>
+<tr><td>0</td><td>1</td><td>5,8</td><td>no</td><td>[3,5,8,1]</td></tr>
+<tr><td>0</td><td>2</td><td>8,1</td><td>yes</td><td>[3,5,1,8]</td></tr>
+<tr><td>1</td><td>0</td><td>3,5</td><td>no</td><td>[3,5,1,8]</td></tr>
+<tr><td>1</td><td>1</td><td>5,1</td><td>yes</td><td>[3,1,5,8]</td></tr>
+<tr><td>2</td><td>0</td><td>3,1</td><td>yes</td><td>[1,3,5,8]</td></tr>
+</table>
+<p>Output: <code>1 3 5 8</code></p>
+
+<h4>7.2.9 Time Complexity</h4>
+<ul>
+<li><strong>Worst case:</strong> O(n²) — array reverse sorted.</li>
+<li><strong>Average case:</strong> O(n²).</li>
+<li><strong>Best case:</strong> O(n²) in basic version (even if already sorted, still does all passes). <em>With optimization (a flag to detect no swaps), best case O(n).</em></li>
+</ul>
+
+<h4>7.2.10 Space Complexity</h4>
+<p>O(1) — in-place sorting, sirf temp variable.</p>
+
+<h4>7.2.11 Advantages</h4>
+<ul>
+<li>Simple to understand aur implement.</li>
+<li>In-place (no extra memory).</li>
+<li>Stable sort (equal elements ka relative order preserve karta hai).</li>
+</ul>
+
+<h4>7.2.12 Disadvantages</h4>
+<ul>
+<li>Bahut slow — O(n²).</li>
+<li>Bahut swaps karta hai.</li>
+<li>Bade arrays ke liye unsuitable.</li>
+</ul>
+
+<h4>7.2.13 When to Use</h4>
+<ul>
+<li>Small arrays.</li>
+<li>When simplicity matters more than speed.</li>
+<li>Educational purposes.</li>
+</ul>
+
+<!-- SELECTION SORT -->
+<h3>7.3 Selection Sort</h3>
+
+<h4>7.3.1 Problem Statement</h4>
+<p>Sort an array in ascending order using Selection Sort.</p>
+
+<h4>7.3.2 Intuition</h4>
+<div class="callout callout-intuition">
+<p>Selection sort ka idea: har position ke liye, baaki array mein se <strong>minimum element dhundho</strong> aur usse current position par rakh do. Socho tumhare paas cards pile mein hain. Tum unhe sort karna chahte ho. Tum poore pile mein sabse chhota card dhundhte ho, nikal kar pehle position par rakhoge. Phir baaki mein se sabse chhota dhundho, doosre position par. Aise hi "select" karke rakh te jao.</p>
+<p>Isey "selection" isliye kehte hain kyunki tum har iteration mein <em>select</em> karte ho karta minimum element.</p>
+</div>
+
+<h4>7.3.3 Algorithm</h4>
+<ol>
+<li>For <code>i</code> from 0 to n-1:</li>
+<li>&nbsp;&nbsp;Assume <code>minIdx = i</code></li>
+<li>&nbsp;&nbsp;For <code>j</code> from i+1 to n-1:</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;If <code>arr[j] &lt; arr[minIdx]</code>, set <code>minIdx = j</code></li>
+<li>&nbsp;&nbsp;Swap <code>arr[i]</code> and <code>arr[minIdx]</code></li>
+</ol>
+
+<h4>7.3.4 Pseudocode</h4>
+<pre><code>function selectionSort(arr):
+    n ← length(arr)
+    for i ← 0 to n-2:
+        minIdx ← i
+        for j ← i+1 to n-1:
+            if arr[j] &lt; arr[minIdx]:
+                minIdx ← j
+        swap(arr[i], arr[minIdx])
+</code></pre>
+
+<h4>7.3.5 Visual Representation</h4>
+<p>arr = [5, 3, 8, 1]</p>
+<div class="diagram">
+Pass 1 (i=0): find min in [5,3,8,1] → 1 at idx 3
+              swap arr[0],arr[3] → [1,3,8,5]
+Pass 2 (i=1): find min in [3,8,5]   → 3 at idx 1 (already)
+              swap arr[1],arr[1] → [1,3,8,5]
+Pass 3 (i=2): find min in [8,5]     → 5 at idx 3
+              swap arr[2],arr[3] → [1,3,5,8]   sorted!
+</div>
+<div class="diagram-caption">Figure 7.2 — Selection sort passes on [5,3,8,1]</div>
+
+<h4>7.3.6 Java Implementation</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">SelectionSort</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">sort</span>(<span class="tok-kw">int</span>[] arr) {
+        <span class="tok-kw">int</span> n = arr.length;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n - <span class="tok-num">1</span>; i++) {
+            <span class="tok-kw">int</span> minIdx = i;
+            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = i + <span class="tok-num">1</span>; j &lt; n; j++) {
+                <span class="tok-kw">if</span> (arr[j] &lt; arr[minIdx]) {
+                    minIdx = j;
+                }
+            }
+            <span class="tok-com">// swap arr[i] and arr[minIdx]</span>
+            <span class="tok-kw">int</span> temp = arr[i];
+            arr[i] = arr[minIdx];
+            arr[minIdx] = temp;
+        }
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">5</span>, <span class="tok-num">3</span>, <span class="tok-num">8</span>, <span class="tok-num">1</span>};
+        <span class="tok-fn">sort</span>(arr);
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : arr) System.out.<span class="tok-fn">print</span>(x + <span class="tok-str">" "</span>);
+    }
+}
+</code></pre>
+
+<h4>7.3.7 Line-by-Line Explanation</h4>
+<pre><code>for (int i = 0; i &lt; n - 1; i++)
+→ n-1 passes. Har pass mein i-th position par correct element
+  place hoga.
+
+int minIdx = i;
+→ Assume i-th element is minimum.
+
+for (int j = i + 1; j &lt; n; j++)
+→ Baaki elements (i ke baad wale) se compare.
+
+if (arr[j] &lt; arr[minIdx]) minIdx = j;
+→ Agar koi element current min se chhota, uska index yaad rakh.
+
+swap arr[i] and arr[minIdx]
+→ Loop ke baad, i-th position par actual min rakh do.
+  (Agar minIdx == i, swap khud ke saath — no harm.)
+</code></pre>
+
+<h4>7.3.8 Dry Run</h4>
+<p>arr = [5, 3, 8, 1]</p>
+<table class="dryrun">
+<tr><th>i</th><th>minIdx initial</th><th>j scan</th><th>final minIdx</th><th>Array after swap</th></tr>
+<tr><td>0</td><td>0 (5)</td><td>j=1:3&lt;5→min=1; j=2:8 no; j=3:1&lt;3→min=3</td><td>3</td><td>[1,3,8,5]</td></tr>
+<tr><td>1</td><td>1 (3)</td><td>j=2:8 no; j=3:5 no</td><td>1</td><td>[1,3,8,5]</td></tr>
+<tr><td>2</td><td>2 (8)</td><td>j=3:5&lt;8→min=3</td><td>3</td><td>[1,3,5,8]</td></tr>
+</table>
+<p>Output: <code>1 3 5 8</code></p>
+
+<h4>7.3.9 Time Complexity</h4>
+<ul>
+<li><strong>Worst case:</strong> O(n²).</li>
+<li><strong>Average case:</strong> O(n²).</li>
+<li><strong>Best case:</strong> O(n²) — even if sorted, it still scans for minimum.</li>
+</ul>
+<p>Selection sort ka comparisons count hamesha ~n²/2 rehta hai, chahe input sorted ho ya nahi.</p>
+
+<h4>7.3.10 Space Complexity</h4>
+<p>O(1) — in-place.</p>
+
+<h4>7.3.11 Advantages</h4>
+<ul>
+<li>Swaps kam hote hain (max n-1 swaps) — useful jab swaps expensive hain.</li>
+<li>In-place.</li>
+<li>Simple.</li>
+</ul>
+
+<h4>7.3.12 Disadvantages</h4>
+<ul>
+<li>O(n²) — slow for large arrays.</li>
+<li><strong>Not stable</strong> — equal elements ka relative order change ho sakta hai.</li>
+<li>Best case bhi O(n²).</li>
+</ul>
+
+<h4>7.3.13 When to Use</h4>
+<ul>
+<li>When swaps are expensive (writes limited).</li>
+<li>Small arrays.</li>
+<li>When stability not required.</li>
+</ul>
+
+<!-- INSERTION SORT -->
+<h3>7.4 Insertion Sort</h3>
+
+<h4>7.4.1 Problem Statement</h4>
+<p>Sort an array in ascending order using Insertion Sort.</p>
+
+<h4>7.4.2 Intuition</h4>
+<div class="callout callout-intuition">
+<p>Insertion sort ka idea bilkul playing cards sort karne jaisa hai. Socho tumhare haath mein cards hain, ek-ek karke aate hain. Tum har naya card ko uski sahi position par <em>insert</em> karte ho already-sorted cards ke beech mein. Pehla card automatically sorted hai. Doosra card aaye → pehle se compare → sahi jagah insert. Teesra aaye → pehle se do tak compare → sahi jagah. Aise hi.</p>
+<p>Array mein: hum assume karte hain ki left part sorted hai, right part unsorted. Har iteration mein unsorted part ka first element uthate hain aur sorted part mein uski sahi position par insert karte hain.</p>
+</div>
+
+<h4>7.4.3 Algorithm</h4>
+<ol>
+<li>For <code>i</code> from 1 to n-1:</li>
+<li>&nbsp;&nbsp;<code>key = arr[i]</code></li>
+<li>&nbsp;&nbsp;<code>j = i - 1</code></li>
+<li>&nbsp;&nbsp;While <code>j &gt;= 0</code> and <code>arr[j] &gt; key</code>:</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;<code>arr[j+1] = arr[j]</code> (shift right)</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;<code>j--</code></li>
+<li>&nbsp;&nbsp;<code>arr[j+1] = key</code> (insert key at correct position)</li>
+</ol>
+
+<h4>7.4.4 Pseudocode</h4>
+<pre><code>function insertionSort(arr):
+    n ← length(arr)
+    for i ← 1 to n-1:
+        key ← arr[i]
+        j ← i - 1
+        while j &gt;= 0 and arr[j] &gt; key:
+            arr[j+1] ← arr[j]
+            j ← j - 1
+        arr[j+1] ← key
+</code></pre>
+
+<h4>7.4.5 Visual Representation</h4>
+<p>arr = [5, 3, 8, 1]</p>
+<div class="diagram">
+i=1: key=3. Compare with [5]: 5&gt;3 → shift 5 → [5,5,8,1]
+     insert 3 → [3,5,8,1]
+i=2: key=8. Compare with [5]: 5&lt;8 → stop. insert 8 → [3,5,8,1]
+i=3: key=1. Compare: 8&gt;1 shift, 5&gt;1 shift, 3&gt;1 shift → [3,3,5,8]
+     insert 1 → [1,3,5,8]   sorted!
+</div>
+<div class="diagram-caption">Figure 7.3 — Insertion sort iterations on [5,3,8,1]</div>
+
+<h4>7.4.6 Java Implementation</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">InsertionSort</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">sort</span>(<span class="tok-kw">int</span>[] arr) {
+        <span class="tok-kw">int</span> n = arr.length;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt; n; i++) {
+            <span class="tok-kw">int</span> key = arr[i];
+            <span class="tok-kw">int</span> j = i - <span class="tok-num">1</span>;
+
+            <span class="tok-kw">while</span> (j &gt;= <span class="tok-num">0</span> &amp;&amp; arr[j] &gt; key) {
+                arr[j + <span class="tok-num">1</span>] = arr[j];   <span class="tok-com">// shift element right</span>
+                j--;
+            }
+            arr[j + <span class="tok-num">1</span>] = key;          <span class="tok-com">// insert key at correct position</span>
+        }
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">5</span>, <span class="tok-num">3</span>, <span class="tok-num">8</span>, <span class="tok-num">1</span>};
+        <span class="tok-fn">sort</span>(arr);
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : arr) System.out.<span class="tok-fn">print</span>(x + <span class="tok-str">" "</span>);
+    }
+}
+</code></pre>
+
+<h4>7.4.7 Line-by-Line Explanation</h4>
+<pre><code>for (int i = 1; i &lt; n; i++)
+→ i=1 se start (index 0 already "sorted" single element).
+
+int key = arr[i];
+→ Current element jo insert karna hai.
+
+int j = i - 1;
+→ Sorted part ka last index.
+
+while (j &gt;= 0 &amp;&amp; arr[j] &gt; key)
+→ Sorted part mein peeche se chalo. Jab tak elements key se bade,
+  unhe ek position right shift karo.
+
+arr[j + 1] = arr[j];
+→ Element ko ek position aage (right) shift kiya (vacate spot for key).
+
+j--;
+→ Peeche move.
+
+arr[j + 1] = key;
+→ Jab loop ruka, j+1 par key ki sahi position hai. Insert kar do.
+</code></pre>
+
+<h4>7.4.8 Dry Run</h4>
+<p>arr = [5, 3, 8, 1]</p>
+<table class="dryrun">
+<tr><th>i</th><th>key</th><th>j</th><th>Shifts</th><th>Array after</th></tr>
+<tr><td>1</td><td>3</td><td>0</td><td>5&gt;3→shift 5</td><td>[3,5,8,1]</td></tr>
+<tr><td>2</td><td>8</td><td>1</td><td>5&lt;8→stop</td><td>[3,5,8,1]</td></tr>
+<tr><td>3</td><td>1</td><td>2→1→0→-1</td><td>8&gt;1 shift; 5&gt;1 shift; 3&gt;1 shift</td><td>[1,3,5,8]</td></tr>
+</table>
+<p>Output: <code>1 3 5 8</code></p>
+
+<h4>7.4.9 Time Complexity</h4>
+<ul>
+<li><strong>Best case:</strong> O(n) — array already sorted (inner while loop never runs).</li>
+<li><strong>Worst case:</strong> O(n²) — array reverse sorted (har element ko poora shift).</li>
+<li><strong>Average case:</strong> O(n²).</li>
+</ul>
+
+<h4>7.4.10 Space Complexity</h4>
+<p>O(1) — in-place.</p>
+
+<h4>7.4.11 Advantages</h4>
+<ul>
+<li>Best case O(n) — efficient for nearly-sorted data.</li>
+<li>Stable sort.</li>
+<li>In-place.</li>
+<li>Online algorithm — element aate jaate sort karta ja sakta hai.</li>
+<li>Practically fast for small arrays.</li>
+</ul>
+
+<h4>7.4.12 Disadvantages</h4>
+<ul>
+<li>O(n²) worst/average.</li>
+<li>Not suitable for large arrays.</li>
+</ul>
+
+<h4>7.4.13 When to Use</h4>
+<ul>
+<li>Small arrays.</li>
+<li>Nearly-sorted data (best case shines).</li>
+<li>Online sorting (data continuously aata ho).</li>
+</ul>
+
+<!-- COMPARISON -->
+<h3>7.5 Comparison of Sorting Algorithms</h3>
+<table>
+<tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th><th>Strategy</th></tr>
+<tr><td>Bubble Sort</td><td>O(n)*</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td><td>Adjacent swaps</td></tr>
+<tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td><td>Select min, place</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td><td>Insert in sorted part</td></tr>
+</table>
+<p><em>* Bubble sort O(n) best case only with swap-flag optimization; basic version is O(n²).</em></p>
+
+<div class="callout callout-exam">
+<p>Stable sort ka matlab: agar do elements equal hain, to unka original relative order sort ke baad bhi same rehta hai. Bubble aur Insertion stable hain; Selection nahi. Exam mein pucha jaata hai.</p>
+</div>
+
+<!-- PRACTICE -->
+<h3>7.6 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is the worst-case time complexity of bubble sort?</p>
+<p><span class="level-tag level-1">Level 1</span> Which sort is best for nearly-sorted data?</p>
+<p><span class="level-tag level-2">Level 2</span> Trace bubble sort on [4, 1, 3, 2] showing each pass.</p>
+<p><span class="level-tag level-2">Level 2</span> Which sorts are stable? Why does it matter?</p>
+<p><span class="level-tag level-3">Level 3</span> Implement selection sort to sort in descending order.</p>
+<p><span class="level-tag level-3">Level 3</span> Implement bubble sort with the swap-flag optimization.</p>
+<p><span class="level-tag level-4">Level 4</span> Sort an array of Strings alphabetically using insertion sort.</p>
+<p><span class="level-tag level-5">Level 5</span> Compare bubble, selection, and insertion sorts. For an array of 10 nearly-sorted elements, which would you choose and why?</p>
+
+<!-- EXAM -->
+<h3>7.7 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Sorting:</strong> Arranging elements in a specific order (ascending/descending).</li>
+<li><strong>Stable sort:</strong> Preserves relative order of equal elements.</li>
+<li><strong>In-place sort:</strong> Uses O(1) extra memory.</li>
+<li><strong>Bubble sort:</strong> Repeatedly swaps adjacent out-of-order elements.</li>
+<li><strong>Selection sort:</strong> Selects min and places at front each pass.</li>
+<li><strong>Insertion sort:</strong> Inserts each element into sorted portion.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Explain bubble sort with algorithm, dry run, and complexity.</li>
+<li>Explain selection sort with algorithm, dry run, and complexity.</li>
+<li>Explain insertion sort with algorithm, dry run, and complexity.</li>
+<li>Compare bubble, selection, and insertion sort.</li>
+<li>What is a stable sort? Which of these are stable?</li>
+<li>Which sort is best for nearly-sorted data and why?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Why does selection sort remain O(n²) even for sorted input?</li>
+<li>Why is insertion sort best-case O(n)?</li>
+<li>Which sort does the fewest swaps?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Worst case of bubble sort: (a) O(n) (b) O(n log n) (c) O(n²) (d) O(1) <strong>Ans: (c)</strong></li>
+<li>Best case of insertion sort: (a) O(n) (b) O(n²) (c) O(log n) (d) O(1) <strong>Ans: (a)</strong></li>
+<li>Which is NOT stable? (a) bubble (b) insertion (c) selection (d) merge <strong>Ans: (c)</strong></li>
+<li>Selection sort strategy: (a) adjacent swaps (b) select min (c) divide (d) insert <strong>Ans: (b)</strong></li>
+<li>Space complexity of all three (basic): (a) O(n) (b) O(n²) (c) O(1) (d) O(log n) <strong>Ans: (c)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li><strong>Bubble sort:</strong> adjacent swaps, largest bubbles to end. O(n²), stable, simple.</li>
+<li><strong>Selection sort:</strong> select min each pass, place at front. O(n²) always, not stable, few swaps.</li>
+<li><strong>Insertion sort:</strong> insert each element into sorted portion. Best O(n), worst O(n²), stable, great for nearly-sorted.</li>
+<li>Teenon in-place (O(1) space).</li>
+<li>Stability: bubble &amp; insertion stable; selection not.</li>
+<li>Large arrays ke liye efficient sorts (merge, quick — O(n log n)) hote hain, par syllabus mein teen basic wale hain.</li>
+</ul>
+
+</div> <!-- end chapter 7 -->

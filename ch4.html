@@ -1,0 +1,510 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 4: CONTROL STRUCTURES                                     -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch4">
+<h2 class="chapter-title">Chapter 4: Control Structures</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Decision-making (<code>if</code>, <code>if-else</code>, <code>if-else-if</code>, <code>switch</code>) use kar sakte ho.</li>
+<li>Loops (<code>while</code>, <code>do-while</code>, <code>for</code>, enhanced <code>for</code>) likh aur trace kar sakte ho.</li>
+<li>Break, continue, aur labelled loops samajh sakte ho.</li>
+<li>Kisi bhi program ka dry run tables ke saath kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 3 (operators, expressions, booleans). Boolean conditions samajhna zaroori hai.</p>
+</div>
+
+<!-- SECTION 4.1: WHAT ARE CONTROL STRUCTURES -->
+<h3>4.1 What are Control Structures?</h3>
+
+<p>By default, Java program top-to-bottom, line-by-line chalta hai (sequential execution). Lekin real programs mein hume aksar decisions lena padta hai ya kuch kaam baar-baar karna padta hai. Yahi control structures karte hain.</p>
+
+<p>Control structures 3 categories mein aate hain:</p>
+
+<div class="diagram">
+            Control Structures
+                  │
+    ┌─────────────┼─────────────┐
+    │             │             │
+ Sequential    Selection     Iteration
+ (default)    (decision)     (loops)
+                │             │
+           if, if-else,   while, do-while,
+           if-else-if,    for, for-each
+           switch
+</div>
+<div class="diagram-caption">Figure 4.1 — Three categories of control structures</div>
+
+<!-- SECTION 4.2: IF -->
+<h3>4.2 <code>if</code> Statement</h3>
+
+<p><code>if</code> ek condition check karta hai. Agar condition <code>true</code> hai to ek block execute hota hai, warna skip.</p>
+
+<h4>4.2.1 Syntax</h4>
+<pre><code><span class="tok-kw">if</span> (condition) {
+    <span class="tok-com">// code executes only if condition is true</span>
+}
+</code></pre>
+
+<h4>4.2.2 Example</h4>
+<pre><code><span class="tok-kw">int</span> marks = <span class="tok-num">85</span>;
+<span class="tok-kw">if</span> (marks &gt;= <span class="tok-num">40</span>) {
+    System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Pass"</span>);
+}
+System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Done"</span>);
+</code></pre>
+
+<h4>4.2.3 Flowchart</h4>
+<div class="diagram">
+       ┌─────────┐
+       │ start   │
+       └────┬────┘
+            ▼
+      ┌──────────┐
+      │ marks>=40│──false──┐
+      └────┬─────┘         │
+       true│               │
+           ▼               │
+    ┌────────────┐         │
+    │ print Pass │         │
+    └────┬───────┘         │
+           ▼               │
+    ┌────────────┐◀────────┘
+    │ print Done │
+    └────────────┘
+</div>
+<div class="diagram-caption">Figure 4.2 — Flow of <code>if</code> statement</div>
+
+<!-- SECTION 4.3: IF-ELSE -->
+<h3>4.3 <code>if-else</code> Statement</h3>
+
+<p><code>if-else</code> mein, agar condition true hai to <code>if</code> block, warna <code>else</code> block execute hota hai.</p>
+
+<h4>4.3.1 Syntax &amp; Example</h4>
+<pre><code><span class="tok-kw">int</span> num = <span class="tok-num">7</span>;
+<span class="tok-kw">if</span> (num % <span class="tok-num">2</span> == <span class="tok-num">0</span>) {
+    System.out.<span class="tok-fn">println</span>(num + <span class="tok-str">" is even"</span>);
+} <span class="tok-kw">else</span> {
+    System.out.<span class="tok-fn">println</span>(num + <span class="tok-str">" is odd"</span>);
+}
+</code></pre>
+
+<p>num = 7 → 7 % 2 = 1 ≠ 0 → false → else block → "7 is odd".</p>
+
+<!-- SECTION 4.4: IF-ELSE-IF -->
+<h3>4.4 <code>if-else-if</code> Ladder</h3>
+
+<p>Jab multiple conditions check karni ho, ek ke baad ek, tab <code>if-else-if</code> ladder use hota hai.</p>
+
+<h4>4.4.1 Example — Grade Calculator</h4>
+<pre><code><span class="tok-kw">int</span> marks = <span class="tok-num">76</span>;
+<span class="tok-kw">char</span> grade;
+
+<span class="tok-kw">if</span> (marks &gt;= <span class="tok-num">90</span>) {
+    grade = <span class="tok-str">'A'</span>;
+} <span class="tok-kw">else if</span> (marks &gt;= <span class="tok-num">80</span>) {
+    grade = <span class="tok-str">'B'</span>;
+} <span class="tok-kw">else if</span> (marks &gt;= <span class="tok-num">70</span>) {
+    grade = <span class="tok-str">'C'</span>;
+} <span class="tok-kw">else if</span> (marks &gt;= <span class="tok-num">60</span>) {
+    grade = <span class="tok-str">'D'</span>;
+} <span class="tok-kw">else</span> {
+    grade = <span class="tok-str">'F'</span>;
+}
+System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Grade: "</span> + grade);
+</code></pre>
+
+<h4>4.4.2 Dry Run (marks = 76)</h4>
+<table class="dryrun">
+<tr><th>Step</th><th>Condition</th><th>Result</th><th>Action</th></tr>
+<tr><td>1</td><td>marks &gt;= 90 → 76 &gt;= 90</td><td>false</td><td>skip, check next</td></tr>
+<tr><td>2</td><td>marks &gt;= 80 → 76 &gt;= 80</td><td>false</td><td>skip, check next</td></tr>
+<tr><td>3</td><td>marks &gt;= 70 → 76 &gt;= 70</td><td>true</td><td>grade = 'C', exit ladder</td></tr>
+</table>
+<p>Output: <code>Grade: C</code></p>
+
+<div class="callout callout-mistake">
+<p>Conditions ka order important hai. Agar tum pehle <code>marks &gt;= 60</code> check karoge, to 76 wahan true ho jaayega aur 'D' mil jaayega — galat! Hamesha zyada specific (strict) conditions pehle likho.</p>
+</div>
+
+<!-- SECTION 4.5: SWITCH -->
+<h3>4.5 <code>switch</code> Statement</h3>
+
+<p><code>switch</code> ek variable ki value ke against multiple cases check karta hai. Bahut clean alternative hai <code>if-else-if</code> ladder ka jab equality check karni ho.</p>
+
+<h4>4.5.1 Syntax</h4>
+<pre><code><span class="tok-kw">switch</span> (variable) {
+    <span class="tok-kw">case</span> value1:
+        <span class="tok-com">// code</span>
+        <span class="tok-kw">break</span>;
+    <span class="tok-kw">case</span> value2:
+        <span class="tok-com">// code</span>
+        <span class="tok-kw">break</span>;
+    <span class="tok-kw">default</span>:
+        <span class="tok-com">// runs if no case matches</span>
+}
+</code></pre>
+
+<h4>4.5.2 Example — Day of Week</h4>
+<pre><code><span class="tok-kw">int</span> day = <span class="tok-num">3</span>;
+<span class="tok-kw">switch</span> (day) {
+    <span class="tok-kw">case</span> <span class="tok-num">1</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Monday"</span>);    <span class="tok-kw">break</span>;
+    <span class="tok-kw">case</span> <span class="tok-num">2</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tuesday"</span>);   <span class="tok-kw">break</span>;
+    <span class="tok-kw">case</span> <span class="tok-num">3</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Wednesday"</span>); <span class="tok-kw">break</span>;
+    <span class="tok-kw">case</span> <span class="tok-num">4</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Thursday"</span>);  <span class="tok-kw">break</span>;
+    <span class="tok-kw">case</span> <span class="tok-num">5</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Friday"</span>);    <span class="tok-kw">break</span>;
+    <span class="tok-kw">default</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Weekend"</span>);
+}
+</code></pre>
+
+<p>day = 3 → case 3 match → "Wednesday" → break se switch se bahar.</p>
+
+<h4>4.5.3 The <code>break</code> — Why It Matters</h4>
+
+<div class="callout callout-mistake">
+<p>Agar tum <code>break</code> bhul jaoge, to switch mein <strong>fall-through</strong> hota hai — match hone ke baad saare remaining cases (jab tak break ya end na mile) execute ho jaate hain! Yeh bahut common bug hai.</p>
+</div>
+
+<p>Example without break (day = 2):</p>
+<pre><code><span class="tok-kw">case</span> <span class="tok-num">2</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Tuesday"</span>);   <span class="tok-com">// break missing</span>
+<span class="tok-kw">case</span> <span class="tok-num">3</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Wednesday"</span>); <span class="tok-com">// break missing</span>
+<span class="tok-kw">case</span> <span class="tok-num">4</span>: System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Thursday"</span>);  <span class="tok-kw">break</span>;
+</code></pre>
+<p>Output: Tuesday, Wednesday, Thursday (saare ek saath!).</p>
+
+<h4>4.5.4 Rules of <code>switch</code></h4>
+<ul>
+<li>Variable types allowed: <code>byte, short, int, char, String</code> (since Java 7), enums.</li>
+<li><code>long, float, double, boolean</code> allowed <strong>nahi</strong> hain.</li>
+<li>Case values constants honi chahiye (compile-time literals ya final variables).</li>
+<li><code>default</code> optional hai, kahi bhi ho sakta hai.</li>
+<li><code>break</code> lagana padta hai warna fall-through.</li>
+</ul>
+
+<h4>4.5.5 Modern Java — Switch Expression (Java 14+)</h4>
+<p>Modern Java mein switch ek expression bhi ban gaya (returns value), aur <code>-&gt;</code> syntax mein fall-through nahi hota:</p>
+<pre><code>String dayName = <span class="tok-kw">switch</span> (day) {
+    <span class="tok-kw">case</span> <span class="tok-num">1</span> -&gt; <span class="tok-str">"Monday"</span>;
+    <span class="tok-kw">case</span> <span class="tok-num">2</span> -&gt; <span class="tok-str">"Tuesday"</span>;
+    <span class="tok-kw">default</span> -&gt; <span class="tok-str">"Other"</span>;
+};
+</code></pre>
+<div class="callout callout-hood">
+<p>Switch expressions Java 14 mein standard huye (preview Java 12-13). Hum textbook mein classic switch zyada use karenge kyunki exams mein wahi aata hai, lekin modern syntax bhi janna acche student ko chahiye.</p>
+</div>
+
+<!-- SECTION 4.6: WHILE LOOP -->
+<h3>4.6 <code>while</code> Loop</h3>
+
+<p><code>while</code> loop ek condition check karta hai aur jab tak true hai, body execute karta hai. <strong>Condition pehle check hoti hai</strong> — agar shuru mein false hai to body ek baar bhi nahi chalega.</p>
+
+<h4>4.6.1 Syntax</h4>
+<pre><code><span class="tok-kw">while</span> (condition) {
+    <span class="tok-com">// body</span>
+    <span class="tok-com">// must update condition variable, else infinite loop!</span>
+}
+</code></pre>
+
+<h4>4.6.2 Example — Print 1 to 5</h4>
+<pre><code><span class="tok-kw">int</span> i = <span class="tok-num">1</span>;
+<span class="tok-kw">while</span> (i &lt;= <span class="tok-num">5</span>) {
+    System.out.<span class="tok-fn">println</span>(i);
+    i++;    <span class="tok-com">// important: update i, otherwise infinite loop</span>
+}
+</code></pre>
+
+<h4>4.6.3 Dry Run</h4>
+<table class="dryrun">
+<tr><th>Iteration</th><th>i (before)</th><th>i &lt;= 5</th><th>Action</th><th>i (after)</th></tr>
+<tr><td>1</td><td>1</td><td>true</td><td>print 1</td><td>2</td></tr>
+<tr><td>2</td><td>2</td><td>true</td><td>print 2</td><td>3</td></tr>
+<tr><td>3</td><td>3</td><td>true</td><td>print 3</td><td>4</td></tr>
+<tr><td>4</td><td>4</td><td>true</td><td>print 4</td><td>5</td></tr>
+<tr><td>5</td><td>5</td><td>true</td><td>print 5</td><td>6</td></tr>
+<tr><td>6</td><td>6</td><td>false</td><td>exit loop</td><td>—</td></tr>
+</table>
+<p>Output: 1 2 3 4 5 (each on new line).</p>
+
+<div class="callout callout-mistake">
+<p>Infinite loop: agar tum <code>i++</code> likhna bhul jaoge, to <code>i</code> hamesha 1 rahega, condition hamesha true rahegi, aur loop kabhi khatam nahi hoga. Program hang ho jaayega. Hamesha loop body mein condition variable update karo.</p>
+</div>
+
+<!-- SECTION 4.7: DO-WHILE -->
+<h3>4.7 <code>do-while</code> Loop</h3>
+
+<p><code>do-while</code> mein body <strong>pehle execute hoti hai, phir condition check hoti hai</strong>. Iska matlab body kam se kam ek baar to chalegi hi — chahe condition shuru mein false ho.</p>
+
+<h4>4.7.1 Syntax</h4>
+<pre><code><span class="tok-kw">do</span> {
+    <span class="tok-com">// body</span>
+} <span class="tok-kw">while</span> (condition);   <span class="tok-com">// semicolon zaroori!</span>
+</code></pre>
+
+<h4>4.7.2 Example</h4>
+<pre><code><span class="tok-kw">int</span> i = <span class="tok-num">1</span>;
+<span class="tok-kw">do</span> {
+    System.out.<span class="tok-fn">println</span>(i);
+    i++;
+} <span class="tok-kw">while</span> (i &lt;= <span class="tok-num">5</span>);
+</code></pre>
+
+<h4>4.7.3 while vs do-while</h4>
+<table>
+<tr><th><code>while</code></th><th><code>do-while</code></th></tr>
+<tr><td>Condition pehle check</td><td>Body pehle run, phir condition</td></tr>
+<tr><td>Body 0 ya zyada baar</td><td>Body kam se kam 1 baar</td></tr>
+<tr><td>Entry-controlled</td><td>Exit-controlled</td></tr>
+<tr><td>Use when maybe no iterations needed</td><td>Use when at least one iteration needed (menus)</td></tr>
+</table>
+
+<div class="callout callout-intuition">
+<p><code>do-while</code> ka classic use case: <strong>menu-driven programs</strong>. Jaise ek ATM jisme menu dikhao, user input lo, kaam karo, phir puchho "continue? (y/n)". Yaha menu kam se kam ek baar dikhana hi hai — <code>do-while</code> perfect.</p>
+</div>
+
+<!-- SECTION 4.8: FOR LOOP -->
+<h3>4.8 <code>for</code> Loop</h3>
+
+<p><code>for</code> loop tab use hota hai jab iterations ki count pehle se pata ho. Isme initialization, condition, aur update ek hi line mein hote hain.</p>
+
+<h4>4.8.1 Syntax</h4>
+<pre><code><span class="tok-kw">for</span> (init; condition; update) {
+    <span class="tok-com">// body</span>
+}
+</code></pre>
+
+<div class="diagram">
+   for ( init ; condition ; update ) { body }
+
+   1. init ek baar (start mein)
+        │
+        ▼
+   2. condition check ──false──► exit loop
+        │true
+        ▼
+   3. body execute
+        │
+        ▼
+   4. update execute
+        │
+        ▼
+        └──→ (back to step 2)
+</div>
+<div class="diagram-caption">Figure 4.3 — For loop execution flow</div>
+
+<h4>4.8.2 Example — Sum 1 to 10</h4>
+<pre><code><span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
+    sum += i;
+}
+System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum = "</span> + sum);   <span class="tok-com">// 55</span>
+</code></pre>
+
+<h4>4.8.3 Dry Run</h4>
+<table class="dryrun">
+<tr><th>Step</th><th>i</th><th>i&lt;=10</th><th>sum (before)</th><th>sum (after)</th><th>Action</th></tr>
+<tr><td>init</td><td>1</td><td>—</td><td>0</td><td>0</td><td>init</td></tr>
+<tr><td>1</td><td>1</td><td>true</td><td>0</td><td>1</td><td>sum+=1</td></tr>
+<tr><td>2</td><td>2</td><td>true</td><td>1</td><td>3</td><td>sum+=2</td></tr>
+<tr><td>3</td><td>3</td><td>true</td><td>3</td><td>6</td><td>sum+=3</td></tr>
+<tr><td>4</td><td>4</td><td>true</td><td>6</td><td>10</td><td>sum+=4</td></tr>
+<tr><td>5</td><td>5</td><td>true</td><td>10</td><td>15</td><td>sum+=5</td></tr>
+<tr><td>6</td><td>6</td><td>true</td><td>15</td><td>21</td><td>sum+=6</td></tr>
+<tr><td>7</td><td>7</td><td>true</td><td>21</td><td>28</td><td>sum+=7</td></tr>
+<tr><td>8</td><td>8</td><td>true</td><td>28</td><td>36</td><td>sum+=8</td></tr>
+<tr><td>9</td><td>9</td><td>true</td><td>36</td><td>45</td><td>sum+=9</td></tr>
+<tr><td>10</td><td>10</td><td>true</td><td>45</td><td>55</td><td>sum+=10</td></tr>
+<tr><td>11</td><td>11</td><td>false</td><td>55</td><td>—</td><td>exit</td></tr>
+</table>
+<p>Output: <code>Sum = 55</code></p>
+
+<!-- SECTION 4.9: ENHANCED FOR LOOP -->
+<h3>4.9 Enhanced <code>for</code> Loop (for-each)</h3>
+
+<p>Arrays aur collections par iterate karne ke liye ek simpler syntax.</p>
+<pre><code><span class="tok-kw">int</span>[] arr = {<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>};
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> n : arr) {
+    System.out.<span class="tok-fn">println</span>(n);
+}
+</code></pre>
+<p>Har iteration mein <code>n</code> ko arr ka next element milta hai. Index manage karne ki zaroorat nahi. (Arrays hum Chapter 5 mein detail mein padhenge.)</p>
+
+<!-- SECTION 4.10: BREAK & CONTINUE -->
+<h3>4.10 <code>break</code> and <code>continue</code></h3>
+
+<h4>4.10.1 <code>break</code></h4>
+<p>Loop ya switch se <strong>immediately bahar</strong> aa jaata hai.</p>
+<pre><code><span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
+    <span class="tok-kw">if</span> (i == <span class="tok-num">5</span>) <span class="tok-kw">break</span>;   <span class="tok-com">// loop stops when i==5</span>
+    System.out.<span class="tok-fn">println</span>(i);
+}
+<span class="tok-com">// Output: 1 2 3 4</span>
+</code></pre>
+
+<h4>4.10.2 <code>continue</code></h4>
+<p>Current iteration skip karke <strong>next iteration par jump</strong> kar jaata hai (loop se bahar nahi aata).</p>
+<pre><code><span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
+    <span class="tok-kw">if</span> (i % <span class="tok-num">2</span> == <span class="tok-num">0</span>) <span class="tok-kw">continue</span>;   <span class="tok-com">// skip even numbers</span>
+    System.out.<span class="tok-fn">println</span>(i);
+}
+<span class="tok-com">// Output: 1 3 5 7 9  (only odds)</span>
+</code></pre>
+
+<h4>4.10.3 Labelled break/continue</h4>
+<p>Nested loops mein, ek specific loop ko target karne ke liye labels use hote hain.</p>
+<pre><code>outer:
+<span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">3</span>; i++) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">1</span>; j &lt;= <span class="tok-num">3</span>; j++) {
+        <span class="tok-kw">if</span> (i == <span class="tok-num">2</span> &amp;&amp; j == <span class="tok-num">2</span>) <span class="tok-kw">break outer</span>;   <span class="tok-com">// breaks outer loop</span>
+        System.out.<span class="tok-fn">println</span>(i + <span class="tok-str">","</span> + j);
+    }
+}
+</code></pre>
+
+<!-- SECTION 4.11: NESTED LOOPS -->
+<h3>4.11 Nested Loops</h3>
+
+<p>Loop ke andar loop. Pattern printing ke liye bahut use hota hai.</p>
+
+<div class="solution-box">
+<h4>Solved Problem — Print a star triangle</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Print the following pattern for n = 4:</p>
+<pre><code>*
+**
+***
+****
+</code></pre>
+
+<p><strong>Thinking:</strong> Har row <code>i</code> mein <code>i</code> stars print karne hain. Outer loop rows ke liye (1 to n), inner loop har row mein stars ke liye (1 to i).</p>
+
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>For each row <code>i</code> from 1 to n:</li>
+<li>&nbsp;&nbsp;For each column <code>j</code> from 1 to <code>i</code>: print "*"</li>
+<li>&nbsp;&nbsp;Print newline.</li>
+</ol>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">StarPattern</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span> n = <span class="tok-num">4</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= n; i++) {          <span class="tok-com">// rows</span>
+            <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">1</span>; j &lt;= i; j++) {      <span class="tok-com">// stars in row i</span>
+                System.out.<span class="tok-fn">print</span>(<span class="tok-str">"*"</span>);
+            }
+            System.out.<span class="tok-fn">println</span>();                 <span class="tok-com">// newline after each row</span>
+        }
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>for (int i = 1; i &lt;= n; i++)
+→ Outer loop: i = 1,2,3,4 (rows).
+
+  for (int j = 1; j &lt;= i; j++)
+  → Inner loop runs i times.
+    i=1: j runs 1 time → 1 star
+    i=2: j runs 2 times → 2 stars
+    etc.
+
+  System.out.print("*")
+  → print (not println) so stars same line mein.
+
+System.out.println()
+→ empty println → newline move kar do.
+</code></pre>
+
+<p><strong>Dry Run:</strong></p>
+<table class="dryrun">
+<tr><th>i</th><th>j values</th><th>Stars printed</th></tr>
+<tr><td>1</td><td>1</td><td>*</td></tr>
+<tr><td>2</td><td>1,2</td><td>**</td></tr>
+<tr><td>3</td><td>1,2,3</td><td>***</td></tr>
+<tr><td>4</td><td>1,2,3,4</td><td>****</td></tr>
+</table>
+
+<p><strong>Output:</strong></p>
+<pre><code>*
+**
+***
+****
+</code></pre>
+
+<p><strong>Complexity:</strong> Time O(n²) (nested loop), Space O(1).</p>
+
+<p><strong>Why It Works:</strong> Inner loop ka bound <code>i</code> par dependent hai, jisse row number ke barabar stars milte hain.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>4.12 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> Write a <code>for</code> loop to print numbers 1 to 10.</p>
+<p><span class="level-tag level-1">Level 1</span> Difference between <code>break</code> and <code>continue</code>.</p>
+<p><span class="level-tag level-2">Level 2</span> Trace the output of a given <code>switch</code> with missing <code>break</code> statements.</p>
+<p><span class="level-tag level-2">Level 2</span> Difference between <code>while</code> and <code>do-while</code>.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program to check if a number is prime.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program to print the Fibonacci series up to n terms.</p>
+<p><span class="level-tag level-3">Level 3</span> Print a reverse number triangle pattern for n = 4.</p>
+<p><span class="level-tag level-4">Level 4</span> Write a menu-driven program (using do-while) for a simple calculator.</p>
+<p><span class="level-tag level-5">Level 5</span> Print all prime numbers between 1 and 100 using nested loops. Optimize using the square-root trick.</p>
+
+<!-- EXAM -->
+<h3>4.13 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Control structure:</strong> A construct that controls the flow of execution (sequential, selection, iteration).</li>
+<li><strong>Selection statements:</strong> <code>if</code>, <code>if-else</code>, <code>switch</code> — choose which code path to execute.</li>
+<li><strong>Iteration statements:</strong> <code>while</code>, <code>do-while</code>, <code>for</code> — repeat code.</li>
+<li><strong>break:</strong> Exits the nearest loop/switch immediately.</li>
+<li><strong>continue:</strong> Skips the rest of the current iteration, jumps to next.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Explain the types of control structures in Java.</li>
+<li>Differentiate <code>while</code> and <code>do-while</code>.</li>
+<li>Explain <code>switch</code> statement with rules.</li>
+<li>What is fall-through in switch? How to avoid it?</li>
+<li>Explain <code>break</code> and <code>continue</code> with examples.</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Which loop guarantees at least one execution?</li>
+<li>Can <code>switch</code> take a <code>String</code>? Since which Java version?</li>
+<li>What happens if you forget <code>break</code> in switch?</li>
+<li>What is an infinite loop?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li><code>do-while</code> body executes at least: (a) 0 times (b) 1 time (c) 2 times (d) depends <strong>Ans: (b)</strong></li>
+<li><code>switch</code> cannot take: (a) int (b) char (c) double (d) String <strong>Ans: (c)</strong></li>
+<li><code>break</code> in a loop: (a) skips iteration (b) exits loop (c) nothing (d) error <strong>Ans: (b)</strong></li>
+<li><code>continue</code> in a loop: (a) exits loop (b) skips current iteration (c) restarts program (d) error <strong>Ans: (b)</strong></li>
+<li><code>for(int i=0;;i++)</code> is: (a) invalid (b) infinite (c) error (d) runs once <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Control structures: sequential (default), selection (<code>if</code>, <code>switch</code>), iteration (loops).</li>
+<li><code>if-else-if</code> ladder mein strict conditions pehle likho.</li>
+<li><code>switch</code>: equality-based, supports int/char/String/enum; <code>break</code> zaroori warna fall-through; <code>default</code> optional.</li>
+<li><code>while</code> = entry-controlled (0+ iterations); <code>do-while</code> = exit-controlled (1+ iterations).</li>
+<li><code>for</code> = init, condition, update ek line mein.</li>
+<li><code>break</code> exits loop; <code>continue</code> skips iteration. Labels for nested loops.</li>
+<li>Hamesha loop variable update karo, warna infinite loop.</li>
+</ul>
+
+</div> <!-- end chapter 4 -->

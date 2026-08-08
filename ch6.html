@@ -1,0 +1,393 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 6: SEARCHING ALGORITHMS                                   -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch6">
+<h2 class="chapter-title">Chapter 6: Searching Algorithms</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Linear Search aur Binary Search dono ko intuition se samajh sakte ho.</li>
+<li>Dono ka algorithm, pseudocode, code, dry run, aur complexity bata sakte ho.</li>
+<li>Decide kar sakte ho ki k kis situation mein kaunsa search use karna chahiye.</li>
+<li>Search programs khud likh sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 4 (loops) aur Chapter 5 (arrays).</p>
+</div>
+
+<!-- SECTION 6.1: WHAT IS SEARCHING -->
+<h3>6.1 What is Searching?</h3>
+
+<p>Searching ka matlab hai: ek given collection (jaise array) mein koi specific element dhundhna. Do questions hote hain:</p>
+<ul>
+<li>Element hai ya nahi? (boolean)</li>
+<li>Element kis index par hai? (position)</li>
+</ul>
+
+<p>Do main searching algorithms padhenge:</p>
+<ul>
+<li><strong>Linear Search</strong> — simple, works on unsorted arrays.</li>
+<li><strong>Binary Search</strong> — fast, but requires sorted array.</li>
+</ul>
+
+<!-- LINEAR SEARCH -->
+<h3>6.2 Linear Search</h3>
+
+<h4>6.2.1 Problem Statement</h4>
+<p>Given an array of n elements aur ek key, find karo ki key array mein hai ya nahi. Agar hai to uska index return karo, warna -1 (ya "not found").</p>
+
+<h4>6.2.2 Intuition</h4>
+<div class="callout callout-intuition">
+<p>Linear search sabse natural tareeka hai. Socho ek shelf par 10 books rakhi hain aur tumhe ek particular book dhundhni hai. Tum shelf ke ek side se shuru karte ho, ek-ek karke har book ka naam padhte ho, jab tak target mil na jaaye. Bas yahi linear search hai — ek-ek element check karte jao.</p>
+</div>
+
+<h4>6.2.3 Algorithm</h4>
+<ol>
+<li>Start from index 0.</li>
+<li>For each element in array:</li>
+<li>&nbsp;&nbsp;If element equals key, return current index.</li>
+<li>If loop ends without finding, return -1.</li>
+</ol>
+
+<h4>6.2.4 Pseudocode</h4>
+<pre><code>function linearSearch(arr, key):
+    for i ← 0 to length(arr)-1:
+        if arr[i] == key:
+            return i
+    return -1
+</code></pre>
+
+<h4>6.2.5 Flow / Visual Representation</h4>
+<div class="diagram">
+   arr = [10, 25, 7, 19, 33],  key = 19
+
+   i=0: arr[0]=10  ≠19  → next
+   i=1: arr[1]=25  ≠19  → next
+   i=2: arr[2]=7   ≠19  → next
+   i=3: arr[3]=19  ==19 → FOUND! return 3
+</div>
+<div class="diagram-caption">Figure 6.1 — Linear search step-by-step</div>
+
+<h4>6.2.6 Java Implementation</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">LinearSearch</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">search</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> key) {
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; arr.length; i++) {
+            <span class="tok-kw">if</span> (arr[i] == key) {
+                <span class="tok-kw">return</span> i;          <span class="tok-com">// found, return index</span>
+            }
+        }
+        <span class="tok-kw">return</span> -<span class="tok-num">1</span>;              <span class="tok-com">// not found</span>
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">10</span>, <span class="tok-num">25</span>, <span class="tok-num">7</span>, <span class="tok-num">19</span>, <span class="tok-num">33</span>};
+        <span class="tok-kw">int</span> key = <span class="tok-num">19</span>;
+        <span class="tok-kw">int</span> result = <span class="tok-fn">search</span>(arr, key);
+        <span class="tok-kw">if</span> (result == -<span class="tok-num">1</span>)
+            System.out.<span class="tok-fn">println</span>(key + <span class="tok-str">" not found"</span>);
+        <span class="tok-kw">else</span>
+            System.out.<span class="tok-fn">println</span>(key + <span class="tok-str">" found at index "</span> + result);
+    }
+}
+</code></pre>
+
+<h4>6.2.7 Line-by-Line Explanation</h4>
+<pre><code>static int search(int[] arr, int key)
+→ static method (object banaye bina call ho sakta hai).
+→ int[] arr aur int key leta hai. int return karta hai (index ya -1).
+
+for (int i = 0; i &lt; arr.length; i++)
+→ 0 se length-1 tak loop.
+
+if (arr[i] == key) return i;
+→ Agar current element key ke barabar, index return karke function se bahar.
+
+return -1;
+→ Agar loop complete ho gaya aur kuch nahi mila, -1 return
+  (convention: -1 means "not found").
+
+if (result == -1) ... else ...
+→ main mein result check karke appropriate message print.
+</code></pre>
+
+<h4>6.2.8 Dry Run</h4>
+<p>arr = {10, 25, 7, 19, 33}, key = 19</p>
+<table class="dryrun">
+<tr><th>Step</th><th>i</th><th>arr[i]</th><th>arr[i]==19?</th><th>Action</th></tr>
+<tr><td>1</td><td>0</td><td>10</td><td>no</td><td>continue</td></tr>
+<tr><td>2</td><td>1</td><td>25</td><td>no</td><td>continue</td></tr>
+<tr><td>3</td><td>2</td><td>7</td><td>no</td><td>continue</td></tr>
+<tr><td>4</td><td>3</td><td>19</td><td>yes</td><td>return 3</td></tr>
+</table>
+<p>Output: <code>19 found at index 3</code></p>
+
+<h4>6.2.9 Time Complexity</h4>
+<ul>
+<li><strong>Best case:</strong> O(1) — key first element par mil jaaye.</li>
+<li><strong>Worst case:</strong> O(n) — key last element par ya nahi mila; poora array traverse karna pada.</li>
+<li><strong>Average case:</strong> O(n) — average n/2 comparisons.</li>
+</ul>
+
+<h4>6.2.10 Space Complexity</h4>
+<p>O(1) — sirf ek iterator variable <code>i</code> use hota hai.</p>
+
+<h4>6.2.11 Advantages</h4>
+<ul>
+<li>Simple to understand aur implement.</li>
+<li>Works on <strong>unsorted</strong> arrays.</li>
+<li>No extra memory.</li>
+<li>Works on any data type (with comparable logic).</li>
+</ul>
+
+<h4>6.2.12 Disadvantages</h4>
+<ul>
+<li>Slow for large arrays — O(n).</li>
+<li>For very large sorted data, binary search is much better.</li>
+</ul>
+
+<h4>6.2.13 When to Use Linear Search</h4>
+<ul>
+<li>When array is small.</li>
+<li>When array is unsorted (aur sort karna feasible nahi).</li>
+<li>When you only need to search once (sorting expensive ho).</li>
+</ul>
+
+<!-- BINARY SEARCH -->
+<h3>6.3 Binary Search</h3>
+
+<h4>6.3.1 Problem Statement</h4>
+<p>Given a <strong>sorted</strong> array of n elements aur ek key, find karo ki key array mein hai ya nahi (index ya -1).</p>
+
+<div class="callout callout-important">
+<p><strong>Pre-requisite:</strong> Binary search ke liye array <strong>sorted</strong> hona chahiye. Agar array sorted nahi hai, to pehle sort karo (Chapter 7), phir binary search lagao.</p>
+</div>
+
+<h4>6.3.2 Intuition</h4>
+<div class="callout callout-intuition">
+<p>Binary search ka best real-world example hai <strong>dictionary mein word dhundhna</strong>. Dictionary alphabetical order mein sorted hoti hai. Tum kabhi page-by-page shuru se nahi dhundhte! Tum dictionary ka <strong>middle page</strong> kholo, dekho wahan kaunse letter ke words hain. Agar tumhara target alphabetically pehle aata hai, to aadhi dictionary peeche wali ignore kar do. Agar baad mein, to aage wali ignore. Baar-baar aadha karke dhundhte jao. Yahi binary search hai — har step mein search space aadha ho jaata hai.</p>
+<p>Guess-the-number game (1 se 100): har guess ke baad "higher" ya "lower" hint milta hai. Best strategy middle guess karo — 50, phir 25 ya 75, etc. Maximum 7 guesses mein pata lag jaata hai. Yahi binary search hai!</p>
+</div>
+
+<h4>6.3.3 Algorithm</h4>
+<ol>
+<li>Set <code>low = 0</code>, <code>high = length - 1</code>.</li>
+<li>While <code>low &lt;= high</code>:</li>
+<li>&nbsp;&nbsp;Compute <code>mid = (low + high) / 2</code>.</li>
+<li>&nbsp;&nbsp;If <code>arr[mid] == key</code>, return <code>mid</code> (found).</li>
+<li>&nbsp;&nbsp;If <code>arr[mid] &lt; key</code>, search right half: <code>low = mid + 1</code>.</li>
+<li>&nbsp;&nbsp;If <code>arr[mid] &gt; key</code>, search left half: <code>high = mid - 1</code>.</li>
+<li>If loop ends, return -1 (not found).</li>
+</ol>
+
+<h4>6.3.4 Pseudocode</h4>
+<pre><code>function binarySearch(arr, key):
+    low ← 0
+    high ← length(arr) - 1
+    while low &lt;= high:
+        mid ← (low + high) / 2
+        if arr[mid] == key:
+            return mid
+        else if arr[mid] &lt; key:
+            low ← mid + 1
+        else:
+            high ← mid - 1
+    return -1
+</code></pre>
+
+<h4>6.3.5 Flow / Visual Representation</h4>
+<div class="diagram">
+   arr = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91],  key = 23
+
+   Iteration 1: low=0, high=9, mid=4
+                arr[4]=16 &lt; 23 → search right
+                low = 5
+
+   Iteration 2: low=5, high=9, mid=7
+                arr[7]=56 &gt; 23 → search left
+                high = 6
+
+   Iteration 3: low=5, high=6, mid=5
+                arr[5]=23 == 23 → FOUND! return 5
+</div>
+<div class="diagram-caption">Figure 6.2 — Binary search halving the search space each step</div>
+
+<h4>6.3.6 Java Implementation</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">BinarySearch</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">search</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> key) {
+        <span class="tok-kw">int</span> low = <span class="tok-num">0</span>, high = arr.length - <span class="tok-num">1</span>;
+
+        <span class="tok-kw">while</span> (low &lt;= high) {
+            <span class="tok-kw">int</span> mid = (low + high) / <span class="tok-num">2</span>;
+
+            <span class="tok-kw">if</span> (arr[mid] == key) {
+                <span class="tok-kw">return</span> mid;               <span class="tok-com">// found</span>
+            } <span class="tok-kw">else if</span> (arr[mid] &lt; key) {
+                low = mid + <span class="tok-num">1</span>;            <span class="tok-com">// search right half</span>
+            } <span class="tok-kw">else</span> {
+                high = mid - <span class="tok-num">1</span>;           <span class="tok-com">// search left half</span>
+            }
+        }
+        <span class="tok-kw">return</span> -<span class="tok-num">1</span>;                   <span class="tok-com">// not found</span>
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">12</span>, <span class="tok-num">16</span>, <span class="tok-num">23</span>, <span class="tok-num">38</span>, <span class="tok-num">56</span>, <span class="tok-num">72</span>, <span class="tok-num">91</span>};
+        <span class="tok-kw">int</span> key = <span class="tok-num">23</span>;
+        <span class="tok-kw">int</span> result = <span class="tok-fn">search</span>(arr, key);
+        <span class="tok-kw">if</span> (result == -<span class="tok-num">1</span>)
+            System.out.<span class="tok-fn">println</span>(key + <span class="tok-str">" not found"</span>);
+        <span class="tok-kw">else</span>
+            System.out.<span class="tok-fn">println</span>(key + <span class="tok-str">" found at index "</span> + result);
+    }
+}
+</code></pre>
+
+<h4>6.3.7 Line-by-Line Explanation</h4>
+<pre><code>int low = 0, high = arr.length - 1;
+→ Search space: poora array. low=start, high=end.
+
+while (low &lt;= high)
+→ Jab tak search space valid hai (low &lt;= high), loop chalo.
+
+int mid = (low + high) / 2;
+→ Middle index. Integer division se floor milta hai.
+
+if (arr[mid] == key) return mid;
+→ Middle element hi key hai → found.
+
+else if (arr[mid] &lt; key) low = mid + 1;
+→ Middle element key se chhota → key right half mein hoga
+  (kyunki array sorted hai, bade elements right par).
+  low ko mid+1 kar do (mid khud check ho chuka).
+
+else high = mid - 1;
+→ Middle element key se bada → key left half mein hoga.
+  high ko mid-1 kar do.
+
+return -1;
+→ Loop khatam, nahi mila.
+</code></pre>
+
+<h4>6.3.8 Dry Run</h4>
+<p>arr = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91}, key = 23</p>
+<table class="dryrun">
+<tr><th>Iteration</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Comparison</th><th>Action</th></tr>
+<tr><td>1</td><td>0</td><td>9</td><td>4</td><td>16</td><td>16 &lt; 23</td><td>low = 5</td></tr>
+<tr><td>2</td><td>5</td><td>9</td><td>7</td><td>56</td><td>56 &gt; 23</td><td>high = 6</td></tr>
+<tr><td>3</td><td>5</td><td>6</td><td>5</td><td>23</td><td>23 == 23</td><td>return 5</td></tr>
+</table>
+<p>Output: <code>23 found at index 5</code></p>
+
+<h4>6.3.9 Time Complexity</h4>
+<p>Har iteration mein search space aadha ho jaata hai. n elements mein maximum log₂(n) iterations lagte hain.</p>
+<ul>
+<li><strong>Best case:</strong> O(1) — middle element hi key ho.</li>
+<li><strong>Worst case:</strong> O(log n) — key nahi mila ya last iteration mein mila.</li>
+<li><strong>Average case:</strong> O(log n).</li>
+</ul>
+
+<p>Example: 1 million (10⁶) elements mein binary search sirf ~20 comparisons karta hai! Linear search worst case 10⁶ karta. Yeh huge difference hai.</p>
+
+<h4>6.3.10 Space Complexity</h4>
+<p>O(1) for iterative version (sirf low, high, mid variables).</p>
+
+<h4>6.3.11 Advantages</h4>
+<ul>
+<li>Bahut fast — O(log n).</li>
+<li>Ideal for large sorted datasets.</li>
+<li>Constant extra space.</li>
+</ul>
+
+<h4>6.3.12 Disadvantages</h4>
+<ul>
+<li><strong>Array sorted hona chahiye.</strong> Agar nahi hai, to pehle sort karo (O(n log n)), phir search.</li>
+<li>Not suitable for data structures jisme random access nahi hai (jaise linked list).</li>
+</ul>
+
+<h4>6.3.13 When to Use Binary Search</h4>
+<ul>
+<li>Array sorted hai.</li>
+<li>Array bada hai (search performance matter karta hai).</li>
+<li>Multiple searches karne hain (sort ek baar, search many times).</li>
+</ul>
+
+<div class="callout callout-hood">
+<p><strong>Integer overflow tip:</strong> <code>(low + high)</code> bahut bade arrays mein <code>int</code> range overflow kar sakta hai. Safe formula: <code>mid = low + (high - low) / 2</code>. Modern Java interviews mein yeh puchha jaata hai. Textbook examples mein <code>(low+high)/2</code> chalta hai kyunki values chhote hote hain.</p>
+</div>
+
+<!-- COMPARISON -->
+<h3>6.4 Linear Search vs Binary Search</h3>
+<table>
+<tr><th>Aspect</th><th>Linear Search</th><th>Binary Search</th></tr>
+<tr><td>Array requirement</td><td>Unsorted OK</td><td>Must be sorted</td></tr>
+<tr><td>Approach</td><td>Sequential check</td><td>Divide-and-conquer</td></tr>
+<tr><td>Best case</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Worst case</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Average case</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Space</td><td>O(1)</td><td>O(1) iterative</td></tr>
+<tr><td>Implementation</td><td>Very simple</td><td>Slightly complex</td></tr>
+<tr><td>When to use</td><td>Small/unsorted arrays</td><td>Large sorted arrays</td></tr>
+</table>
+
+<!-- PRACTICE -->
+<h3>6.5 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is the precondition for binary search?</p>
+<p><span class="level-tag level-1">Level 1</span> Write the time complexity of linear search (worst case).</p>
+<p><span class="level-tag level-2">Level 2</span> Trace binary search on {3, 6, 9, 12, 15, 18} for key = 12.</p>
+<p><span class="level-tag level-2">Level 2</span> Why is binary search O(log n)? Explain with the halving argument.</p>
+<p><span class="level-tag level-3">Level 3</span> Implement linear search to find all occurrences of a key (return count).</p>
+<p><span class="level-tag level-3">Level 3</span> Implement binary search recursively.</p>
+<p><span class="level-tag level-4">Level 4</span> Write a program that searches a String array using linear search.</p>
+<p><span class="level-tag level-5">Level 5</span> Explain the integer-overflow issue in <code>(low+high)/2</code> and why <code>low + (high-low)/2</code> is safer. Estimate the array size at which overflow occurs for 32-bit int.</p>
+
+<!-- EXAM -->
+<h3>6.6 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Searching:</strong> The process of finding a target element in a collection.</li>
+<li><strong>Linear search:</strong> Sequentially checks each element; O(n).</li>
+<li><strong>Binary search:</strong> Divides sorted search space in half each step; O(log n).</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Explain linear search with algorithm and complexity.</li>
+<li>Explain binary search with algorithm, dry run, and complexity.</li>
+<li>Compare linear and binary search.</li>
+<li>Why does binary search require a sorted array?</li>
+<li>Derive the time complexity of binary search.</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>What happens if you apply binary search on an unsorted array?</li>
+<li>Which is faster — linear or binary search? Always?</li>
+<li>What does binary search return if key is not found?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Binary search requires: (a) sorted array (b) unsorted array (c) any array (d) empty array <strong>Ans: (a)</strong></li>
+<li>Worst case of linear search: (a) O(1) (b) O(log n) (c) O(n) (d) O(n²) <strong>Ans: (c)</strong></li>
+<li>Worst case of binary search: (a) O(1) (b) O(log n) (c) O(n) (d) O(n²) <strong>Ans: (b)</strong></li>
+<li>Linear search works on: (a) sorted only (b) unsorted only (c) both (d) neither <strong>Ans: (c)</strong></li>
+<li>In binary search, if arr[mid] &lt; key, we set: (a) high=mid-1 (b) low=mid+1 (c) low=mid (d) high=mid <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li><strong>Linear search:</strong> sequential, O(n), works on unsorted. Simple but slow for large data.</li>
+<li><strong>Binary search:</strong> divide-and-conquer, O(log n), requires sorted array. Fast for large data.</li>
+<li>Binary search har step mein search space aadha karta hai → log n iterations.</li>
+<li>Choose linear for small/unsorted, binary for large/sorted.</li>
+<li>Safe mid formula: <code>low + (high - low) / 2</code> (overflow-safe).</li>
+</ul>
+
+</div> <!-- end chapter 6 -->

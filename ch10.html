@@ -1,0 +1,429 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 10: CONSTRUCTORS                                          -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch10">
+<h2 class="chapter-title">Chapter 10: Constructors</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Constructor kya hai, kyun chahiye, samajh sakte ho.</li>
+<li>Default, parameterized, aur no-arg constructors likh sakte ho.</li>
+<li>Constructor overloading kar sakte ho.</li>
+<li><code>this</code> keyword ka use (constructor chaining aur field shadowing) samajh sakte ho.</li>
+<li>Constructor vs method ka difference bata sakte ho.</li>
+<li>Constructor execution ke rules aur memory flow trace kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 9 (classes, objects, fields, methods, <code>new</code>).</p>
+</div>
+
+<!-- SECTION 10.1: WHAT IS A CONSTRUCTOR -->
+<h3>10.1 What is a Constructor?</h3>
+
+<p>Constructor ek <strong>special method</strong> hai jo object banate time automatically call hota hai — object ko initialize karne ke liye. Constructor ka naam class ke naam ke same hota hai, aur iska koi return type nahi hota (na <code>void</code>).</p>
+
+<div class="callout callout-intuition">
+<p>Constructor ko ek <strong>"welcome setup"</strong> ki tarah samjho. Jab ek naya object banata hai, constructor us object ko ek valid initial state deta hai — jaise naya employee join kare to uski ID, department, default salary set ho jaaye. Object bante hi sab kuch ready ho.</p>
+<p>Bina constructor ke, tumhe object bana ke alag se har field set karna padta: <code>Student s = new Student(); s.name=...; s.roll=...</code>. Constructor se yeh ek hi line mein ho jaata hai: <code>Student s = new Student("Rahul", 101);</code> — object bana aur initialized.</p>
+</div>
+
+<h4>10.1.1 Why Constructors Exist</h4>
+<ul>
+<li><strong>Initialization:</strong> object ko valid starting state do.</li>
+<li><strong>Convenience:</strong> creation aur initialization ek saath.</li>
+<li><strong>Safety:</strong> object incompletely initialized na rahe.</li>
+<li><strong>Consistency:</strong> har object same tareeke se setup ho.</li>
+</ul>
+
+<!-- SECTION 10.2: RULES -->
+<h3>10.2 Rules of Constructors</h3>
+<ol>
+<li>Constructor ka naam <strong>class ke naam ke same</strong> hona chahiye (exact, case-sensitive).</li>
+<li>Constructor ka <strong>koi return type nahi</strong> (na <code>void</code>, na kuch aur).</li>
+<li>Constructor <code>public</code>, <code>private</code>, <code>protected</code>, ya default ho sakta (modifiers allowed).</li>
+<li>Constructor <strong>object banate time automatically call</strong> hota hai (<code>new</code> ke saath).</li>
+<li>Constructor explicitly <code>return</code> use nahi karta value return karne ke liye.</li>
+<li>Ek class mein multiple constructors ho sakte hain (overloading).</li>
+</ol>
+
+<div class="callout callout-mistake">
+<p>Common error: constructor mein return type likh dena. <code>public void Student() { }</code> ek <em>method</em> ban jaata hai (naam Student), constructor nahi — kyunki <code>void</code> return type hai. Constructor mein return type <strong>bilkul nahi</strong> likhna.</p>
+</div>
+
+<!-- SECTION 10.3: DEFAULT CONSTRUCTOR -->
+<h3>10.3 Default Constructor</h3>
+
+<p>Agar tum class mein koi constructor nahi likhte, to Java automatically ek <strong>default constructor</strong> provide karta hai — jo parameterless hota aur bas fields ko default values deta. Lekin agar tum ek bhi constructor likhte ho, to Java default constructor <strong>nahi</strong> banata.</p>
+
+<h4>10.3.1 Example — No Constructor (Java provides default)</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Box</span> {
+    <span class="tok-kw">int</span> width, height;   <span class="tok-com">// defaults: 0, 0</span>
+}
+
+Box b = <span class="tok-kw">new</span> Box();   <span class="tok-com">// Java's default constructor called (no-arg)</span>
+System.out.<span class="tok-fn">println</span>(b.width);   <span class="tok-com">// 0</span>
+</code></pre>
+
+<h4>10.3.2 If You Write One Constructor, Default Vanishes</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Box</span> {
+    <span class="tok-kw">int</span> width, height;
+
+    Box(<span class="tok-kw">int</span> w, <span class="tok-kw">int</span> h) {   <span class="tok-com">// parameterized constructor</span>
+        width = w;
+        height = h;
+    }
+}
+
+<span class="tok-com">// Box b = new Box();   // ERROR! no-arg constructor doesn't exist now</span>
+Box b = <span class="tok-kw">new</span> Box(<span class="tok-num">5</span>, <span class="tok-num">3</span>);   <span class="tok-com">// OK</span>
+</code></pre>
+
+<div class="callout callout-remember">
+<p>Rule: Agar tum koi bhi constructor likhte ho, Java ka implicit default constructor gayab ho jaata hai. Agar tumhe no-arg constructor bhi chahiye, to explicitly likhna padega.</p>
+</div>
+
+<!-- SECTION 10.4: PARAMETERIZED CONSTRUCTOR -->
+<h3>10.4 Parameterized Constructor</h3>
+
+<p>Constructor jo parameters accept karta hai, taaki object banate time hi values pass kar sako.</p>
+
+<h4>10.4.1 Example</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    String name;
+    <span class="tok-kw">int</span> roll;
+
+    <span class="tok-com">// parameterized constructor</span>
+    Student(String n, <span class="tok-kw">int</span> r) {
+        name = n;
+        roll = r;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        System.out.<span class="tok-fn">println</span>(name + <span class="tok-str">" - "</span> + roll);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">ConstDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Student s1 = <span class="tok-kw">new</span> Student(<span class="tok-str">"Rahul"</span>, <span class="tok-num">101</span>);
+        Student s2 = <span class="tok-kw">new</span> Student(<span class="tok-str">"Priya"</span>, <span class="tok-num">102</span>);
+        s1.<span class="tok-fn">display</span>();
+        s2.<span class="tok-fn">display</span>();
+    }
+}
+</code></pre>
+
+<h4>10.4.2 Line-by-Line Explanation</h4>
+<pre><code>Student(String n, int r)
+→ Constructor naam Student (same as class), no return type.
+→ parameters n (name) aur r (roll).
+
+name = n;
+→ Constructor ke andar field name ko parameter n ki value assign.
+roll = r;
+→ field roll = parameter r.
+
+new Student("Rahul", 101)
+→ Object bana, constructor call with "Rahul",101.
+→ n="Rahul", r=101. name="Rahul", roll=101.
+
+s1.display() → "Rahul - 101"
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>Rahul - 101
+Priya - 102
+</code></pre>
+
+<!-- SECTION 10.5: THIS -->
+<h3>10.5 The <code>this</code> Keyword</h3>
+
+<p><code>this</code> ek reference hai jo <strong>current object</strong> ko point karta hai. Constructor ya instance method ke andar, <code>this</code> us object ko refer karta hai jispar method/constructor call hua.</p>
+
+<h4>10.5.1 Use 1 — Resolve Shadowing (field vs parameter)</h4>
+<p>Bahut common pattern: parameter aur field ka same naam rakhte hain (readability ke liye). Phir constructor mein <code>name = name;</code> confuse karta hai — kaunsa name? Parameter khud ko assign kar raha hai, field unchanged. <code>this</code> se field refer karte hain.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    String name;
+    <span class="tok-kw">int</span> roll;
+
+    Student(String name, <span class="tok-kw">int</span> roll) {
+        <span class="tok-kw">this</span>.name = name;     <span class="tok-com">// this.name = field, name = parameter</span>
+        <span class="tok-kw">this</span>.roll = roll;
+    }
+}
+</code></pre>
+
+<div class="diagram">
+   Constructor me:  this ──→ current object (the one being built)
+                       │
+                       ├── name  (field)
+                       └── roll  (field)
+
+   this.name = name  → field ko parameter ki value do.
+</div>
+<div class="diagram-caption">Figure 10.1 — <code>this</code> refers to current object</div>
+
+<div class="callout callout-mistake">
+<p>Bina <code>this</code> ke, agar parameter aur field same naam ke hain: <code>name = name;</code> actually parameter ko khud assign kar raha hai (no-op). Field <code>null</code> rahega! Bug. <code>this.name = name;</code> hi sahi hai.</p>
+</div>
+
+<h4>10.5.2 Use 2 — Constructor Chaining (<code>this(...)</code>)</h4>
+<p>Ek constructor doosre constructor ko <code>this(args)</code> se call kar sakta hai. Yeh code duplication hatata hai. <strong><code>this(...)</code> hamesha constructor ki pehli statement honi chahiye.</strong></p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    String name;
+    <span class="tok-kw">int</span> roll;
+    String course;
+
+    <span class="tok-com">// full constructor</span>
+    Student(String name, <span class="tok-kw">int</span> roll, String course) {
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.roll = roll;
+        <span class="tok-kw">this</span>.course = course;
+    }
+
+    <span class="tok-com">// two-arg constructor: course defaults to "CSE"</span>
+    Student(String name, <span class="tok-kw">int</span> roll) {
+        <span class="tok-kw">this</span>(name, roll, <span class="tok-str">"CSE"</span>);   <span class="tok-com">// calls the 3-arg constructor</span>
+    }
+}
+</code></pre>
+
+<h4>10.5.3 Use 3 — Pass Current Object</h4>
+<pre><code><span class="tok-kw">void</span> <span class="tok-fn">register</span>() {
+    Database.<span class="tok-fn">save</span>(<span class="tok-kw">this</span>);   <span class="tok-com">// pass myself to another method</span>
+}
+</code></pre>
+
+<!-- SECTION 10.6: OVERLOADING -->
+<h3>10.6 Constructor Overloading</h3>
+
+<p>Ek class mein multiple constructors, alag parameter lists. Compiler decide karta hai kaunsa call hoga (based on arguments). Same as method overloading.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Book</span> {
+    String title;
+    <span class="tok-kw">double</span> price;
+    String author;
+
+    Book() {                          <span class="tok-com">// no-arg</span>
+        title = <span class="tok-str">"Unknown"</span>;
+        price = <span class="tok-num">0.0</span>;
+        author = <span class="tok-str">"Anonymous"</span>;
+    }
+
+    Book(String title, <span class="tok-kw">double</span> price) {   <span class="tok-com">// 2-arg</span>
+        <span class="tok-kw">this</span>.title = title;
+        <span class="tok-kw">this</span>.price = price;
+        author = <span class="tok-str">"Anonymous"</span>;
+    }
+
+    Book(String title, <span class="tok-kw">double</span> price, String author) {   <span class="tok-com">// 3-arg</span>
+        <span class="tok-kw">this</span>.title = title;
+        <span class="tok-kw">this</span>.price = price;
+        <span class="tok-kw">this</span>.author = author;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">show</span>() {
+        System.out.<span class="tok-fn">println</span>(title + <span class="tok-str">" | "</span> + price + <span class="tok-str">" | "</span> + author);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">BookDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Book b1 = <span class="tok-kw">new</span> Book();
+        Book b2 = <span class="tok-kw">new</span> Book(<span class="tok-str">"Java"</span>, <span class="tok-num">499.0</span>);
+        Book b3 = <span class="tok-kw">new</span> Book(<span class="tok-str">"OOP"</span>, <span class="tok-num">299.0</span>, <span class="tok-str">"Balagurusamy"</span>);
+        b1.<span class="tok-fn">show</span>();
+        b2.<span class="tok-fn">show</span>();
+        b3.<span class="tok-fn">show</span>();
+    }
+}
+</code></pre>
+
+<h4>10.6.1 Which Constructor Gets Called?</h4>
+<ul>
+<li><code>new Book()</code> → no-arg constructor.</li>
+<li><code>new Book("Java", 499.0)</code> → 2-arg (String, double).</li>
+<li><code>new Book("OOP", 299.0, "Balagurusamy")</code> → 3-arg.</li>
+</ul>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>Unknown | 0.0 | Anonymous
+Java | 499.0 | Anonymous
+OOP | 299.0 | Balagurusamy
+</code></pre>
+
+<!-- SECTION 10.7: CONSTRUCTOR VS METHOD -->
+<h3>10.7 Constructor vs Method</h3>
+<table>
+<tr><th>Constructor</th><th>Method</th></tr>
+<tr><td>Object initialize karne ke liye</td><td>Behavior / action perform karne ke liye</td></tr>
+<tr><td>Naam class ke same</td><td>Koi bhi identifier</td></tr>
+<tr><td>No return type (not even void)</td><td>Return type zaroori (void ya koi type)</td></tr>
+<tr><td>Automatically called with <code>new</code></td><td>Explicitly call karna padta hai</td></tr>
+<tr><td>Called once per object (at creation)</td><td>Kai baar call ho sakta</td></tr>
+<tr><td>Cannot be inherited (but can be invoked via <code>super</code>)</td><td>Inherited (with rules)</td></tr>
+</table>
+
+<!-- SECTION 10.8: EXECUTION FLOW -->
+<h3>10.8 Constructor Execution Flow (Memory)</h3>
+
+<p><code>new Student("Rahul", 101)</code> likhne par:</p>
+<div class="diagram">
+   1. new Student("Rahul", 101)
+        │
+        ▼
+   2. Heap par memory allocate (empty Student object)
+        │
+        ▼
+   3. Fields ko default values:
+      name = null, roll = 0
+        │
+        ▼
+   4. Constructor Student(String,int) call hota hai
+        │
+        ▼
+   5. this.name = "Rahul", this.roll = 101
+      (object ab initialized)
+        │
+        ▼
+   6. Reference return → s1 mein assign
+</div>
+<div class="diagram-caption">Figure 10.2 — Constructor execution flow (simplified)</div>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Constructor overloading with chaining</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Design a <code>Circle</code> class with field <code>radius</code>. Provide: (a) a no-arg constructor that sets radius to 1, (b) a parameterized constructor that sets a given radius. Use constructor chaining. Add an <code>area()</code> method. Demonstrate.</p>
+
+<p><strong>Thinking:</strong> No-arg constructor ko 1 radius dena hai. Instead of duplicating the assignment, no-arg constructor can chain to the parameterized one with <code>this(1)</code>. Reduces duplication.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Circle</span> {
+    <span class="tok-kw">double</span> radius;
+
+    Circle() {
+        <span class="tok-kw">this</span>(<span class="tok-num">1</span>);                 <span class="tok-com">// chain to Circle(1)</span>
+    }
+
+    Circle(<span class="tok-kw">double</span> radius) {
+        <span class="tok-kw">this</span>.radius = radius;
+    }
+
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() {
+        <span class="tok-kw">return</span> Math.PI * radius * radius;
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">CircleDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Circle c1 = <span class="tok-kw">new</span> Circle();
+        Circle c2 = <span class="tok-kw">new</span> Circle(<span class="tok-num">5</span>);
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"c1 radius="</span> + c1.radius + <span class="tok-str">", area="</span> + c1.<span class="tok-fn">area</span>());
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"c2 radius="</span> + c2.radius + <span class="tok-str">", area="</span> + c2.<span class="tok-fn">area</span>());
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>Circle() { this(1); }
+→ No-arg constructor.
+→ this(1) calls the parameterized constructor Circle(double) with 1.
+→ Must be first statement. Avoids duplicating "this.radius = ...".
+
+Circle(double radius) { this.radius = radius; }
+→ Parameterized. this.radius = field, radius = parameter (shadowing resolved).
+
+new Circle()
+→ No-arg called → chains to Circle(1) → radius = 1.
+
+new Circle(5)
+→ Directly Circle(5) → radius = 5.
+
+c1.area() → π*1*1 ≈ 3.14159.
+c2.area() → π*25 ≈ 78.5398.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>c1 radius=1.0, area=3.141592653589793
+c2 radius=5.0, area=78.53981633974483
+</code></pre>
+
+<p><strong>Why It Works:</strong> Chaining se no-arg constructor ka logic sirf "default radius = 1" hai, baaki initialization parameterized constructor mein. Single source of truth.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>10.9 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is a constructor? How is it different from a method?</p>
+<p><span class="level-tag level-1">Level 1</span> Does a constructor have a return type?</p>
+<p><span class="level-tag level-2">Level 2</span> What is a default constructor? When does Java provide one?</p>
+<p><span class="level-tag level-2">Level 2</span> Explain <code>this</code> keyword with two uses.</p>
+<p><span class="level-tag level-2">Level 2</span> What is constructor overloading? Give an example.</p>
+<p><span class="level-tag level-3">Level 3</span> Create a <code>Laptop</code> class with overloaded constructors (brand only; brand+price; brand+price+ram).</p>
+<p><span class="level-tag level-3">Level 3</span> Demonstrate constructor chaining using <code>this(...)</code>.</p>
+<p><span class="level-tag level-4">Level 4</span> Trace the execution of <code>new Student("A", 1)</code> with a memory diagram.</p>
+<p><span class="level-tag level-5">Level 5</span> Explain why <code>this(...)</code> must be the first statement. What error occurs otherwise?</p>
+
+<!-- EXAM -->
+<h3>10.10 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Constructor:</strong> A special block that initializes an object, called automatically with <code>new</code>.</li>
+<li><strong>Default constructor:</strong> A no-arg constructor; provided by Java if none written.</li>
+<li><strong>Parameterized constructor:</strong> A constructor taking arguments.</li>
+<li><strong>Constructor overloading:</strong> Multiple constructors with different parameter lists.</li>
+<li><strong>this:</strong> Reference to the current object.</li>
+<li><strong>Constructor chaining:</strong> One constructor calling another via <code>this(...)</code>.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is a constructor? Explain its types.</li>
+<li>Differentiate constructor and method.</li>
+<li>What is constructor overloading? Example.</li>
+<li>Explain the <code>this</code> keyword and its uses.</li>
+<li>What is constructor chaining?</li>
+<li>When does Java provide a default constructor?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can a constructor be <code>private</code>? (Yes — singleton pattern.)</li>
+<li>Can a constructor return a value? (No.)</li>
+<li>What happens if you write <code>void ClassName(){}</code>?</li>
+<li>Can you call a constructor explicitly like a method?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Constructor name must match: (a) method (b) class (c) variable (d) package <strong>Ans: (b)</strong></li>
+<li>Constructor return type: (a) void (b) int (c) none (d) object <strong>Ans: (c)</strong></li>
+<li>If you write one constructor, Java provides default: (a) yes (b) no (c) sometimes (d) only if public <strong>Ans: (b)</strong></li>
+<li><code>this(...)</code> must be: (a) last statement (b) first statement (c) anywhere (d) not allowed <strong>Ans: (b)</strong></li>
+<li><code>this</code> refers to: (a) class (b) current object (c) parent (d) method <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Constructor = special initializer, naam class jaisa, no return type, auto-called with <code>new</code>.</li>
+<li>Default constructor: no-arg, Java provides if none written; vanishes if you write any.</li>
+<li>Parameterized constructor: takes args, initialize at creation.</li>
+<li>Constructor overloading: multiple constructors, different param lists.</li>
+<li><code>this</code> = current object reference. Uses: resolve shadowing, chaining <code>this(...)</code>, pass self.</li>
+<li><code>this(...)</code> must be first statement in constructor.</li>
+<li>Constructor vs method: name, return type, auto-call, once-per-object.</li>
+</ul>
+
+</div> <!-- end chapter 10 -->

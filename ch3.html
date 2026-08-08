@@ -1,0 +1,623 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 3: DATA TYPES, VARIABLES & OPERATORS                      -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch3">
+<h2 class="chapter-title">Chapter 3: Data Types, Variables &amp; Operators</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Java ke saare primitive aur non-primitive data types identify aur explain kar sakte ho.</li>
+<li>Variables ke types (local, instance, static) aur unka scope samajh sakte ho.</li>
+<li>Type casting (implicit aur explicit) ke rules aur risks samajh sakte ho.</li>
+<li>Saare operators (arithmetic, relational, logical, bitwise, assignment, ternary) ka use kar sakte ho.</li>
+<li>Expressions ko evaluate aur trace kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 1 aur 2 padhe hue. Yeh samajh lo ki variable ek naam hai jo memory mein kuch value hold karta hai.</p>
+</div>
+
+<!-- SECTION 3.1: DATA TYPES OVERVIEW -->
+<h3>3.1 Data Types in Java</h3>
+
+<p>Java ek <strong>strongly-typed</strong> language hai. Yeh matlab har variable ka type compile time par declare hona chahiye, aur compiler strictly check karta hai ki types sahi use ho rahe hain. Yeh safety provide karta hai (runtime errors kam hote hain).</p>
+
+<p>Java ke data types do broad categories mein aate hain:</p>
+
+<div class="diagram">
+            Data Types in Java
+                │
+        ┌───────┴────────┐
+        │                │
+   Primitive          Reference (Non-primitive)
+        │                │
+  ┌─────┴─────┐    ┌────┴─────┐
+  │ 8 types   │    │ Classes  │
+  │           │    │ Arrays   │
+  │ byte      │    │ Strings  │
+  │ short     │    │ Interfaces│
+  │ int       │    │          │
+  │ long      │
+  │ float     │
+  │ double    │
+  │ char      │
+  │ boolean   │
+</div>
+<div class="diagram-caption">Figure 3.1 — Java data type categories</div>
+
+<!-- SECTION 3.2: PRIMITIVE TYPES -->
+<h3>3.2 Primitive Data Types</h3>
+
+<p>Primitive data types wo hain jo Java mein pre-defined hain aur <strong>sirf single value hold karte hain</strong> — yeh objects nahi hote. Java mein exactly <strong>8 primitive types</strong> hain.</p>
+
+<h4>3.2.1 Integer Types</h4>
+<p>Integer types whole numbers hold karte hain (bina decimal). Java mein 4 integer types hain, alag-alag sizes ke:</p>
+
+<table>
+<tr><th>Type</th><th>Size</th><th>Range</th><th>Default</th><th>Use</th></tr>
+<tr><td><code>byte</code></td><td>1 byte (8 bits)</td><td>-128 to 127</td><td>0</td><td>Memory saving, file I/O streams</td></tr>
+<tr><td><code>short</code></td><td>2 bytes (16 bits)</td><td>-32,768 to 32,767</td><td>0</td><td>Rarely used</td></tr>
+<tr><td><code>int</code></td><td>4 bytes (32 bits)</td><td>-2³¹ to 2³¹-1 (~±2.1 billion)</td><td>0</td><td>Most common integer type</td></tr>
+<tr><td><code>long</code></td><td>8 bytes (64 bits)</td><td>-2⁶³ to 2⁶³-1</td><td>0L</td><td>Very large numbers</td></tr>
+</table>
+
+<div class="callout callout-remember">
+<p>Java mein <code>int</code> ka size <strong>hamesha 4 bytes</strong> hota hai, chahe program kisi bhi OS par compile ho. Yeh C/C++ se alag hai jahan size vary ho sakta tha. Yahi Java ko portable banata hai.</p>
+</div>
+
+<pre><code><span class="tok-kw">int</span> age = <span class="tok-num">20</span>;
+<span class="tok-kw">long</span> population = <span class="tok-num">7800000000L</span>;   <span class="tok-com">// 'L' suffix zaroori for long literals</span>
+<span class="tok-kw">byte</span> b = <span class="tok-num">100</span>;
+</code></pre>
+
+<div class="callout callout-mistake">
+<p><code>long</code> literal likhte time <code>L</code> suffix lagana padta hai (jaise <code>7800000000L</code>). Agar nahi lagaya to compiler usse <code>int</code> samajh lega aur agar value <code>int</code> range se badi hai to error dega. Lowercase <code>l</code> bhi chalega lekin confusion ke liye (l aur 1 similar lagte hain), <strong>uppercase <code>L</code> use karo</strong>.</p>
+</div>
+
+<h4>3.2.2 Floating-Point Types</h4>
+<p>Decimal numbers ke liye:</p>
+
+<table>
+<tr><th>Type</th><th>Size</th><th>Precision</th><th>Default</th><th>Use</th></tr>
+<tr><td><code>float</code></td><td>4 bytes</td><td>~6-7 decimal digits</td><td>0.0f</td><td>Memory-saving decimals</td></tr>
+<tr><td><code>double</code></td><td>8 bytes</td><td>~15 decimal digits</td><td>0.0</td><td>Default decimal type</td></tr>
+</table>
+
+<pre><code><span class="tok-kw">float</span> pi = <span class="tok-num">3.14f</span>;       <span class="tok-com">// 'f' suffix zaroori</span>
+<span class="tok-kw">double</span> precise = <span class="tok-num">3.141592653589</span>;
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>Java mein decimal literals by default <code>double</code> maane jaate hain. Agar tum <code>float pi = 3.14;</code> likhoge to <strong>error</strong> milega — possible lossy conversion. Hamesha <code>3.14f</code> likhna (f suffix).</p>
+</div>
+
+<h4>3.2.3 Character Type</h4>
+<p><code>char</code> ek single 16-bit Unicode character hold karta hai.</p>
+<pre><code><span class="tok-kw">char</span> grade = <span class="tok-str">'A'</span>;
+<span class="tok-kw">char</span> unicode = <span class="tok-str">'\u0041'</span>;   <span class="tok-com">// also 'A' (Unicode)</span>
+</code></pre>
+
+<div class="callout callout-hood">
+<p>Java mein <code>char</code> 2 bytes (16 bits) ka hai kyunki wo <strong>Unicode</strong> support karta hai — isliye Java sirf English nahi, Hindi, Chinese, Arabic, etc. sab characters handle kar sakta hai. C/C++ mein <code>char</code> 1 byte tha (ASCII only). Isliye Java ka <code>char</code> C++ se bada hai.</p>
+</div>
+
+<h4>3.2.4 Boolean Type</h4>
+<p><code>boolean</code> sirf do values hold karta hai: <code>true</code> ya <code>false</code>. Size JVM-dependent hai (conceptually 1 bit).</p>
+<pre><code><span class="tok-kw">boolean</span> isJavaFun = <span class="tok-kw">true</span>;
+<span class="tok-kw">boolean</span> isRaining = <span class="tok-kw">false</span>;
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>C/C++ ki tarah Java mein <code>0</code> ko <code>false</code> nahi maana jaata, aur non-zero ko <code>true</code> nahi. <code>boolean</code> strictly <code>true</code>/<code>false</code> hai. <code>if (1)</code> Java mein invalid hai.</p>
+</div>
+
+<h4>3.2.5 All Primitives Summary</h4>
+<table>
+<tr><th>Type</th><th>Category</th><th>Size</th><th>Default</th><th>Range / Values</th></tr>
+<tr><td><code>byte</code></td><td>Integer</td><td>1 byte</td><td>0</td><td>-128 to 127</td></tr>
+<tr><td><code>short</code></td><td>Integer</td><td>2 bytes</td><td>0</td><td>-32768 to 32767</td></tr>
+<tr><td><code>int</code></td><td>Integer</td><td>4 bytes</td><td>0</td><td>-2³¹ to 2³¹-1</td></tr>
+<tr><td><code>long</code></td><td>Integer</td><td>8 bytes</td><td>0L</td><td>-2⁶³ to 2⁶³-1</td></tr>
+<tr><td><code>float</code></td><td>Floating</td><td>4 bytes</td><td>0.0f</td><td>~±3.4e38</td></tr>
+<tr><td><code>double</code></td><td>Floating</td><td>8 bytes</td><td>0.0</td><td>~±1.7e308</td></tr>
+<tr><td><code>char</code></td><td>Character</td><td>2 bytes</td><td>'\u0000'</td><td>0 to 65535</td></tr>
+<tr><td><code>boolean</code></td><td>Boolean</td><td>JVM-specific</td><td>false</td><td>true / false</td></tr>
+</table>
+
+<!-- SECTION 3.3: REFERENCE TYPES -->
+<h3>3.3 Reference (Non-Primitive) Types</h3>
+
+<p>Reference types wo hain jo <strong>objects</strong> ko refer karte hain — yani variable khud value hold nahi karta, balki heap mein object ka address hold karta hai.</p>
+
+<ul>
+<li><strong>Classes</strong> — jaise <code>String</code>, <code>Student</code>, etc.</li>
+<li><strong>Arrays</strong> — <code>int[]</code>, <code>String[]</code>, etc.</li>
+<li><strong>Interfaces</strong> — reference type jo implementing class object ko point karta hai.</li>
+</ul>
+
+<pre><code>String name = <span class="tok-str">"Rahul"</span>;     <span class="tok-com">// name → String object</span>
+<span class="tok-kw">int</span>[] arr = <span class="tok-kw">new int</span>[<span class="tok-num">5</span>];     <span class="tok-com">// arr → array object</span>
+Student s = <span class="tok-kw">new</span> Student();   <span class="tok-com">// s → Student object</span>
+</code></pre>
+
+<h4>3.3.1 Primitive vs Reference — Memory</h4>
+
+<div class="diagram">
+   PRIMITIVE                         REFERENCE
+   ┌────────────┐                    STACK              HEAP
+   │ int x = 5; │                    ┌──────────┐       ┌──────────────┐
+   │            │                    │ s ───────────────→│ Student obj  │
+   └────────────┘                    └──────────┘       └──────────────┘
+   x holds value 5 directly          s holds address (reference),
+                                     actual object is on heap
+</div>
+<div class="diagram-caption">Figure 3.2 — Primitive holds value; reference holds address</div>
+
+<table>
+<tr><th>Primitive</th><th>Reference</th></tr>
+<tr><td>Stores actual value</td><td>Stores address of object</td></tr>
+<tr><td>Fixed size (e.g. int = 4 bytes)</td><td>Size varies (depends on object)</td></tr>
+<tr><td>On stack (local) or object field</td><td>Object on heap, reference on stack</td></tr>
+<tr><td>Default 0 / false</td><td>Default null</td></tr>
+<tr><td>8 types only</td><td>Unlimited (any class, array, interface)</td></tr>
+<tr><td>Always has a value</td><td>Can be null</td></tr>
+</table>
+
+<!-- SECTION 3.4: VARIABLES -->
+<h3>3.4 Variables</h3>
+
+<p>Variable ek naam hai jo memory mein value hold karta hai. Java mein 3 types ke variables hote hain:</p>
+
+<h4>3.4.1 Local Variables</h4>
+<p>Method ya block ke andar declared variables. Unka scope sirf us method/block tak limited hai. <strong>Local variables ko explicitly initialize karna padta hai</strong> — default value nahi milti.</p>
+
+<pre><code><span class="tok-kw">void</span> <span class="tok-fn">myMethod</span>() {
+    <span class="tok-kw">int</span> x;          <span class="tok-com">// declared, not initialized</span>
+    <span class="tok-com">// System.out.println(x);  // ERROR: variable x might not have been initialized</span>
+    x = <span class="tok-num">10</span>;
+    System.out.<span class="tok-fn">println</span>(x);   <span class="tok-com">// OK now</span>
+}
+</code></pre>
+
+<h4>3.4.2 Instance Variables (Fields)</h4>
+<p>Class ke andar, kisi method ke bahar declared variables. Har object ke apne apne instance variables hote hain (object state). Inhe <strong>default values</strong> automatically mil jaati hain (0 for int, null for references, false for boolean).</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    <span class="tok-kw">int</span> roll;         <span class="tok-com">// instance variable, default 0</span>
+    String name;      <span class="tok-com">// instance variable, default null</span>
+}
+</code></pre>
+
+<h4>3.4.3 Static Variables (Class Variables)</h4>
+<p><code>static</code> keyword ke saath declared. Yeh <strong>class level</strong> par hote hain — ek hi copy sab objects ke beech share hoti hai. Object banaye bina class name se access kar sakte ho.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    <span class="tok-kw">static</span> String college = <span class="tok-str">"IIT"</span>;   <span class="tok-com">// shared by all students</span>
+    <span class="tok-kw">int</span> roll;                       <span class="tok-com">// per-object</span>
+}
+</code></pre>
+
+<h4>3.4.4 Comparison</h4>
+
+<table>
+<tr><th>Local</th><th>Instance</th><th>Static</th></tr>
+<tr><td>Inside method/block</td><td>Inside class, outside method</td><td>Inside class with <code>static</code></td></tr>
+<tr><td>Scope: method only</td><td>Scope: whole object</td><td>Scope: whole class</td></tr>
+<tr><td>No default value</td><td>Default value given</td><td>Default value given</td></tr>
+<tr><td>On stack</td><td>In object (heap)</td><td>In method area / class</td></tr>
+<tr><td>Per method call</td><td>Per object</td><td>Per class (shared)</td></tr>
+</table>
+
+<div class="callout callout-mistake">
+<p>Bahut common galti: local variable ko bina initialize use kar lena. Compiler error dega: <em>"variable might not have been initialized"</em>. Yaad rakho — sirf instance/static variables ko default values milti hain, local ko nahi.</p>
+</div>
+
+<!-- SECTION 3.5: TYPE CASTING -->
+<h3>3.5 Type Casting</h3>
+
+<p>Type casting ka matlab hai ek data type ki value ko doosre data type mein convert karna. Do types ke casting hote hain:</p>
+
+<h4>3.5.1 Implicit (Widening) Casting</h4>
+<p>Jab chhote type ko bade type mein convert karte ho <em>bina koi explicit syntax ke</em>. Yeh safe hai kyunki koi data loss nahi hota. Compiler automatically karta hai.</p>
+
+<p>Widening order:</p>
+<div class="diagram">
+   byte → short → int → long → float → double
+                 ↑
+                char (char can widen to int)
+</div>
+
+<pre><code><span class="tok-kw">int</span> i = <span class="tok-num">100</span>;
+<span class="tok-kw">double</span> d = i;        <span class="tok-com">// implicit: int → double, no data loss</span>
+System.out.<span class="tok-fn">println</span>(d);   <span class="tok-com">// 100.0</span>
+</code></pre>
+
+<h4>3.5.2 Explicit (Narrowing) Casting</h4>
+<p>Jab bade type ko chhote type mein convert karte ho. Yeh <strong>data loss</strong> kar sakta hai, isliye programmer ko explicitly batana padta hai ki haan, mujhe pata hai risk, phir bhi karo.</p>
+
+<pre><code><span class="tok-kw">double</span> d = <span class="tok-num">9.78</span>;
+<span class="tok-kw">int</span> i = (<span class="tok-kw">int</span>) d;        <span class="tok-com">// explicit cast: double → int (9.78 → 9)</span>
+System.out.<span class="tok-fn">println</span>(i);    <span class="tok-com">// 9  (fractional part lost!)</span>
+</code></pre>
+
+<table>
+<tr><th>Implicit (Widening)</th><th>Explicit (Narrowing)</th></tr>
+<tr><td>Small → Large type</td><td>Large → Small type</td></tr>
+<tr><td>Automatic by compiler</td><td>Programmer writes explicitly</td></tr>
+<tr><td>No data loss</td><td>May lose data</td></tr>
+<tr><td>Safe</td><td>Risky</td></tr>
+<tr><td><code>int → double</code></td><td><code>double → int</code></td></tr>
+</table>
+
+<!-- SECTION 3.6: OPERATORS -->
+<h3>3.6 Operators and Expressions</h3>
+
+<p>Operators special symbols hain jo operands (values/variables) par koi operation perform karte hain. Java mein operators ke kai categories hain.</p>
+
+<h4>3.6.1 Arithmetic Operators</h4>
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+<tr><td><code>+</code></td><td>Addition</td><td><code>5 + 3</code></td><td>8</td></tr>
+<tr><td><code>-</code></td><td>Subtraction</td><td><code>5 - 3</code></td><td>2</td></tr>
+<tr><td><code>*</code></td><td>Multiplication</td><td><code>5 * 3</code></td><td>15</td></tr>
+<tr><td><code>/</code></td><td>Division</td><td><code>5 / 2</code></td><td>2 (integer division)</td></tr>
+<tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>5 % 2</code></td><td>1</td></tr>
+<tr><td><code>++</code></td><td>Increment</td><td><code>x++</code></td><td>x + 1</td></tr>
+<tr><td><code>--</code></td><td>Decrement</td><td><code>x--</code></td><td>x - 1</td></tr>
+</table>
+
+<div class="callout callout-mistake">
+<p><strong>Integer division trap:</strong> <code>5 / 2</code> Java mein <code>2</code> deta hai, <code>2.5</code> nahi! Kyunki dono operands int hain, result bhi int hota hai (fractional part dropped). Agar <code>2.5</code> chahiye to koi operand double hona chahiye: <code>5.0 / 2</code> ya <code>5 / 2.0</code> ya <code>(double)5 / 2</code>.</p>
+</div>
+
+<h4>3.6.2 Increment/Decrement — Prefix vs Postfix</h4>
+<p><code>++</code> aur <code>--</code> do forms mein aate hain:</p>
+<ul>
+<li><strong>Prefix</strong> (<code>++x</code>): pehle value badhao, phir use karo.</li>
+<li><strong>Postfix</strong> (<code>x++</code>): pehle current value use karo, phir badhao.</li>
+</ul>
+
+<pre><code><span class="tok-kw">int</span> a = <span class="tok-num">5</span>;
+<span class="tok-kw">int</span> b = a++;     <span class="tok-com">// b = 5 (use first), then a becomes 6</span>
+System.out.<span class="tok-fn">println</span>(a + <span class="tok-str">" "</span> + b);   <span class="tok-com">// 6 5</span>
+
+<span class="tok-kw">int</span> x = <span class="tok-num">5</span>;
+<span class="tok-kw">int</span> y = ++x;     <span class="tok-com">// x becomes 6 first, then y = 6</span>
+System.out.<span class="tok-fn">println</span>(x + <span class="tok-str">" "</span> + y);   <span class="tok-com">// 6 6</span>
+</code></pre>
+
+<h4>3.6.3 Relational Operators</h4>
+<p>Yeh do values ko compare karte hain aur <code>boolean</code> (<code>true</code>/<code>false</code>) return karte hain.</p>
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>==</code></td><td>Equal to</td><td><code>5 == 5</code> → true</td></tr>
+<tr><td><code>!=</code></td><td>Not equal</td><td><code>5 != 3</code> → true</td></tr>
+<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>5 &gt; 3</code> → true</td></tr>
+<tr><td><code>&lt;</code></td><td>Less than</td><td><code>5 &lt; 3</code> → false</td></tr>
+<tr><td><code>&gt;=</code></td><td>Greater or equal</td><td><code>5 &gt;= 5</code> → true</td></tr>
+<tr><td><code>&lt;=</code></td><td>Less or equal</td><td><code>5 &lt;= 3</code> → false</td></tr>
+</table>
+
+<div class="callout callout-mistake">
+<p><strong><code>=</code> vs <code>==</code></strong> bahut common confusion. <code>=</code> assignment operator hai (value daalna). <code>==</code> comparison operator hai (barabar hai ya nahi). <code>if (x = 5)</code> galat hai (aur Java mein error, kyunki x = 5 int return karta hai aur if ko boolean chahiye). Hamesha <code>if (x == 5)</code> likhna.</p>
+</div>
+
+<h4>3.6.4 Logical Operators</h4>
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Note</th></tr>
+<tr><td><code>&amp;&amp;</code></td><td>Logical AND (short-circuit)</td><td><code>a &gt; 0 &amp;&amp; b &gt; 0</code></td><td>Second not evaluated if first false</td></tr>
+<tr><td><code>||</code></td><td>Logical OR (short-circuit)</td><td><code>a &gt; 0 || b &gt; 0</code></td><td>Second not evaluated if first true</td></tr>
+<tr><td><code>!</code></td><td>Logical NOT</td><td><code>!(a &gt; 0)</code></td><td>Inverts boolean</td></tr>
+<tr><td><code>&amp;</code></td><td>AND (non-short-circuit)</td><td><code>a &gt; 0 &amp; b &gt; 0</code></td><td>Both always evaluated</td></tr>
+<tr><td><code>|</code></td><td>OR (non-short-circuit)</td><td><code>a &gt; 0 | b &gt; 0</code></td><td>Both always evaluated</td></tr>
+</table>
+
+<div class="callout callout-intuition">
+<p><strong>Short-circuit evaluation</strong> kyu useful hai? Socho: <code>x != 0 &amp;&amp; 10/x &gt; 1</code>. Agar <code>x</code> 0 hai, to pehla condition false ho jaayega aur <code>&amp;&amp;</code> short-circuit karke <code>10/x</code> evaluate nahi karega — division by zero se bach jaate hain! Agar tum <code>&amp;</code> use karte to dono evaluate hote aur error aata.</p>
+</div>
+
+<h4>3.6.5 Bitwise Operators</h4>
+<p>Yeh numbers ke bits par operation karte hain. Bahut kam use hote hain application code mein, lekin exam mein aa sakte hain.</p>
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Example (5 &amp; 3)</th></tr>
+<tr><td><code>&amp;</code></td><td>Bitwise AND</td><td>5&amp;3 = 1 (0101 &amp; 0011 = 0001)</td></tr>
+<tr><td><code>|</code></td><td>Bitwise OR</td><td>5|3 = 7 (0101 | 0011 = 0111)</td></tr>
+<tr><td><code>^</code></td><td>Bitwise XOR</td><td>5^3 = 6 (0101 ^ 0011 = 0110)</td></tr>
+<tr><td><code>~</code></td><td>Bitwise NOT (invert)</td><td>~5 = -6</td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>Left shift</td><td>5&lt;&lt;1 = 10 (multiply by 2)</td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>Right shift (signed)</td><td>5&gt;&gt;1 = 2 (divide by 2)</td></tr>
+<tr><td><code>&gt;&gt;&gt;</code></td><td>Unsigned right shift</td><td>shifts in zeros from left</td></tr>
+</table>
+
+<h4>3.6.6 Assignment Operators</h4>
+<table>
+<tr><th>Operator</th><th>Meaning</th><th>Equivalent</th></tr>
+<tr><td><code>=</code></td><td>Assign</td><td>x = 5</td></tr>
+<tr><td><code>+=</code></td><td>Add and assign</td><td>x += 3 → x = x + 3</td></tr>
+<tr><td><code>-=</code></td><td>Subtract and assign</td><td>x -= 3 → x = x - 3</td></tr>
+<tr><td><code>*=</code></td><td>Multiply and assign</td><td>x *= 3 → x = x * 3</td></tr>
+<tr><td><code>/=</code></td><td>Divide and assign</td><td>x /= 3 → x = x / 3</td></tr>
+<tr><td><code>%=</code></td><td>Modulo and assign</td><td>x %= 3 → x = x % 3</td></tr>
+</table>
+
+<h4>3.6.7 Ternary Operator (<code>? :</code>)</h4>
+<p>Yeh ek shorthand hai <code>if-else</code> ka. Syntax: <code>condition ? valueIfTrue : valueIfFalse</code></p>
+<pre><code><span class="tok-kw">int</span> a = <span class="tok-num">10</span>, b = <span class="tok-num">20</span>;
+<span class="tok-kw">int</span> max = (a &gt; b) ? a : b;     <span class="tok-com">// max = 20</span>
+</code></pre>
+
+<h4>3.6.8 instanceof Operator</h4>
+<p>Check karta hai ki ek object kisi class ka instance hai ya nahi. <code>true</code>/<code>false</code> return karta hai.</p>
+<pre><code>String s = <span class="tok-str">"hello"</span>;
+<span class="tok-kw">boolean</span> b = s <span class="tok-kw">instanceof</span> String;   <span class="tok-com">// true</span>
+</code></pre>
+
+<!-- SECTION 3.7: EXPRESSIONS -->
+<h3>3.7 Expressions &amp; Operator Precedence</h3>
+
+<p>Expression ek combination hai of variables, operators, aur method calls jo ek value evaluate karta hai. Jaise <code>a + b * c</code>. Java mein operator precedence (priority) rules hote hain jo decide karte hain kaunsa operator pehle evaluate hoga.</p>
+
+<p>Higher precedence = pehle evaluate. Important precedence order (high to low):</p>
+<table>
+<tr><th>Precedence</th><th>Operators</th></tr>
+<tr><td>1 (highest)</td><td><code>()</code> <code>[]</code> <code>.</code> (postfix <code>++</code>, <code>--</code>)</td></tr>
+<tr><td>2</td><td><code>!</code> <code>~</code> (unary <code>+</code>, <code>-</code>, prefix <code>++</code>, <code>--</code>)</td></tr>
+<tr><td>3</td><td><code>*</code> <code>/</code> <code>%</code></td></tr>
+<tr><td>4</td><td><code>+</code> <code>-</code></td></tr>
+<tr><td>5</td><td><code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>&gt;&gt;&gt;</code></td></tr>
+<tr><td>6</td><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>instanceof</code></td></tr>
+<tr><td>7</td><td><code>==</code> <code>!=</code></td></tr>
+<tr><td>8</td><td><code>&amp;</code></td></tr>
+<tr><td>9</td><td><code>^</code></td></tr>
+<tr><td>10</td><td><code>|</code></td></tr>
+<tr><td>11</td><td><code>&amp;&amp;</code></td></tr>
+<tr><td>12</td><td><code>||</code></td></tr>
+<tr><td>13</td><td><code>? :</code> (ternary)</td></tr>
+<tr><td>14 (lowest)</td><td><code>=</code> <code>+=</code> <code>-=</code> etc. (assignment)</td></tr>
+</table>
+
+<div class="callout callout-exam">
+<p>Exam mein trace karne ke liye precedence yaad rakho. <code>a + b * c</code> mein pehle <code>b * c</code> hoga (kyunki <code>*</code> ka precedence <code>+</code> se zyada hai), phir <code>a</code> add hoga. Agar tumhe <code>(a+b)*c</code> chahiye to parentheses lagao.</p>
+</div>
+
+<h4>3.7.1 Expression Tracing Example</h4>
+<p>Let's trace: <code>int r = 2 + 3 * 4 - 6 / 2;</code></p>
+
+<table class="dryrun">
+<tr><th>Step</th><th>Sub-expression</th><th>Value</th><th>Remaining</th></tr>
+<tr><td>1</td><td><code>3 * 4</code></td><td>12</td><td><code>2 + 12 - 6 / 2</code></td></tr>
+<tr><td>2</td><td><code>6 / 2</code></td><td>3</td><td><code>2 + 12 - 3</code></td></tr>
+<tr><td>3</td><td><code>2 + 12</code></td><td>14</td><td><code>14 - 3</code></td></tr>
+<tr><td>4</td><td><code>14 - 3</code></td><td>11</td><td>(done)</td></tr>
+</table>
+<p>So <code>r = 11</code>.</p>
+
+<!-- SECTION 3.8: COMPLETE PROGRAM -->
+<h3>3.8 Complete Example Program</h3>
+
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">OperatorDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span> a = <span class="tok-num">10</span>, b = <span class="tok-num">3</span>;
+
+        <span class="tok-com">// Arithmetic</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a + b = "</span> + (a + b));   <span class="tok-com">// 13</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a / b = "</span> + (a / b));   <span class="tok-com">// 3 (integer division)</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a % b = "</span> + (a % b));   <span class="tok-com">// 1 (remainder)</span>
+
+        <span class="tok-com">// Relational</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a &gt; b: "</span> + (a &gt; b));       <span class="tok-com">// true</span>
+
+        <span class="tok-com">// Logical (short-circuit demo)</span>
+        <span class="tok-kw">int</span> x = <span class="tok-num">0</span>;
+        System.out.<span class="tok-fn">println</span>(x != <span class="tok-num">0</span> &amp;&amp; <span class="tok-num">10</span>/x &gt; <span class="tok-num">1</span>);  <span class="tok-com">// false, no division error</span>
+
+        <span class="tok-com">// Ternary</span>
+        <span class="tok-kw">int</span> max = (a &gt; b) ? a : b;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"max = "</span> + max);          <span class="tok-com">// 10</span>
+
+        <span class="tok-com">// Casting</span>
+        <span class="tok-kw">double</span> d = <span class="tok-num">9.78</span>;
+        <span class="tok-kw">int</span> i = (<span class="tok-kw">int</span>) d;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"casted = "</span> + i);        <span class="tok-com">// 9</span>
+    }
+}
+</code></pre>
+
+<h4>3.8.1 Line-by-Line Explanation</h4>
+
+<pre><code>int a = 10, b = 3;
+→ Do int variables ek hi line mein declare aur initialize.
+
+System.out.println("a + b = " + (a + b));
+→ "a + b = " ek string hai. (a+b) = 13.
+  + operator string aur int ke beech: int ko string mein convert karke
+  concatenate karta hai. Output: "a + b = 13".
+→ Dhyan rakho: (a+b) parentheses mein hai taaki pehle addition ho,
+  phir string concatenation. Agar parentheses nahi hote to:
+  "a + b = " + a + b → "a + b = 10" + 3 → "a + b = 103" (galat!)
+
+System.out.println("a / b = " + (a / b));
+→ a/b = 10/3 = 3 (integer division, fractional part dropped).
+
+System.out.println("a % b = " + (a % b));
+→ a%b = 10%3 = 1 (remainder when 10 divided by 3).
+
+System.out.println("a &gt; b: " + (a &gt; b));
+→ a&gt;b = true (boolean), concatenated → "a &gt; b: true".
+
+int x = 0;
+System.out.println(x != 0 &amp;&amp; 10/x &gt; 1);
+→ x != 0 → false. &amp;&amp; short-circuits, 10/x evaluate nahi hota.
+  No division by zero error. Output: false.
+
+int max = (a &gt; b) ? a : b;
+→ (a&gt;b) → true, so max = a = 10.
+
+double d = 9.78;
+int i = (int) d;
+→ Explicit narrowing cast. 9.78 → 9 (fractional part lost).
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>a + b = 13
+a / b = 3
+a % b = 1
+a &gt; b: true
+false
+max = 10
+casted = 9
+</code></pre>
+
+<div class="callout callout-hood">
+<p>Java mein <code>+</code> operator <em>overloaded</em> hai String ke liye — jab koi operand String ho, to <code>+</code> concatenation karta hai (baaki operands ko String mein convert karke). Yeh special case hai language mein. Operator overloading user-defined classes ke liye allowed nahi hai Java mein (sirf ye built-in String case).</p>
+</div>
+
+<!-- PRACTICE -->
+<h3>3.9 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> List all 8 primitive data types with their sizes.</p>
+<p><span class="level-tag level-1">Level 1</span> What is the default value of a <code>boolean</code> instance variable?</p>
+<p><span class="level-tag level-2">Level 2</span> Differentiate between local, instance, and static variables.</p>
+<p><span class="level-tag level-2">Level 2</span> Explain implicit vs explicit type casting with examples.</p>
+<p><span class="level-tag level-2">Level 2</span> Evaluate: <code>10 + 2 * 3 - 8 / 4 % 3</code> (show steps).</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program to swap two <code>int</code> variables using a third variable and also without using a third variable.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program that takes a temperature in Celsius (as a <code>double</code>) and converts it to Fahrenheit.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain short-circuit evaluation. Why is <code>&amp;&amp;</code> preferred over <code>&amp;</code> in conditions?</p>
+<p><span class="level-tag level-5">Level 5</span> Predict the output: <code>System.out.println(5 + 3 + "Java" + 5 + 3);</code>. Justify with operator precedence and associativity.</p>
+
+<!-- Solved problem -->
+<div class="solution-box">
+<h4>Solved Problem — Swap without third variable</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Swap values of two <code>int</code> variables <code>a</code> and <code>b</code> without using a third variable.</p>
+
+<p><strong>Thinking:</strong> Third variable ki zaroorat isliye hoti hai kyunki agar <code>a = b</code> directly kar diya to <code>a</code> ka purana value kho jaata hai. Idea: arithmetic use karke values combine karo. <code>a = a + b</code> se <code>a</code> mein dono ka sum aa jaata hai. Phir <code>b = a - b</code> se original <code>a</code> mil jaata hai (kyunki <code>(a+b)-b = a</code>). Phir <code>a = a - b</code> se original <code>b</code> mil jaata hai.</p>
+
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li><code>a = a + b</code> (a now holds sum)</li>
+<li><code>b = a - b</code> (b now holds original a)</li>
+<li><code>a = a - b</code> (a now holds original b)</li>
+</ol>
+
+<p><strong>Pseudocode:</strong></p>
+<pre><code>a ← a + b
+b ← a - b
+a ← a - b
+</code></pre>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">SwapDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span> a = <span class="tok-num">5</span>, b = <span class="tok-num">9</span>;
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Before: a="</span> + a + <span class="tok-str">", b="</span> + b);
+
+        a = a + b;   <span class="tok-com">// a = 14</span>
+        b = a - b;   <span class="tok-com">// b = 14 - 9 = 5</span>
+        a = a - b;   <span class="tok-com">// a = 14 - 5 = 9</span>
+
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"After:  a="</span> + a + <span class="tok-str">", b="</span> + b);
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>int a = 5, b = 9;
+→ a=5, b=9 (initial state).
+
+a = a + b;
+→ a = 5 + 9 = 14. Now a holds sum, b is still 9.
+
+b = a - b;
+→ b = 14 - 9 = 5. Now b has original a's value (5).
+
+a = a - b;
+→ a = 14 - 5 = 9. Now a has original b's value (9).
+→ Values swapped!
+</code></pre>
+
+<p><strong>Dry Run:</strong></p>
+<table class="dryrun">
+<tr><th>Step</th><th>Statement</th><th>a</th><th>b</th></tr>
+<tr><td>0</td><td>initial</td><td>5</td><td>9</td></tr>
+<tr><td>1</td><td>a = a + b</td><td>14</td><td>9</td></tr>
+<tr><td>2</td><td>b = a - b</td><td>14</td><td>5</td></tr>
+<tr><td>3</td><td>a = a - b</td><td>9</td><td>5</td></tr>
+</table>
+
+<p><strong>Output:</strong></p>
+<pre><code>Before: a=5, b=9
+After:  a=9, b=5
+</code></pre>
+
+<p><strong>Complexity:</strong> Time O(1), Space O(1).</p>
+
+<p><strong>Why It Works:</strong> Algebraically, after step 1 <code>a</code> holds <code>a₀+b₀</code>. Step 2: <code>b = (a₀+b₀) - b₀ = a₀</code>. Step 3: <code>a = (a₀+b₀) - a₀ = b₀</code>. So values get swapped without losing the originals.</p>
+
+<p><strong>Common Mistakes:</strong> Integer overflow — agar <code>a</code> aur <code>b</code> bahut bade hain to <code>a + b</code> <code>int</code> range se bahar ja sakta hai. Production code mein third variable wala swap safer hai. (XOR trick <code>a ^= b ^= a ^= b</code> bhi use hota hai but readability kam.)</p>
+
+</div>
+</div>
+
+<!-- EXAM -->
+<h3>3.10 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Primitive type:</strong> A predefined data type that holds a single value directly (8 types).</li>
+<li><strong>Reference type:</strong> A type whose variable holds the address of an object (classes, arrays, interfaces).</li>
+<li><strong>Local variable:</strong> Declared inside a method; no default value; scope is the method.</li>
+<li><strong>Instance variable:</strong> Declared inside class, outside method; per-object; gets default value.</li>
+<li><strong>Static variable:</strong> Class-level; shared by all objects; declared with <code>static</code>.</li>
+<li><strong>Type casting:</strong> Converting a value from one data type to another (implicit/widening or explicit/narrowing).</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>List the primitive data types in Java with sizes.</li>
+<li>Differentiate primitive and reference types.</li>
+<li>Explain local, instance, and static variables.</li>
+<li>Explain implicit and explicit type casting.</li>
+<li>What is short-circuit evaluation? Give an example.</li>
+<li>Explain operator precedence with an example.</li>
+<li>Why is Java called strongly typed?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Why does <code>10 / 3</code> give 3 and not 3.33?</li>
+<li>What is the difference between <code>=</code> and <code>==</code>?</li>
+<li>What is the default value of a reference variable?</li>
+<li>Can a local variable be used without initialization?</li>
+<li>What happens if you assign <code>3.14</code> to a <code>float</code> without <code>f</code>?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Size of <code>int</code> in Java: (a) 2 bytes (b) 4 bytes (c) 8 bytes (d) depends on OS <strong>Ans: (b)</strong></li>
+<li>Default value of <code>boolean</code> instance variable: (a) 0 (b) null (c) false (d) true <strong>Ans: (c)</strong></li>
+<li><code>5 / 2</code> evaluates to: (a) 2.5 (b) 2 (c) 3 (d) error <strong>Ans: (b)</strong></li>
+<li>Which is a widening conversion? (a) double→int (b) int→double (c) int→byte (d) long→int <strong>Ans: (b)</strong></li>
+<li><code>5 + 3 * 2</code> = (a) 16 (b) 11 (c) 13 (d) 10 <strong>Ans: (b)</strong></li>
+<li>Which operator is short-circuit? (a) <code>&amp;</code> (b) <code>|</code> (c) <code>&amp;&amp;</code> (d) <code>^</code> <strong>Ans: (c)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Java strongly-typed hai — har variable ka type compile time par fix.</li>
+<li>8 primitive types: <code>byte, short, int, long, float, double, char, boolean</code>. Sizes fixed (portable).</li>
+<li>Reference types: classes, arrays, interfaces — address hold karte hain, default null.</li>
+<li>3 variable types: local (no default), instance (per object, default), static (per class, shared).</li>
+<li>Widening (implicit, safe) vs Narrowing (explicit, may lose data).</li>
+<li>Operators: arithmetic, relational, logical, bitwise, assignment, ternary, instanceof.</li>
+<li><code>/</code> integer operands par integer division deta hai (fraction dropped).</li>
+<li><code>&amp;&amp;</code> / <code>||</code> short-circuit hote hain — second operand skip ho sakta hai.</li>
+<li>Operator precedence decide karta hai kaunsa operator pehle evaluate hoga; parentheses se override karo.</li>
+</ul>
+
+</div> <!-- end chapter 3 -->

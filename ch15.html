@@ -1,0 +1,302 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 15: INNER, NESTED & STATIC CLASSES                       -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch15">
+<h2 class="chapter-title">Chapter 15: Inner, Nested &amp; Static Classes</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Nested class aur uske types samajh sakte ho.</li>
+<li>Inner class, static nested class, local inner class, anonymous inner class mein difference bata sakte ho.</li>
+<li>Har type ka basic example likh sakte ho.</li>
+<li>Kab kaunsa use karna chahiye, decide kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 9 (classes), Chapter 11 (inheritance). <code>static</code> concept (Chapter 9).</p>
+</div>
+
+<!-- SECTION 15.1: WHAT IS A NESTED CLASS -->
+<h3>15.1 What is a Nested Class?</h3>
+
+<p>Jab ek class doosri class ke <em>andar</em> defined hoti hai, to usse <strong>nested class</strong> kehte hain. Bahar wali class <strong>outer class</strong>, andar wali <strong>nested class</strong>. Nested classes ka use code ko logically group karne ke liye hota hai — agar ek class sirf doosri class ke saath use hoti hai, to usse bahar expose nahi karna chahiye.</p>
+
+<div class="callout callout-intuition">
+<p>Nested class ko samajhne ke liye socho: ek bada compartment (outer class) ke andar ek chhota drawer (nested class). Drawer sirf us compartment ke context mein meaningful hai, bahar alag se nahi. Similarly, agar <code>Car</code> ke andar <code>Engine</code> sirf Car ke saath relevant hai, to Engine ko Car ke andar nest kar sakte ho — encapsulation badhti hai.</p>
+</div>
+
+<h4>15.1.1 Why Nested Classes?</h4>
+<ul>
+<li><strong>Logical grouping:</strong> related class ko saath rakho.</li>
+<li><strong>Encapsulation:</strong> nested class ko hide kar sakte ho (private).</li>
+<li><strong>Readability:</strong> sirf ek jagah use hone wali class ko wahi rakho.</li>
+<li><strong>Access:</strong> inner class outer class ke private members access kar sakti hai.</li>
+</ul>
+
+<h4>15.1.2 Types of Nested Classes</h4>
+<div class="diagram">
+           Nested Classes
+                │
+    ┌───────────┴────────────┐
+    │                        │
+ Static Nested          Non-static Nested
+ Class                  (Inner Class)
+                             │
+                ┌────────────┼─────────────┐
+                │            │             │
+           Member Inner  Local Inner  Anonymous Inner
+           Class         Class         Class
+</div>
+<div class="diagram-caption">Figure 15.1 — Types of nested classes</div>
+
+<!-- SECTION 15.2: STATIC NESTED CLASS -->
+<h3>15.2 Static Nested Class</h3>
+
+<p>Ek nested class jo <code>static</code> keyword ke saath declare hoti hai. Static hone ke karan, ise outer class ka object chahiye nahi — outer class name se directly access kar sakte ho. Static nested class outer ke instance members ko directly access nahi kar sakti (sirf static members).</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Outer</span> {
+    <span class="tok-kw">static int</span> x = <span class="tok-num">10</span>;     <span class="tok-com">// static member</span>
+
+    <span class="tok-kw">static class</span> <span class="tok-typ">Nested</span> {       <span class="tok-com">// static nested class</span>
+        <span class="tok-kw">void</span> <span class="tok-fn">show</span>() {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"x = "</span> + x);   <span class="tok-com">// can access static x</span>
+        }
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">StaticNestedDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Outer.Nested n = <span class="tok-kw">new</span> Outer.Nested();   <span class="tok-com">// no Outer object needed</span>
+        n.<span class="tok-fn">show</span>();   <span class="tok-com">// x = 10</span>
+    }
+}
+</code></pre>
+
+<h4>15.2.1 Line-by-Line Explanation</h4>
+<pre><code>static class Nested
+→ static nested class. Outer object chahiye nahi.
+
+void show() { println("x = " + x); }
+→ Can access outer's STATIC member x directly.
+→ (Can't access instance members without an Outer object.)
+
+Outer.Nested n = new Outer.Nested();
+→ Create object: Outer.Nested syntax. No "new Outer()" needed.
+</code></pre>
+
+<p><strong>Output:</strong> <code>x = 10</code></p>
+
+<div class="callout callout-remember">
+<p>Static nested class ek top-level class jaisi hai, bas uska scope outer class ke andar hai. Use when nested class outer ke instance par depend nahi karta.</p>
+</div>
+
+<!-- SECTION 15.3: INNER CLASS (MEMBER) -->
+<h3>15.3 Inner (Member) Class</h3>
+
+<p>Non-static nested class = <strong>inner class</strong>. Inner class ka object sirf outer class ke object ke saath meaningful hai. Inner class outer ke <em>sab</em> members (including private aur instance) access kar sakti hai.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Outer</span> {
+    <span class="tok-kw">private int</span> data = <span class="tok-num">99</span>;
+
+    <span class="tok-kw">class</span> <span class="tok-typ">Inner</span> {                 <span class="tok-com">// non-static inner class</span>
+        <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"data = "</span> + data);   <span class="tok-com">// accesses private instance!</span>
+        }
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">createInner</span>() {
+        Inner i = <span class="tok-kw">new</span> Inner();   <span class="tok-com">// can create inside outer</span>
+        i.<span class="tok-fn">display</span>();
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">InnerDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Outer o = <span class="tok-kw">new</span> Outer();
+        o.<span class="tok-fn">createInner</span>();   <span class="tok-com">// data = 99</span>
+
+        <span class="tok-com">// From outside: need Outer object to create Inner</span>
+        Outer.Inner i = o.<span class="tok-kw">new</span> Inner();
+        i.<span class="tok-fn">display</span>();   <span class="tok-com">// data = 99</span>
+    }
+}
+</code></pre>
+
+<h4>15.3.1 Line-by-Line Explanation</h4>
+<pre><code>private int data = 99;
+→ Outer's private instance field.
+
+class Inner { ... }
+→ non-static inner class. Conceptually linked to an Outer instance.
+
+void display() { println("data = " + data); }
+→ Inner can access Outer's PRIVATE instance data! Key feature.
+
+Outer o = new Outer(); o.createInner();
+→ Outer object bana, method call → Inner object banaya, display.
+→ data = 99.
+
+Outer.Inner i = o.new Inner();
+→ Bahar se: pehle Outer object (o) chahiye, phir o.new Inner().
+→ Inner hamesha kisi Outer instance se juda hota hai.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>data = 99
+data = 99
+</code></pre>
+
+<div class="callout callout-hood">
+<p>Internally, inner class ka object ek hidden reference rakhta hai outer instance ka (jaise <code>this$0</code>). Isliye wo outer ke instance members access kar pata hai. Yeh compiler ka trick hai.</p>
+</div>
+
+<!-- SECTION 15.4: LOCAL INNER CLASS -->
+<h3>15.4 Local Inner Class</h3>
+
+<p>Ek class jo kisi <em>method ke andar</em> defined hoti hai. Sirf us method ke andar visible. Method ke local variables (jo <code>final</code> ya effectively final hote hain) access kar sakti hai.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Outer</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">myMethod</span>() {
+        <span class="tok-kw">int</span> local = <span class="tok-num">20</span>;     <span class="tok-com">// effectively final</span>
+
+        <span class="tok-kw">class</span> <span class="tok-typ">Local</span> {            <span class="tok-com">// local inner class</span>
+            <span class="tok-kw">void</span> <span class="tok-fn">show</span>() {
+                System.out.<span class="tok-fn">println</span>(<span class="tok-str">"local = "</span> + local);
+            }
+        }
+
+        Local l = <span class="tok-kw">new</span> Local();
+        l.<span class="tok-fn">show</span>();    <span class="tok-com">// local = 20</span>
+    }
+}
+</code></pre>
+
+<!-- SECTION 15.5: ANONYMOUS INNER CLASS -->
+<h3>15.5 Anonymous Inner Class</h3>
+
+<p>Ek class jiska koi naam nahi — saath mein declare aur instantiate hoti hai. Use when you need a one-time implementation of an interface or a subclass.</p>
+
+<pre><code><span class="tok-kw">interface</span> <span class="tok-typ">Greeting</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">sayHello</span>();
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">AnonDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Greeting g = <span class="tok-kw">new</span> Greeting() {     <span class="tok-com">// anonymous class implementing Greeting</span>
+            <span class="tok-kw">public void</span> <span class="tok-fn">sayHello</span>() {
+                System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hello from anon!"</span>);
+            }
+        };   <span class="tok-com">// semicolon!</span>
+        g.<span class="tok-fn">sayHello</span>();
+    }
+}
+</code></pre>
+
+<h4>15.5.1 Line-by-Line Explanation</h4>
+<pre><code>new Greeting() { ... };
+→ new Greeting() looks like creating a Greeting object, but Greeting
+  is an interface (can't instantiate). Actually, yeh ek anonymous
+  class bana raha hai jo Greeting implement karti hai, aur uska
+  object bana raha hai.
+→ { public void sayHello() { ... } } — body of the anonymous class.
+→ ; at the end (it's a statement: assignment + creation).
+
+g.sayHello()
+→ g holds the anonymous object → "Hello from anon!".
+</code></pre>
+
+<p><strong>Output:</strong> <code>Hello from anon!</code></p>
+
+<div class="callout callout-hood">
+<p>Anonymous classes kaam aate hain event listeners, callbacks, aur quick one-off implementations ke liye. Modern Java (Java 8+) mein lambdas bahut cases mein anonymous inner classes ko replace karte hain (for functional interfaces), lekin anonymous classes tab bhi relevant hain (state rakhna ho, ya class extend karni ho).</p>
+</div>
+
+<!-- SECTION 15.6: COMPARISON -->
+<h3>15.6 Comparison of Nested Class Types</h3>
+<table>
+<tr><th>Type</th><th>static?</th><th>Outer object needed?</th><th>Access outer instance members?</th><th>Where defined</th></tr>
+<tr><td>Static Nested</td><td>Yes</td><td>No</td><td>No (only static)</td><td>Inside class, static</td></tr>
+<tr><td>Inner (Member)</td><td>No</td><td>Yes</td><td>Yes (incl. private)</td><td>Inside class, non-static</td></tr>
+<tr><td>Local Inner</td><td>No</td><td>Yes (implicitly)</td><td>Yes + local vars (final)</td><td>Inside a method</td></tr>
+<tr><td>Anonymous Inner</td><td>No</td><td>Yes (implicitly)</td><td>Yes</td><td>In an expression</td></tr>
+</table>
+
+<div class="callout callout-exam">
+<p>Confusion point: <strong>Static nested class ≠ inner class</strong>. "Inner class" specifically non-static nested classes ko kehte hain. Static nested alag category. Exam mein terminology clear honi chahiye.</p>
+</div>
+
+<!-- SECTION 15.7: WHEN TO USE -->
+<h3>15.7 When to Use Which</h3>
+<ul>
+<li><strong>Static nested:</strong> helper class jo outer ke instance par depend nahi (e.g., <code>Map.Entry</code>).</li>
+<li><strong>Inner class:</strong> tightly coupled with outer instance, needs outer's state (e.g., iterator of a collection).</li>
+<li><strong>Local inner:</strong> sirf ek method mein use hone wali helper.</li>
+<li><strong>Anonymous:</strong> one-time implementation of interface/subclass.</li>
+</ul>
+
+<!-- PRACTICE -->
+<h3>15.8 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is a nested class? Why use it?</p>
+<p><span class="level-tag level-1">Level 1</span> Difference between static nested class and inner class.</p>
+<p><span class="level-tag level-2">Level 2</span> Can an inner class access outer's private members?</p>
+<p><span class="level-tag level-2">Level 2</span> List the four types of nested classes.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a static nested class example.</p>
+<p><span class="level-tag level-3">Level 3</span> Write an anonymous inner class implementing an interface.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain why creating an inner class requires an outer object.</p>
+<p><span class="level-tag level-5">Level 5</span> When would you use an anonymous class vs a lambda? (Hint: state, class extension.)</p>
+
+<!-- EXAM -->
+<h3>15.9 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Nested class:</strong> A class defined inside another class.</li>
+<li><strong>Static nested class:</strong> A nested class declared <code>static</code>; doesn't need outer instance.</li>
+<li><strong>Inner class:</strong> A non-static nested class; linked to an outer instance.</li>
+<li><strong>Local inner class:</strong> A class defined inside a method.</li>
+<li><strong>Anonymous inner class:</strong> A nameless class declared and instantiated in one expression.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is a nested class? Explain its types.</li>
+<li>Differentiate static nested class and inner class.</li>
+<li>What is an anonymous inner class? Give an example.</li>
+<li>Can inner classes access outer's private members? How?</li>
+<li>When do we use nested classes?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Does a static nested class need an outer object?</li>
+<li>Where is a local inner class visible?</li>
+<li>Can an anonymous class extend a class (not just interface)?</li>
+<li>What replaces anonymous classes in modern Java for functional interfaces?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Static nested class needs outer object: (a) yes (b) no (c) sometimes (d) only if private <strong>Ans: (b)</strong></li>
+<li>Inner class can access outer's: (a) only public (b) only static (c) all incl private (d) nothing <strong>Ans: (c)</strong></li>
+<li>Anonymous class has: (a) a name (b) no name (c) two names (d) parent name <strong>Ans: (b)</strong></li>
+<li>Local inner class is defined in: (a) class (b) method (c) interface (d) package <strong>Ans: (b)</strong></li>
+<li>"Inner class" specifically means: (a) any nested (b) non-static nested (c) static nested (d) anonymous <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Nested class = class inside a class; for grouping, encapsulation, access.</li>
+<li>Static nested: <code>static</code>, no outer object needed, accesses only static outer members.</li>
+<li>Inner (member): non-static, linked to outer instance, accesses all outer members (incl private).</li>
+<li>Local inner: inside a method, accesses final local vars.</li>
+<li>Anonymous inner: nameless, declare+instantiate together; one-time interface/subclass impl.</li>
+<li>"Inner class" = non-static nested specifically.</li>
+<li>Choose by: dependence on outer instance, scope, one-time vs reusable.</li>
+</ul>
+
+</div> <!-- end chapter 15 -->

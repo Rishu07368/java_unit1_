@@ -1,0 +1,251 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 16: ACCESS CONTROL / ACCESS MODIFIERS                     -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch16">
+<h2 class="chapter-title">Chapter 16: Access Control / Access Modifiers</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li><code>public</code>, <code>private</code>, <code>protected</code>, aur default (package-private) modifiers samajh sakte ho.</li>
+<li>Accessibility table yaad aur apply kar sakte ho.</li>
+<li>Same class, same package, subclass, different package mein access rules trace kar sakte ho.</li>
+<li>Encapsulation ke liye sahi modifier choose kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 9 (classes, fields), Chapter 11 (inheritance — subclass concept). Packages ka basic idea (Chapter 17 detail).</p>
+</div>
+
+<!-- SECTION 16.1: WHAT ARE ACCESS MODIFIERS -->
+<h3>16.1 What are Access Modifiers?</h3>
+
+<p>Access modifiers keywords hain jo decide karte hain ki ek class, field, method, ya constructor <strong>kahan se accessible</strong> hai — yani kaunse code usse use kar sakta hai. Yeh encapsulation ka core tool hai. Java mein 4 access levels hain:</p>
+
+<ol>
+<li><code>public</code> — kahin se bhi.</li>
+<li><code>private</code> — sirf same class ke andar.</li>
+<li><code>protected</code> — same package + subclasses (dusre package mein bhi).</li>
+<li><strong>default / package-private</strong> (no modifier) — sirf same package.</li>
+</ol>
+
+<div class="callout callout-intuition">
+<p>Access modifiers ko ek building ke "access levels" ki tarah samjho. <code>private</code> = tumhare personal bedroom (sirf tum). default = ghar ke andar (family = same package). <code>protected</code> = ghar + tumhare bachche (subclasses, chahe door ho). <code>public</code> = sadak par (sab ke liye open).</p>
+</div>
+
+<!-- SECTION 16.2: THE FOUR MODIFIERS -->
+<h3>16.2 The Four Modifiers in Detail</h3>
+
+<h4>16.2.1 <code>public</code></h4>
+<p>Sabse open. Koi bhi class (kisi bhi package mein) access kar sakta hai.</p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">Account</span> {
+    <span class="tok-kw">public double</span> balance;   <span class="tok-com">// anyone can access</span>
+}
+</code></pre>
+
+<h4>16.2.2 <code>private</code></h4>
+<p>Sabse restrictive. Sirf <em>same class</em> ke andar access. Bahar se (same package se bhi) nahi.</p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Account</span> {
+    <span class="tok-kw">private double</span> balance;   <span class="tok-com">// only inside Account</span>
+}
+</code></pre>
+<div class="callout callout-remember">
+<p><code>private</code> ka use encapsulation ke liye hota hai — data ko hide karke, public getters/setters se controlled access do.</p>
+</div>
+
+<h4>16.2.3 <code>protected</code></h4>
+<p>Same package ke sab classes <em>+</em> dusre package ke subclasses (through inheritance) access kar sakte hain.</p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Account</span> {
+    <span class="tok-kw">protected double</span> balance;   <span class="tok-com">// package + subclasses</span>
+}
+</code></pre>
+
+<h4>16.2.4 default (package-private)</h4>
+<p>Koi modifier nahi likha → default. Sirf <em>same package</em> ke andar accessible. Dusre package se nahi (chahe subclass ho).</p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Account</span> {            <span class="tok-com">// default class (package-private)</span>
+    <span class="tok-kw">double</span> balance;       <span class="tok-com">// default field (package-private)</span>
+}
+</code></pre>
+
+<!-- SECTION 16.3: ACCESSIBILITY TABLE -->
+<h3>16.3 The Accessibility Table (Memorize!)</h3>
+
+<p>Yeh table exam ka core hai. Yaad rakho.</p>
+
+<table>
+<tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (same pkg)</th><th>Subclass (diff pkg)</th><th>Different package (non-subclass)</th></tr>
+<tr><td><code>private</code></td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>default</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td><code>protected</code></td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes (via inheritance)</td><td>❌ No</td></tr>
+<tr><td><code>public</code></td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+</table>
+
+<div class="callout callout-exam">
+<p>Trick to remember: <code>private</code> → sirf same class. default → + same package. <code>protected</code> → + subclasses anywhere. <code>public</code> → + everyone. Visibility order: <code>private</code> &lt; default &lt; <code>protected</code> &lt; <code>public</code>.</p>
+</div>
+
+<!-- SECTION 16.4: PROTECTED SUBTLETY -->
+<h3>16.4 The <code>protected</code> Subtlety (Exam Trap)</h3>
+
+<p><code>protected</code> ka rule thoda nuanced hai. Dusre package ke subclass ko protected member access milta hai <strong>sirf us object ke through jo us subclass ka apna type ho</strong> — parent type ke object ke through nahi.</p>
+
+<div class="callout callout-hood">
+<p>Example: <code>Animal</code> (package A) mein <code>protected void eat()</code>. <code>Dog</code> (package B, extends Animal) ko <code>eat()</code> access milega <code>Dog</code> object ke through, lekin <code>Animal</code> reference/object ke through nahi (usi dusre package mein). Yeh rule intentional hai — protected sirf inheritance ke through apne subclasses ko dena, random protected access nahi.</p>
+</div>
+
+<p>Beginner textbook level par: yaad rakho ki <strong>protected = package + subclasses</strong>. Detailed nuance advanced OCP exams mein aata hai.</p>
+
+<!-- SECTION 16.5: MODIFIERS ON CLASSES -->
+<h3>16.5 Modifiers on Classes (Top-level)</h3>
+
+<p>Top-level classes (nested nahi) ke liye sirf do access levels allowed hain:</p>
+<ul>
+<li><code>public</code> — kahin se accessible.</li>
+<li>default (package-private) — sirf same package.</li>
+</ul>
+<p>Top-level class ko <code>private</code> ya <code>protected</code> nahi bana sakte. (Nested classes ke liye sab allowed.)</p>
+
+<div class="callout callout-mistake">
+<p>Common error: top-level class ko <code>private</code> banana. <code>private class Foo {}</code> — compile error. Sirf <code>public</code> ya default. (Ek file mein ek hi <code>public</code> class ho sakti hai, aur uska naam file naam se match karna chahiye.)</p>
+</div>
+
+<!-- SECTION 16.6: EXAMPLE -->
+<h3>16.6 Example Demonstrating Access</h3>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Account</span> {
+    <span class="tok-kw">public</span> String name;          <span class="tok-com">// public</span>
+    <span class="tok-kw">private</span> <span class="tok-kw">double</span> balance;    <span class="tok-com">// private</span>
+    <span class="tok-kw">protected</span> String type;       <span class="tok-com">// protected</span>
+    String branch;              <span class="tok-com">// default</span>
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> <span class="tok-fn">setBalance</span>(<span class="tok-kw">double</span> b) { balance = b; }   <span class="tok-com">// controlled access</span>
+    <span class="tok-kw">public</span> <span class="tok-kw">double</span> <span class="tok-fn">getBalance</span>() { <span class="tok-kw">return</span> balance; }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">AccessDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Account a = <span class="tok-kw">new</span> Account();
+        a.name = <span class="tok-str">"Rahul"</span>;        <span class="tok-com">// OK (public)</span>
+        a.type = <span class="tok-str">"Savings"</span>;      <span class="tok-com">// OK (protected, same package)</span>
+        a.branch = <span class="tok-str">"Main"</span>;        <span class="tok-com">// OK (default, same package)</span>
+        <span class="tok-com">// a.balance = 1000;     // ERROR (private)</span>
+        a.<span class="tok-fn">setBalance</span>(<span class="tok-num">1000</span>);    <span class="tok-com">// OK (public method)</span>
+        System.out.<span class="tok-fn">println</span>(a.<span class="tok-fn">getBalance</span>());
+    }
+}
+</code></pre>
+
+<h4>16.6.1 Line-by-Line Explanation</h4>
+<pre><code>public String name;
+→ public — kahin se access.
+
+private double balance;
+→ private — sirf Account class ke andar. Bahar direct nahi.
+
+protected String type;
+→ protected — same package + subclasses.
+
+String branch;
+→ default — same package only.
+
+a.name = "Rahul";
+→ public → OK.
+
+a.type = "Savings";
+→ protected, AccessDemo same package mein → OK.
+
+a.branch = "Main";
+→ default, same package → OK.
+
+// a.balance = 1000;
+→ private → ERROR. (commented out to compile.)
+
+a.setBalance(1000);
+→ public method → OK. Internally balance set (allowed inside Account).
+
+a.getBalance()
+→ returns balance → 1000.0.
+</code></pre>
+
+<p><strong>Output:</strong> <code>1000.0</code></p>
+
+<!-- SECTION 16.7: GUIDELINES -->
+<h3>16.7 When to Use Which</h3>
+<ul>
+<li><strong>Fields:</strong> generally <code>private</code> (encapsulation); expose via public getters/setters.</li>
+<li><strong>Public API methods:</strong> <code>public</code> (users ko interface).</li>
+<li><strong>Helper methods:</strong> <code>private</code> (implementation detail).</li>
+<li><strong>For subclasses only:</strong> <code>protected</code> (extension hooks).</li>
+<li><strong>Package-internal collaborators:</strong> default.</li>
+<li><strong>Constants:</strong> <code>public static final</code>.</li>
+</ul>
+
+<div class="callout callout-remember">
+<p>Good practice: <strong>start restrictive, widen only when needed.</strong> Default <code>private</code> for fields; widen to <code>protected</code>/<code>public</code> only with reason. Yeh encapsulation aur maintainability protect karta hai.</p>
+</div>
+
+<!-- PRACTICE -->
+<h3>16.8 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> List the four access modifiers in Java.</p>
+<p><span class="level-tag level-1">Level 1</span> Which modifier allows access only within the same class?</p>
+<p><span class="level-tag level-2">Level 2</span> Recite the accessibility table.</p>
+<p><span class="level-tag level-2">Level 2</span> Difference between <code>protected</code> and default.</p>
+<p><span class="level-tag level-2">Level 2</span> Can a top-level class be <code>private</code>?</p>
+<p><span class="level-tag level-3">Level 3</span> Write a class with one field of each modifier and demonstrate access from the same package.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain the <code>protected</code> access rule for subclasses in a different package.</p>
+<p><span class="level-tag level-5">Level 5</span> Design a class where <code>protected</code> is the right choice over <code>public</code> and <code>private</code>. Justify.</p>
+
+<!-- EXAM -->
+<h3>16.9 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Access modifier:</strong> A keyword controlling visibility of a class/member.</li>
+<li><code>public</code>: accessible everywhere.</li>
+<li><code>private</code>: accessible only within the same class.</li>
+<li><code>protected</code>: accessible within same package and by subclasses anywhere.</li>
+<li><strong>default (package-private):</strong> accessible only within the same package.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>List the access modifiers in Java and explain each.</li>
+<li>Draw the accessibility table.</li>
+<li>Differentiate <code>protected</code> and default access.</li>
+<li>Can a top-level class be <code>private</code> or <code>protected</code>?</li>
+<li>How do access modifiers support encapsulation?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Which is the most restrictive modifier?</li>
+<li>Can a <code>private</code> field be accessed by another class in the same package?</li>
+<li>What is the default access if no modifier is specified?</li>
+<li>Can subclasses in a different package access <code>protected</code> members?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Most restrictive: (a) public (b) protected (c) default (d) private <strong>Ans: (d)</strong></li>
+<li>Default access allows: (a) all (b) same package (c) subclasses only (d) same class <strong>Ans: (b)</strong></li>
+<li><code>protected</code> allows access in: (a) same package (b) subclasses anywhere (c) both a and b (d) everywhere <strong>Ans: (c)</strong></li>
+<li>Top-level class can be: (a) private (b) public or default (c) protected (d) all <strong>Ans: (b)</strong></li>
+<li><code>private</code> member accessible in: (a) same package (b) same class (c) subclasses (d) everywhere <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>4 access levels: <code>private</code> &lt; default &lt; <code>protected</code> &lt; <code>public</code>.</li>
+<li><code>private</code>: same class only.</li>
+<li>default (no modifier): same package only.</li>
+<li><code>protected</code>: same package + subclasses anywhere.</li>
+<li><code>public</code>: everywhere.</li>
+<li>Top-level classes: only <code>public</code> or default.</li>
+<li>Use for encapsulation: fields <code>private</code>, expose via public methods; <code>protected</code> for subclass hooks; default for package-internal.</li>
+</ul>
+
+</div> <!-- end chapter 16 -->

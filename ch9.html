@@ -1,0 +1,418 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 9: CLASSES AND OBJECTS                                    -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch9">
+<h2 class="chapter-title">Chapter 9: Classes and Objects</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Class declare karna — fields, methods, sab — samajh sakte ho.</li>
+<li>Objects <code>new</code> se create karna aur references samajh sakte ho.</li>
+<li>Instance members vs static members ka difference bata sakte ho.</li>
+<li>Memory layout (stack references, heap objects) visualize kar sakte ho.</li>
+<li>Multiple objects ka behaviour trace kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 2 (OOP basics), Chapter 3 (data types), Chapter 8 (methods).</p>
+</div>
+
+<!-- SECTION 9.1: RECAP -->
+<h3>9.1 Recap — Class and Object</h3>
+
+<p>Chapter 2 mein humne dekha tha ki <strong>class ek blueprint hai aur object uss blueprint ka actual instance hai</strong>. Ab hum isko detail mein, syntax aur memory ke saath, padhenge.</p>
+
+<div class="callout callout-intuition">
+<p>Class ek <strong>blueprint</strong> hai jisme bataya jaata hai ki us class ke objects ke kya <em>state</em> (data, fields) aur kya <em>behavior</em> (methods) honge. Object uss blueprint ka real instance hai — memory mein banta hai, apni apni field-values hold karta hai.</p>
+</div>
+
+<!-- SECTION 9.2: CLASS STRUCTURE -->
+<h3>9.2 Anatomy of a Class</h3>
+
+<p>Ek class mein broadly yeh cheezein ho sakti hain:</p>
+<ol>
+<li><strong>Fields (instance variables):</strong> object ka data/state.</li>
+<li><strong>Methods:</strong> object ka behavior.</li>
+<li><strong>Constructors:</strong> object initialize karne ke liye (Chapter 10).</li>
+<li><strong>Static members:</strong> class-level shared.</li>
+<li><strong>Nested classes:</strong> class ke andar class (Chapter 15).</li>
+</ol>
+
+<h4>9.2.1 Syntax</h4>
+<pre><code><span class="tok-kw">&lt;modifier&gt; class</span> <span class="tok-typ">ClassName</span> {
+    <span class="tok-com">// fields</span>
+    <span class="tok-kw">&lt;modifier&gt; &lt;type&gt;</span> fieldName;
+
+    <span class="tok-com">// constructors (Chapter 10)</span>
+    <span class="tok-typ">ClassName</span>(<span class="tok-kw">&lt;params&gt;</span>) { ... }
+
+    <span class="tok-com">// methods</span>
+    <span class="tok-kw">&lt;modifier&gt; &lt;return_type&gt;</span> <span class="tok-fn">methodName</span>(<span class="tok-kw">&lt;params&gt;</span>) { ... }
+}
+</code></pre>
+
+<!-- SECTION 9.3: DETAILED EXAMPLE -->
+<h3>9.3 A Detailed Example — Student Class</h3>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    <span class="tok-com">// instance fields (state)</span>
+    String name;
+    <span class="tok-kw">int</span> roll;
+    <span class="tok-kw">double</span> marks;
+
+    <span class="tok-com">// static field (shared by all students)</span>
+    <span class="tok-kw">static</span> String college = <span class="tok-str">"XYZ University"</span>;
+
+    <span class="tok-com">// instance method (behavior)</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        System.out.<span class="tok-fn">println</span>(name + <span class="tok-str">" | "</span> + roll + <span class="tok-str">" | "</span> + marks + <span class="tok-str">" | "</span> + college);
+    }
+
+    <span class="tok-com">// static method</span>
+    <span class="tok-kw">static void</span> <span class="tok-fn">changeCollege</span>(String newName) {
+        college = newName;
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">StudentDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Student s1 = <span class="tok-kw">new</span> Student();
+        s1.name = <span class="tok-str">"Rahul"</span>;
+        s1.roll = <span class="tok-num">101</span>;
+        s1.marks = <span class="tok-num">85.5</span>;
+
+        Student s2 = <span class="tok-kw">new</span> Student();
+        s2.name = <span class="tok-str">"Priya"</span>;
+        s2.roll = <span class="tok-num">102</span>;
+        s2.marks = <span class="tok-num">92.0</span>;
+
+        s1.<span class="tok-fn">display</span>();
+        s2.<span class="tok-fn">display</span>();
+
+        Student.<span class="tok-fn">changeCollege</span>(<span class="tok-str">"ABC Institute"</span>);   <span class="tok-com">// static method</span>
+        s1.<span class="tok-fn">display</span>();   <span class="tok-com">// college changed for all!</span>
+    }
+}
+</code></pre>
+
+<h4>9.3.1 Line-by-Line Explanation</h4>
+
+<pre><code>class Student
+→ class define ki, naam Student. (non-public, same file mein.)
+
+String name;
+→ instance field. Har Student object ka apna name hoga.
+  Default null.
+
+int roll;
+→ instance field. Default 0.
+
+double marks;
+→ instance field. Default 0.0.
+
+static String college = "XYZ University";
+→ static field. Class-level — ek hi copy sab objects share karte hain.
+  Initialized to "XYZ University".
+  Object banaye bina Student.college se access.
+
+void display() { ... }
+→ instance method. Object ke through call hota hai (s1.display()).
+→ name, roll, marks object ke apne hain; college static hai
+  (class se aata hai, par object se bhi access ho sakta).
+
+static void changeCollege(String newName)
+→ static method. Class name se call (Student.changeCollege()).
+→ college field update karta hai — sab objects ke liye.
+
+Student s1 = new Student();
+→ s1 reference variable (stack). new Student() heap par object bana.
+→ Object ke fields ko default values mil jaati hain
+  (null, 0, 0.0). college static hai, class se aata hai.
+
+s1.name = "Rahul"; s1.roll = 101; s1.marks = 85.5;
+→ s1 object ke fields set kiye.
+
+Student s2 = new Student(); ...
+→ Doosra independent object s2.
+
+s1.display(); s2.display();
+→ Har object apna state print karta hai. college dono mein same
+  ("XYZ University") kyunki wo shared static field hai.
+
+Student.changeCollege("ABC Institute");
+→ static method class name se call. college update hua.
+→ Ab sab objects ke liye college = "ABC Institute".
+
+s1.display();
+→ s1 mein college "ABC Institute" dikhega — change global tha.
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>Rahul | 101 | 85.5 | XYZ University
+Priya | 102 | 92.0 | XYZ University
+Rahul | 101 | 85.5 | ABC Institute
+</code></pre>
+
+<!-- SECTION 9.4: MEMORY DIAGRAM -->
+<h3>9.4 Memory Diagram — Two Objects</h3>
+
+<div class="diagram">
+   Simplified conceptual model — actual JVM implementation is more complex.
+
+   STACK                              HEAP (objects)              METHOD AREA (static)
+   ┌──────────────┐                   ┌─────────────────────┐     ┌──────────────────┐
+   │ s1 ───────────────────────────→  │  Student Object 1   │     │ Student class    │
+   │              │                   │   name = "Rahul"    │     │  college = ...   │
+   │ s2 ──────────────────┐           │   roll = 101        │     │  (shared)        │
+   │              │       │           │   marks = 85.5      │     └──────────────────┘
+   └──────────────┘       │           └─────────────────────┘
+                         │           ┌─────────────────────┐
+                         └────────→  │  Student Object 2   │
+                                     │   name = "Priya"    │
+                                     │   roll = 102        │
+                                     │   marks = 92.0      │
+                                     └─────────────────────┘
+</div>
+<div class="diagram-caption">Figure 9.1 — Two Student objects share one static field (college)</div>
+
+<div class="callout callout-hood">
+<p>Conceptually: instance fields har object ke saath heap par hote hain; static fields class ke saath method area/metaspace mein ek hi baar hote hain. Actual JVM internals thoda zyada complex hain (object headers, compressed oops, etc.), lekin yeh simplified model teaching ke liye sahi hai.</p>
+</div>
+
+<!-- SECTION 9.5: OBJECT CREATION DEEP -->
+<h3>9.5 Object Creation — What Happens Internally</h3>
+
+<p><code>new Student()</code> likhne par yeh steps hote hain (conceptually):</p>
+<ol>
+<li>JVM heap memory allocate karta hai ek Student object ke liye.</li>
+<li>Sab instance fields ko default values di jaati hain (0, 0.0, null, false).</li>
+<li>Constructor chalta hai (agar defined hai) jo fields ko initialize karta hai. (Chapter 10)</li>
+<li><code>new</code> expression naye object ka address (reference) return karta hai.</li>
+<li>Wo reference variable (jaise <code>s1</code>) mein assign ho jaata hai.</li>
+</ol>
+
+<div class="callout callout-remember">
+<p><code>new</code> keyword Java mein object creation ke liye hai. Bina <code>new</code> ke, reference variable sirf ek "empty pointer" hai (null). Real object <code>new</code> se hi banta hai.</p>
+</div>
+
+<!-- SECTION 9.6: REFERENCES -->
+<h3>9.6 References — The Heart of Object Handling</h3>
+
+<p>Java mein object variables actually references hain — yani object ka address hold karte hain, khud object nahi hote. Iska kuch important consequences hain:</p>
+
+<h4>9.6.1 Multiple References to Same Object</h4>
+<pre><code>Student s1 = <span class="tok-kw">new</span> Student();
+Student s2 = s1;        <span class="tok-com">// s2 now points to SAME object as s1</span>
+s2.name = <span class="tok-str">"Changed"</span>;
+System.out.<span class="tok-fn">println</span>(s1.name);   <span class="tok-com">// "Changed" — same object!</span>
+</code></pre>
+
+<div class="diagram">
+   s1 ──┐
+        ├──→  [ Student Object ]   (both s1 and s2 point here)
+   s2 ──┘
+</div>
+<div class="diagram-caption">Figure 9.2 — Two references, one object</div>
+
+<h4>9.6.2 Comparing References — <code>==</code> vs <code>.equals()</code></h4>
+<ul>
+<li><code>==</code> references compare karta hai (same object?).</li>
+<li><code>.equals()</code> contents compare karta hai (for String and properly overridden classes).</li>
+</ul>
+<pre><code>String a = <span class="tok-kw">new</span> String(<span class="tok-str">"hi"</span>);
+String b = <span class="tok-kw">new</span> String(<span class="tok-str">"hi"</span>);
+System.out.<span class="tok-fn">println</span>(a == b);          <span class="tok-com">// false (different objects)</span>
+System.out.<span class="tok-fn">println</span>(a.<span class="tok-fn">equals</span>(b));    <span class="tok-com">// true (same content)</span>
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>Bahut common bug: Strings ko <code>==</code> se compare karna. Hamesha <code>.equals()</code> use karo content compare ke liye. <code>==</code> sirf reference equality check karta hai.</p>
+</div>
+
+<!-- SECTION 9.7: INSTANCE VS STATIC -->
+<h3>9.7 Instance vs Static Members — Deep Dive</h3>
+
+<table>
+<tr><th>Aspect</th><th>Instance Member</th><th>Static Member</th></tr>
+<tr><td>Belongs to</td><td>Object</td><td>Class</td></tr>
+<tr><td>Memory</td><td>Per object (heap)</td><td>Once per class (method area)</td></tr>
+<tr><td>Access</td><td><code>obj.field</code> / <code>obj.method()</code></td><td><code>ClassName.field</code> / <code>ClassName.method()</code></td></tr>
+<tr><td>Existence</td><td>Object banane par</td><td>Class load hote hi</td></tr>
+<tr><td>Can access other</td><td>Instance + static dono</td><td>Sirf static (instance ko object chahiye)</td></tr>
+<tr><td>Keyword</td><td>(none)</td><td><code>static</code></td></tr>
+</table>
+
+<h4>9.7.1 Why Static Methods Can't Access Instance Directly</h4>
+<div class="callout callout-intuition">
+<p>Static method class level par hai — usko koi specific object pata nahi. Instance fields object-specific hote hain. Bina "kis object?" ka answer, static method instance field access nahi kar sakta. Isliye <code>main</code> (static) method ke andar instance fields directly access nahi ho sakte — object banana padta hai.</p>
+</div>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Example</span> {
+    <span class="tok-kw">int</span> x = <span class="tok-num">5</span>;                 <span class="tok-com">// instance</span>
+    <span class="tok-kw">static int</span> y = <span class="tok-num">10</span>;         <span class="tok-com">// static</span>
+
+    <span class="tok-kw">static void</span> <span class="tok-fn">test</span>() {
+        <span class="tok-com">// System.out.println(x);  // ERROR: x is instance, no object context</span>
+        System.out.<span class="tok-fn">println</span>(y);     <span class="tok-com">// OK: y is static</span>
+        Example e = <span class="tok-kw">new</span> Example();
+        System.out.<span class="tok-fn">println</span>(e.x);    <span class="tok-com">// OK: through an object</span>
+    }
+}
+</code></pre>
+
+<!-- SECTION 9.8: ANONYMOUS OBJECT -->
+<h3>9.8 Anonymous Object</h3>
+<p>Ek object banao aur usse reference variable mein store na karo — directly use karo. Sirf ek baar use karne ke liye.</p>
+<pre><code><span class="tok-kw">new</span> Student().<span class="tok-fn">display</span>();   <span class="tok-com">// object created, used once, then eligible for GC</span>
+</code></pre>
+<p>Reusable nahi hota kyunki reference nahi rakha. Bahut baar yeh wasteful hai; reference variable better.</p>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Rectangle class with area &amp; perimeter</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Create a <code>Rectangle</code> class with fields <code>length</code> and <code>width</code>, methods <code>area()</code> and <code>perimeter()</code>, and a static counter that counts how many rectangles have been created.</p>
+
+<p><strong>Thinking:</strong> Two instance fields (length, width) per object. Ek static counter jo har constructor call (object creation) pe badhe. <code>main</code> mein kuch rectangles banao aur counter print karo.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Rectangle</span> {
+    <span class="tok-kw">double</span> length, width;
+    <span class="tok-kw">static int</span> count = <span class="tok-num">0</span>;     <span class="tok-com">// tracks number of rectangles</span>
+
+    Rectangle() {              <span class="tok-com">// constructor (Chapter 10)</span>
+        count++;
+    }
+
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> length * width; }
+    <span class="tok-kw">double</span> <span class="tok-fn">perimeter</span>() { <span class="tok-kw">return</span> <span class="tok-num">2</span> * (length + width); }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">RectDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Rectangle r1 = <span class="tok-kw">new</span> Rectangle();
+        r1.length = <span class="tok-num">5</span>; r1.width = <span class="tok-num">3</span>;
+
+        Rectangle r2 = <span class="tok-kw">new</span> Rectangle();
+        r2.length = <span class="tok-num">4</span>; r2.width = <span class="tok-num">6</span>;
+
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"r1 area: "</span> + r1.<span class="tok-fn">area</span>() + <span class="tok-str">", perimeter: "</span> + r1.<span class="tok-fn">perimeter</span>());
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"r2 area: "</span> + r2.<span class="tok-fn">area</span>() + <span class="tok-str">", perimeter: "</span> + r2.<span class="tok-fn">perimeter</span>());
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Total rectangles: "</span> + Rectangle.count);
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>double length, width;
+→ instance fields, per rectangle.
+
+static int count = 0;
+→ shared counter, class-level.
+
+Rectangle() { count++; }
+→ constructor (chalta hai jab new Rectangle() hota hai).
+→ count badh gaya — ek naya rectangle ban gaya.
+
+double area() { return length * width; }
+→ instance method, this rectangle ki area.
+
+double perimeter() { return 2 * (length + width); }
+→ perimeter.
+
+Rectangle r1 = new Rectangle();
+→ r1 bana, count = 1.
+
+r1.length = 5; r1.width = 3;
+→ r1 ke fields set.
+
+Rectangle r2 = ...; r2.length = 4; r2.width = 6;
+→ r2 bana, count = 2.
+
+r1.area() → 5*3 = 15; r1.perimeter() → 2*(5+3) = 16.
+r2.area() → 4*6 = 24; r2.perimeter() → 2*(4+6) = 20.
+
+Rectangle.count → 2.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>r1 area: 15.0, perimeter: 16.0
+r2 area: 24.0, perimeter: 20.0
+Total rectangles: 2
+</code></pre>
+
+<p><strong>Complexity:</strong> O(1) for all operations.</p>
+
+<p><strong>Why It Works:</strong> Static counter class-level shared hai, har constructor call (har <code>new</code>) usko increment karta hai — isliye total count milta hai.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>9.9 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> Declare a class <code>Car</code> with fields <code>brand</code>, <code>speed</code> and a method <code>display()</code>.</p>
+<p><span class="level-tag level-1">Level 1</span> Difference between instance and static members.</p>
+<p><span class="level-tag level-2">Level 2</span> Draw the memory diagram for two objects of the same class.</p>
+<p><span class="level-tag level-2">Level 2</span> Why can't a static method directly access an instance variable?</p>
+<p><span class="level-tag level-2">Level 2</span> Difference between <code>==</code> and <code>.equals()</code> for objects.</p>
+<p><span class="level-tag level-3">Level 3</span> Create a <code>BankAccount</code> class with fields, deposit/withdraw methods, and a static field for the bank's name.</p>
+<p><span class="level-tag level-3">Level 3</span> Demonstrate that two references can point to the same object.</p>
+<p><span class="level-tag level-4">Level 4</span> Create a class <code>Counter</code> with a static counter that tracks instances. Print how many were created.</p>
+<p><span class="level-tag level-5">Level 5</span> Explain what happens step-by-step when <code>Student s = new Student();</code> executes. Mention memory areas involved.</p>
+
+<!-- EXAM -->
+<h3>9.10 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Field:</strong> A variable declared inside a class (holds object/class state).</li>
+<li><strong>Instance member:</strong> Belongs to an object; per-object copy.</li>
+<li><strong>Static member:</strong> Belongs to the class; one shared copy.</li>
+<li><strong>Reference:</strong> A variable holding the address of an object.</li>
+<li><strong>Anonymous object:</strong> An object used without storing its reference.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Explain the structure of a Java class.</li>
+<li>Differentiate instance and static members.</li>
+<li>Explain object creation in Java with memory diagram.</li>
+<li>Why can't static methods access instance variables directly?</li>
+<li>What is the difference between <code>==</code> and <code>.equals()</code>?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Where are objects stored in Java?</li>
+<li>Where are static fields stored?</li>
+<li>Can two references point to the same object?</li>
+<li>What is an anonymous object?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Objects are created using: (a) create (b) new (c) make (d) object <strong>Ans: (b)</strong></li>
+<li>Static field is stored in: (a) each object (b) class/method area (c) stack (d) register <strong>Ans: (b)</strong></li>
+<li><code>==</code> on objects compares: (a) content (b) references (c) hash (d) class <strong>Ans: (b)</strong></li>
+<li>Static method can access: (a) instance vars directly (b) only static (c) nothing (d) private <strong>Ans: (b)</strong></li>
+<li>Default value of instance String field: (a) "" (b) null (c) 0 (d) error <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Class = fields (state) + methods (behavior) + (optionally) constructors + static members + nested classes.</li>
+<li>Object = <code>new ClassName()</code>; reference variable holds address (stack), object on heap.</li>
+<li>Instance members per-object; static members per-class (shared).</li>
+<li>Static methods can't access instance members directly (no object context).</li>
+<li><code>==</code> compares references; <code>.equals()</code> compares content.</li>
+<li>Two references can point to the same object; changes via one visible via other.</li>
+<li>Anonymous object: <code>new ClassName().method()</code> — one-time use.</li>
+</ul>
+
+</div> <!-- end chapter 9 -->

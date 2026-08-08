@@ -1,0 +1,332 @@
+<!-- ================================================================ -->
+<!-- FINAL TEST ANSWER KEY & DETAILED SOLUTIONS                        -->
+<!-- ================================================================ -->
+<div class="chapter" id="answers">
+<h2 class="chapter-title">Final Test — Answer Key &amp; Detailed Solutions</h2>
+
+<div class="callout callout-exam">
+<p>Yeh answer key alag section mein hai taaki tum pehle test khud solve karo, phir yaha check karo. Programming questions ke detailed solutions included hain.</p>
+</div>
+
+<!-- SECTION A ANSWERS -->
+<h3>Section A — MCQ Answers</h3>
+<table>
+<tr><th>Q</th><th>Ans</th><th>Explanation</th></tr>
+<tr><td>1</td><td>(b) bytecode</td><td>javac produces bytecode (.class), not machine code</td></tr>
+<tr><td>2</td><td>(b) 4 bytes</td><td>int is always 32-bit in Java (portable)</td></tr>
+<tr><td>3</td><td>(b) 2</td><td>Integer division drops fraction</td></tr>
+<tr><td>4</td><td>(c) false</td><td>boolean default is false</td></tr>
+<tr><td>5</td><td>(b) String</td><td>String is a reference type, not primitive</td></tr>
+<tr><td>6</td><td>(b) extends</td><td>extends for class inheritance</td></tr>
+<tr><td>7</td><td>(c) none</td><td>Constructors have no return type</td></tr>
+<tr><td>8</td><td>(b) compile-time</td><td>Overloading is static/compile-time polymorphism</td></tr>
+<tr><td>9</td><td>(c) always</td><td>finally always runs (except System.exit/JVM crash)</td></tr>
+<tr><td>10</td><td>(b) unchecked</td><td>NullPointerException is a RuntimeException</td></tr>
+<tr><td>11</td><td>(a) sorted array</td><td>Binary search precondition</td></tr>
+<tr><td>12</td><td>(c) insertion</td><td>Insertion sort best case O(n) for nearly-sorted</td></tr>
+<tr><td>13</td><td>(c) java.lang</td><td>Auto-imported</td></tr>
+<tr><td>14</td><td>(b) public or default</td><td>Top-level can't be private/protected</td></tr>
+<tr><td>15</td><td>(b) Object</td><td>All classes extend Object implicitly</td></tr>
+<tr><td>16</td><td>(b) public static final</td><td>Interface fields are constants</td></tr>
+<tr><td>17</td><td>(b) throw object</td><td>throw throws an object; throws declares</td></tr>
+<tr><td>18</td><td>(b) O(log n)</td><td>Binary search halves search space each step</td></tr>
+<tr><td>19</td><td>(c) selection</td><td>Selection sort is not stable</td></tr>
+<tr><td>20</td><td>(b) first statement</td><td>super(...) must be first in constructor</td></tr>
+</table>
+
+<!-- SECTION B ANSWERS -->
+<h3>Section B — Short Answer Key Points</h3>
+
+<p><strong>21. JDK/JRE/JVM:</strong> JDK = dev tools + JRE; JRE = JVM + libraries; JVM = executes bytecode. JDK ⊃ JRE ⊃ JVM. JDK for development, JRE for running, JVM for execution.</p>
+
+<p><strong>22. Bytecode:</strong> Platform-independent intermediate representation in <code>.class</code> files. Important because same bytecode runs on any OS with a JVM (Write Once, Run Anywhere), and bytecode verification provides security.</p>
+
+<p><strong>23. Four pillars:</strong> Encapsulation (bundle + protect data), Abstraction (hide implementation), Inheritance (code reuse via extends), Polymorphism (many forms — overloading/overriding).</p>
+
+<p><strong>24. Class vs Object:</strong> Class = blueprint (logical, no memory); Object = instance (physical, in heap memory). One class → many objects. Example: Student class, Rahul object.</p>
+
+<p><strong>25. Overloading:</strong> Same method name, different parameter lists, in same class, compile-time. Example: <code>int add(int,int)</code>, <code>int add(int,int,int)</code>, <code>double add(double,double)</code>.</p>
+
+<p><strong>26. Dynamic method dispatch:</strong> Runtime selection of overridden method based on actual object type (not reference type). Achieved via upcasting (<code>Parent p = new Child();</code>).</p>
+
+<p><strong>27. throw vs throws:</strong> <code>throw</code> explicitly throws an exception object (action). <code>throws</code> declares in method signature that an exception may be thrown (declaration).</p>
+
+<p><strong>28. Checked vs Unchecked:</strong> Checked = compile-enforced, must handle (IOException, SQLException); subclass of Exception (not RuntimeException). Unchecked = runtime, not enforced (ArithmeticException, NullPointerException); subclass of RuntimeException.</p>
+
+<p><strong>29. this/super:</strong> <code>this</code> = reference to current object (resolve shadowing, constructor chaining, pass self). <code>super</code> = reference to parent part (access parent's field/method, call parent constructor).</p>
+
+<p><strong>30. finally:</strong> Block that always executes (whether or not exception occurs, whether or not caught). Used for cleanup (close files, release resources). Doesn't run only on System.exit or JVM crash.</p>
+
+<p><strong>31. Abstract class vs Interface:</strong> Abstract = partial impl + state + constructors, single inheritance. Interface = pure contract (traditionally), no state, multiple inheritance, default methods since Java 8.</p>
+
+<p><strong>32. Diamond problem:</strong> Ambiguity when a class inherits from two parents with same method. Java avoids by disallowing multiple class inheritance; interfaces allow multiple type inheritance (traditionally no impl, so no ambiguity; with default methods, class must override to resolve).</p>
+
+<p><strong>33. Nested class types:</strong> Static nested, Inner (member), Local inner, Anonymous inner.</p>
+
+<p><strong>34. Exception hierarchy:</strong> Throwable → Error / Exception; Exception → IOException (checked) + RuntimeException (unchecked); RuntimeException → ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException, etc.</p>
+
+<p><strong>35. IS-A vs HAS-A:</strong> IS-A = inheritance (Dog extends Animal, tightly coupled, static). HAS-A = composition (Car has Engine, loosely coupled, flexible). Favor composition over inheritance.</p>
+
+<!-- SECTION C ANSWERS -->
+<h3>Section C — Long Answer Outlines</h3>
+
+<p><strong>36. Java architecture:</strong> .java → javac → bytecode (.class) → JVM (class loader → verifier → interpreter + JIT) → native execution → output. Mention bytecode is OS-neutral, each OS has own JVM, JIT compiles hot code to native for performance, enables WORA. Draw the pipeline diagram (Figure 1.1).</p>
+
+<p><strong>37. Inheritance:</strong> extends keyword; parent (superclass) / child (subclass). Types: single (A→B), multilevel (A→B→C), hierarchical (A→B, A→C) — supported; multiple (A,B→C) — not via classes (diamond problem). super for parent constructor/field/method; constructor order parent-first (chaining). Interfaces solve multiple inheritance of type. Draw hierarchy diagrams.</p>
+
+<p><strong>38. Polymorphism:</strong> Compile-time (overloading — same name, different params, compiler decides) + runtime (overriding — same name+params, parent-child, JVM decides via dynamic dispatch). Upcasting <code>Parent p = new Child()</code> enables runtime polymorphism. Show Shape/Circle/Rectangle example. Mention method hiding for static.</p>
+
+<p><strong>39. Exception handling:</strong> try (risky code) / catch (handle matching type) / finally (always, cleanup) / throw (throw object) / throws (declare). Execution flow: exception in try → abandon try → find matching catch → run catch → run finally → continue. Hierarchy + checked/unchecked. Provide SafeDivide dry run.</p>
+
+<p><strong>40. Abstract class rules:</strong> Can have variables (yes), static methods (yes, with body; not abstract static), constructors (yes, run via super), instantiate (no), concrete methods (yes). Class with abstract method must be abstract; abstract class may have zero abstract methods; concrete subclass must implement all abstract methods.</p>
+
+<p><strong>41. Interfaces:</strong> Pure contract; implements; multiple allowed; fields public static final; methods public abstract (traditional). Default methods (Java 8+) for backward-compatible evolution; diamond with default methods → class must override. Compare with abstract class (contract vs partial impl).</p>
+
+<p><strong>42. Searching:</strong> Linear — sequential, O(n), unsorted OK, simple. Binary — divide-and-conquer, O(log n), needs sorted, fast for large. Provide algorithms, dry runs (linear on [10,25,7,19,33] key 19; binary on sorted array key 23), comparison table.</p>
+
+<p><strong>43. Bubble sort:</strong> Adjacent swaps, largest bubbles to end each pass. Algorithm + pseudocode + dry run on [5,3,8,1] showing passes [3,5,8,1]→[3,5,1,8]→[1,3,5,8]. Complexity: worst O(n²), best O(n²) (O(n) with flag), stable, in-place.</p>
+
+<!-- SECTION D PROGRAMMING SOLUTIONS -->
+<h3>Section D — Programming Solutions</h3>
+
+<div class="solution-box">
+<h4>Solution 44 — Student class</h4>
+<div class="body">
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    String name;
+    <span class="tok-kw">int</span> roll;
+    <span class="tok-kw">double</span> marks;
+
+    Student(String name, <span class="tok-kw">int</span> roll, <span class="tok-kw">double</span> marks) {
+        <span class="tok-kw">this</span>.name = name;
+        <span class="tok-kw">this</span>.roll = roll;
+        <span class="tok-kw">this</span>.marks = marks;
+    }
+
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        System.out.<span class="tok-fn">println</span>(name + <span class="tok-str">" | "</span> + roll + <span class="tok-str">" | "</span> + marks);
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Student s1 = <span class="tok-kw">new</span> Student(<span class="tok-str">"Rahul"</span>, <span class="tok-num">101</span>, <span class="tok-num">85.5</span>);
+        Student s2 = <span class="tok-kw">new</span> Student(<span class="tok-str">"Priya"</span>, <span class="tok-num">102</span>, <span class="tok-num">92.0</span>);
+        s1.<span class="tok-fn">display</span>();
+        s2.<span class="tok-fn">display</span>();
+    }
+}
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Rahul | 101 | 85.5
+Priya | 102 | 92.0
+</code></pre>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 45 — BankAccount with encapsulation</h4>
+<div class="body">
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">BankAccount</span> {
+    <span class="tok-kw">private</span> <span class="tok-kw">double</span> balance;
+
+    <span class="tok-kw">public void</span> <span class="tok-fn">deposit</span>(<span class="tok-kw">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &gt; <span class="tok-num">0</span>) balance += amount;
+    }
+
+    <span class="tok-kw">public boolean</span> <span class="tok-fn">withdraw</span>(<span class="tok-kw">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &gt; <span class="tok-num">0</span> &amp;&amp; amount &lt;= balance) {
+            balance -= amount;
+            <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+        }
+        <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+    }
+
+    <span class="tok-kw">public double</span> <span class="tok-fn">getBalance</span>() { <span class="tok-kw">return</span> balance; }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        BankAccount acc = <span class="tok-kw">new</span> BankAccount();
+        acc.<span class="tok-fn">deposit</span>(<span class="tok-num">1000</span>);
+        acc.<span class="tok-fn">withdraw</span>(<span class="tok-num">300</span>);
+        <span class="tok-com">// acc.balance = -500;  // ERROR — encapsulation protects</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Balance: "</span> + acc.<span class="tok-fn">getBalance</span>());
+    }
+}
+</code></pre>
+<p><strong>Output:</strong> <code>Balance: 700.0</code></p>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 46 — Abstract Shape</h4>
+<div class="body">
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">abstract double</span> <span class="tok-fn">area</span>();
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Circle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> r;
+    Circle(<span class="tok-kw">double</span> r) { <span class="tok-kw">this</span>.r = r; }
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> Math.PI * r * r; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Rectangle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> w, h;
+    Rectangle(<span class="tok-kw">double</span> w, <span class="tok-kw">double</span> h) { <span class="tok-kw">this</span>.w = w; <span class="tok-kw">this</span>.h = h; }
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> w * h; }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">ShapeTest</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Shape[] shapes = { <span class="tok-kw">new</span> Circle(<span class="tok-num">5</span>), <span class="tok-kw">new</span> Rectangle(<span class="tok-num">4</span>, <span class="tok-num">6</span>) };
+        <span class="tok-kw">for</span> (Shape s : shapes) System.out.<span class="tok-fn">println</span>(s.<span class="tok-fn">area</span>());
+    }
+}
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>78.53981633974483
+24.0
+</code></pre>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 47 — Method overloading</h4>
+<div class="body">
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">Adder</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) { <span class="tok-kw">return</span> a + b; }
+    <span class="tok-kw">static int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b, <span class="tok-kw">int</span> c) { <span class="tok-kw">return</span> a + b + c; }
+    <span class="tok-kw">static double</span> <span class="tok-fn">add</span>(<span class="tok-kw">double</span> a, <span class="tok-kw">double</span> b) { <span class="tok-kw">return</span> a + b; }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>));
+        System.out.<span class="tok-fn">println</span>(<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>));
+        System.out.<span class="tok-fn">println</span>(<span class="tok-fn">add</span>(<span class="tok-num">2.5</span>, <span class="tok-num">3.5</span>));
+    }
+}
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>5
+9
+6.0
+</code></pre>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 48 — Binary search</h4>
+<div class="body">
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">BinarySearchTest</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">search</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> key) {
+        <span class="tok-kw">int</span> low = <span class="tok-num">0</span>, high = arr.length - <span class="tok-num">1</span>;
+        <span class="tok-kw">while</span> (low &lt;= high) {
+            <span class="tok-kw">int</span> mid = (low + high) / <span class="tok-num">2</span>;
+            <span class="tok-kw">if</span> (arr[mid] == key) <span class="tok-kw">return</span> mid;
+            <span class="tok-kw">else if</span> (arr[mid] &lt; key) low = mid + <span class="tok-num">1</span>;
+            <span class="tok-kw">else</span> high = mid - <span class="tok-num">1</span>;
+        }
+        <span class="tok-kw">return</span> -<span class="tok-num">1</span>;
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span>[] arr = {<span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">12</span>, <span class="tok-num">16</span>, <span class="tok-num">23</span>, <span class="tok-num">38</span>};
+        <span class="tok-kw">int</span> idx = <span class="tok-fn">search</span>(arr, <span class="tok-num">23</span>);
+        System.out.<span class="tok-fn">println</span>(idx == -<span class="tok-num">1</span> ? <span class="tok-str">"Not found"</span> : <span class="tok-str">"Found at "</span> + idx);
+    }
+}
+</code></pre>
+<p><strong>Output:</strong> <code>Found at 5</code></p>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 49 — Exception handling</h4>
+<div class="body">
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">MultiCatchDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-kw">int</span>[] arr = <span class="tok-kw">new int</span>[<span class="tok-num">3</span>];
+            arr[<span class="tok-num">5</span>] = <span class="tok-num">10</span> / <span class="tok-num">0</span>;     <span class="tok-com">// may throw either</span>
+            System.out.<span class="tok-fn">println</span>(arr[<span class="tok-num">5</span>]);
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Arithmetic: "</span> + e.getMessage());
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">ArrayIndexOutOfBoundsException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Index: "</span> + e.getMessage());
+        } <span class="tok-kw">finally</span> {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Cleanup done"</span>);
+        }
+    }
+}
+</code></pre>
+<p><strong>Output:</strong> (10/0 evaluated first → ArithmeticException)</p>
+<pre><code>Arithmetic: / by zero
+Cleanup done
+</code></pre>
+<p>Note: <code>arr[5] = 10/0</code> mein pehle RHS <code>10/0</code> evaluate hota → ArithmeticException, array access tak pahuanchta hi nahi.</p>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 50 — Custom InvalidAgeException</h4>
+<div class="body">
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">InvalidAgeException</span> <span class="tok-kw">extends</span> <span class="tok-typ">Exception</span> {
+    <span class="tok-kw">public</span> <span class="tok-typ">InvalidAgeException</span>(String msg) { <span class="tok-kw">super</span>(msg); }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">VotingCheck</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">check</span>(<span class="tok-kw">int</span> age) <span class="tok-kw">throws</span> <span class="tok-typ">InvalidAgeException</span> {
+        <span class="tok-kw">if</span> (age &lt; <span class="tok-num">18</span>) <span class="tok-kw">throw new</span> <span class="tok-typ">InvalidAgeException</span>(<span class="tok-str">"Under 18: "</span> + age);
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Eligible to vote"</span>);
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> { <span class="tok-fn">check</span>(<span class="tok-num">15</span>); }
+        <span class="tok-kw">catch</span> (<span class="tok-typ">InvalidAgeException</span> e) { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Rejected: "</span> + e.getMessage()); }
+    }
+}
+</code></pre>
+<p><strong>Output:</strong> <code>Rejected: Under 18: 15</code></p>
+</div>
+</div>
+
+<div class="solution-box">
+<h4>Solution 51 — Multilevel inheritance</h4>
+<div class="body">
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Person</span> {
+    String name;
+    Person(String name) { <span class="tok-kw">this</span>.name = name; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Employee</span> <span class="tok-kw">extends</span> <span class="tok-typ">Person</span> {
+    <span class="tok-kw">double</span> salary;
+    Employee(String name, <span class="tok-kw">double</span> salary) { <span class="tok-kw">super</span>(name); <span class="tok-kw">this</span>.salary = salary; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Manager</span> <span class="tok-kw">extends</span> <span class="tok-typ">Employee</span> {
+    String dept;
+    Manager(String name, <span class="tok-kw">double</span> salary, String dept) {
+        <span class="tok-kw">super</span>(name, salary);
+        <span class="tok-kw">this</span>.dept = dept;
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">MultiTest</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Manager m = <span class="tok-kw">new</span> Manager(<span class="tok-str">"Rahul"</span>, <span class="tok-num">80000</span>, <span class="tok-str">"IT"</span>);
+        System.out.<span class="tok-fn">println</span>(m.name + <span class="tok-str">", "</span> + m.salary + <span class="tok-str">", "</span> + m.dept);
+    }
+}
+</code></pre>
+<p><strong>Output:</strong> <code>Rahul, 80000.0, IT</code></p>
+</div>
+</div>
+
+<hr>
+
+<h3>Closing Note</h3>
+
+<p>Yahan tak poora syllabus cover ho gaya. Agar tumne har chapter padha, examples trace kiye, dry runs samjhe, practice questions solve kiye, aur final test diya — to tum university exam ke liye well-prepared ho. Yaad rakho: programming <em>practice</em> se aati hai. Code likho, chalao, errors dekho, fix karo — tabhi confidence aayega.</p>
+
+<div class="callout callout-remember">
+<p><strong>All code examples in this textbook have been compiled and tested with Java 21 (OpenJDK)</strong> to ensure factual accuracy. Outputs shown match actual execution. Kuch outputs (jaise exact method count in reflection, file-not-found message text) Java version / OS ke hisaab se thoda vary kar sakte hain — yeh notes mein mention kiya gaya hai.</p>
+</div>
+
+</div> <!-- end answers chapter -->

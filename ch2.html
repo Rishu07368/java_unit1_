@@ -1,0 +1,551 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 2: OOP CONCEPTS                                           -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch2">
+<h2 class="chapter-title">Chapter 2: Object-Oriented Programming Concepts</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Class aur Object ke beech ka difference aur relationship samajh sakte ho.</li>
+<li>OOP ke chaar pillars — Encapsulation, Abstraction, Inheritance, Polymorphism — ko real-world analogies ke saath explain kar sakte ho.</li>
+<li>Har pillar ka basic Java code likh sakte ho.</li>
+<li>OOP ka need aur traditional procedural programming se advantage bata sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 1 padha hua chahiye (kya hai Java, kaise chalti hai). Bas yeh samajh lo ki ek program ek set of instructions hai jo computer execute karta hai.</p>
+</div>
+
+<!-- SECTION 2.1: WHY OOP -->
+<h3>2.1 Why Object-Oriented Programming?</h3>
+
+<p>Programming ki shuruwat mein, programs chhote hote the. Tum bas instructions likhte the ek ke baad ek, aur computer execute karta tha. Isey <strong>procedural programming</strong> kehte hain (jaise C language). Lekin jab programs bade hone lage (thousands aur millions of lines), to problems aane lagin:</p>
+
+<ul>
+<li><strong>Code ka reuse mushkil:</strong> similar logic baar-baar likhna padta tha.</li>
+<li><strong>Data aur functions alag-alag:</strong> data kahi, uss data par kaam karne wale functions kahi. Manage karna mushkil.</li>
+<li><strong>Changes ka asar poori body mein failta:</strong> ek function change karo to pata nahi kaunse aur functions break honge.</li>
+<li><strong>Real-world ko model karna mushkil:</strong> real world mein cheezein objects hain (car, student, bank account), lekin procedural code mein sab flat functions hote hain.</li>
+</ul>
+
+<p>OOP ne in problems ko solve kiya. OOP ka core idea:</p>
+
+<div class="callout callout-intuition">
+<p><strong>Real-world ko code mein mirror karo.</strong> Real world mein hum cheezon ko "objects" ke roop mein dekhte hain — har object ke apne <em>properties</em> (attributes) aur <em>behaviors</em> (actions) hote hain. Jaise ek <strong>Car</strong> ka color, speed, fuel-level uske properties hain; aur start, stop, accelerate uske behaviors hain. OOP mein hum bilkul aise hi program organize karte hain — data (properties) aur functions (behaviors) ko ek unit (object) mein bundle kar dete hain.</p>
+</div>
+
+<p>OOP ke four pillars hain (ye exam mein bahut pucha jaata hai):</p>
+<ol>
+<li><strong>Encapsulation</strong> — data aur methods ko ek capsule (class) mein bundle karna, aur data ko unauthorised access se protect karna.</li>
+<li><strong>Abstraction</strong> — complex details ko hide karke sirf essential features dikhana.</li>
+<li><strong>Inheritance</strong> — ek class doosri class ke properties/behaviors ko inherit (le) karna — code reuse.</li>
+<li><strong>Polymorphism</strong> — ek hi naam se alag-alag forms mein kaam karna.</li>
+</ol>
+
+<!-- SECTION 2.2: CLASS AND OBJECT -->
+<h3>2.2 Class and Object</h3>
+
+<p>Yeh dono concepts OOP ki foundation hain. Inko deeply samajhna zaroori hai.</p>
+
+<h4>2.2.1 What is a Class?</h4>
+<p>Class ek <strong>blueprint</strong> hai ya template jisse objects banaye jaate hain. Class define karti hai ki uske objects ke kya properties (fields) honge aur kya behaviors (methods) honge — lekin class khud memory mein koi actual object nahi hoti (sirf blueprint hai).</p>
+
+<div class="callout callout-intuition">
+<p>Class ko ek <strong>blueprint</strong> ki tarah samajh sakte ho. Blueprint khud koi actual house nahi hota; uske basis par houses create kiye jaate hain. Similarly, class ek blueprint hai aur object us class ka actual instance hai.</p>
+<p>Doosra example: ek <strong>cookie cutter</strong>. Cutter ek hai (class), lekin usse tum kitne hi cookies bana sakte ho — har cookie ek alag object hai, lekin sab same shape ke.</p>
+</div>
+
+<h4>2.2.2 What is an Object?</h4>
+<p>Object ek class ka <strong>instance</strong> hai — yani class ke blueprint ko use karke memory mein banaya gaya actual thing. Har object ke apne apne field-values hote hain (state), lekin methods (behavior) class se share hote hain.</p>
+
+<h4>2.2.3 Real-World Analogy</h4>
+<p>Socho ek <strong>Student</strong> class hai. Yeh class batati hai ki har student ka naam, roll number, marks honge, aur wo study(), giveExam() jaise kaam kar sakta hai. Lekin "Student" khud koi specific student nahi hai — yeh sirf idea hai.</p>
+
+<p>Ab <strong>Rahul</strong>, <strong>Priya</strong>, <strong>Amit</strong> — yeh teen actual students hain. Yeh teen objects hain <code>Student</code> class ke. Har ek ka apna naam, roll number, marks hoga, lekin sab same structure follow karte hain.</p>
+
+<div class="diagram">
+   CLASS: Student              OBJECTS (instances):
+   ┌──────────────────┐        ┌────────────────┐
+   │ fields:          │        │ name = "Rahul" │
+   │   name           │        │ roll = 101     │
+   │   roll           │   →    │ marks = 85     │
+   │   marks          │        └────────────────┘
+   │ methods:         │        ┌────────────────┐
+   │   study()        │   →    │ name = "Priya" │
+   │   giveExam()     │        │ roll = 102     │
+   └──────────────────┘        │ marks = 92     │
+                               └────────────────┘
+   (blueprint)                 (actual objects in memory)
+</div>
+<div class="diagram-caption">Figure 2.1 — One class, many objects (each with its own state)</div>
+
+<h4>2.2.4 Minimal Java Example</h4>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Student</span> {
+    <span class="tok-com">// fields (properties)</span>
+    String name;
+    <span class="tok-kw">int</span> roll;
+
+    <span class="tok-com">// method (behavior)</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">display</span>() {
+        System.out.<span class="tok-fn">println</span>(name + <span class="tok-str">" - "</span> + roll);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">StudentDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Student s1 = <span class="tok-kw">new</span> Student();   <span class="tok-com">// object creation</span>
+        s1.name = <span class="tok-str">"Rahul"</span>;
+        s1.roll = <span class="tok-num">101</span>;
+        s1.<span class="tok-fn">display</span>();                <span class="tok-com">// Rahul - 101</span>
+    }
+}
+</code></pre>
+
+<h4>2.2.5 Line-by-Line Explanation</h4>
+
+<pre><code>class Student
+→ class keyword se ek class define ki. Naam Student.
+  (yaha public nahi lagaya, kyunki ek file mein ek hi public class ho sakti hai.
+   Student ko same file mein rakhne ke liye non-public rakha.)
+
+String name;
+→ name ek field hai, type String (text). Abhi initialized nahi, default null.
+
+int roll;
+→ roll ek int field hai. Default value 0.
+
+void display() { ... }
+→ ek method hai jo kuch return nahi karta (void).
+  println se name aur roll print karta hai.
+
+public class StudentDemo
+→ main class (public, file name ke saath match).
+
+public static void main(String[] args)
+→ JVM isi se start karta hai.
+
+Student s1 = new Student();
+→ Yeh line bahut important hai!
+  Student s1 → s1 naam ka reference variable (type Student) stack mein bana.
+  new Student() → heap mein ek naya Student object bana.
+  = → object ka address s1 mein daal diya.
+  So s1 object ko point karta hai; s1 khud object nahi hai.
+
+s1.name = "Rahul";
+→ s1 ke through object ke name field ko "Rahul" set kiya.
+
+s1.roll = 101;
+→ roll field ko 101 set kiya.
+
+s1.display();
+→ display() method call kiya, jo "Rahul - 101" print karta hai.
+</code></pre>
+
+<h4>2.2.6 Memory Diagram (Simplified)</h4>
+
+<div class="diagram">
+   Simplified conceptual model — actual JVM implementation is more complex.
+
+   STACK                          HEAP
+   ┌───────────────┐              ┌─────────────────────────┐
+   │ s1 ──────────────────────→  │  Student Object          │
+   │               │              │   name = "Rahul"         │
+   │               │              │   roll = 101             │
+   └───────────────┘              └─────────────────────────┘
+</div>
+<div class="diagram-caption">Figure 2.2 — Reference variable on stack points to object on heap</div>
+
+<div class="callout callout-hood">
+<p>Java mein objects hamesha <strong>heap</strong> memory mein bante hain (new keyword se). Reference variables (jaise <code>s1</code>) stack par hote hain aur object ka address hold karte hain. Java mein pointers directly expose nahi hote — references ek safe abstraction hain.</p>
+</div>
+
+<h4>2.2.7 Class vs Object — Comparison</h4>
+
+<table>
+<tr><th>Class</th><th>Object</th></tr>
+<tr><td>Blueprint / template</td><td>Actual instance</td></tr>
+<tr><td>Memory mein nahi banta (sirf blueprint)</td><td>Memory (heap) mein banta hai</td></tr>
+<tr><td>Ek baar define hoti hai</td><td>Ek class se bahut saare objects ban sakte hain</td></tr>
+<tr><td>Fields aur methods define karta hai</td><td>Fields ki actual values hold karta hai</td></tr>
+<tr><td>Logical entity</td><td>Physical entity (in memory)</td></tr>
+<tr><td>Example: Student</td><td>Example: Rahul (a specific student)</td></tr>
+</table>
+
+<!-- SECTION 2.3: ENCAPSULATION -->
+<h3>2.3 Encapsulation</h3>
+
+<h4>2.3.1 What is Encapsulation?</h4>
+<p>Encapsulation ka matlab hai <strong>data (fields) aur uss data par kaam karne wale methods ko ek hi unit (class) mein bundle karna</strong>, aur uss data ko bahar se direct access karne se rokna — sirf class ke methods ke through access allow karna.</p>
+
+<div class="callout callout-intuition">
+<p>Encapsulation ko ek <strong>medicine capsule</strong> ki tarah samjho. Capsule ke andar medicine (data) hoti hai, aur usko ek outer cover (methods) protect karta hai. Tum directly medicine ko nahi chhoo sakte — sirf capsule ke through consume kar sakte ho. Similarly, encapsulated class mein data private hota hai, aur public methods (getters/setters) ke through access milta hai.</p>
+<p>Doosra example: ek <strong>bank account</strong>. Tum directly balance variable ko change nahi kar sakte (warna koi bhi balance = 0 kar dega). Balance private rehta hai, aur deposit() / withdraw() methods ke through hi change hota hai — jinme validation hoti hai.</p>
+</div>
+
+<h4>2.3.2 Why Encapsulation?</h4>
+<ul>
+<li><strong>Data protection:</strong> unauthorized ya invalid changes prevent hote hain.</li>
+<li><strong>Validation:</strong> setter mein check laga sakte ho (jaise balance negative nahi hona chahiye).</li>
+<li><strong>Flexibility:</strong> internal implementation change kar sakte ho bina bahar ke code ko todhe.</li>
+<li><strong>Maintainability aur readability.</strong></li>
+</ul>
+
+<h4>2.3.3 Java Example</h4>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">BankAccount</span> {
+    <span class="tok-kw">private</span> <span class="tok-kw">double</span> balance;   <span class="tok-com">// data hidden (private)</span>
+
+    <span class="tok-kw">public</span> <span class="tok-kw">void</span> <span class="tok-fn">deposit</span>(<span class="tok-kw">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &gt; <span class="tok-num">0</span>) {             <span class="tok-com">// validation</span>
+            balance += amount;
+        }
+    }
+
+    <span class="tok-kw">public</span> <span class="tok-kw">double</span> <span class="tok-fn">getBalance</span>() {
+        <span class="tok-kw">return</span> balance;
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">EncapDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        BankAccount acc = <span class="tok-kw">new</span> BankAccount();
+        acc.<span class="tok-fn">deposit</span>(<span class="tok-num">1000</span>);
+        <span class="tok-com">// acc.balance = -500;  // ERROR! balance is private</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Balance: "</span> + acc.<span class="tok-fn">getBalance</span>());
+    }
+}
+</code></pre>
+
+<h4>2.3.4 Line-by-Line Explanation</h4>
+
+<pre><code>private double balance;
+→ balance field private hai — bahar se direct access nahi ho sakta.
+  Sirf BankAccount class ke andar se access hoga.
+
+public void deposit(double amount)
+→ public method, bahar se call ho sakta hai.
+  amount parameter leta hai.
+
+if (amount &gt; 0) { balance += amount; }
+→ Validation: agar amount positive hai tabhi balance mein add karo.
+  Negative deposit prevent ho gaya.
+
+public double getBalance() { return balance; }
+→ balance ko read karne ka controlled tareeka.
+  Bahar wala balance ko change nahi, sirf padh sakta hai.
+
+acc.deposit(1000);
+→ 1000 deposit kiya. internally balance = 1000.
+
+// acc.balance = -500;
+→ yeh ERROR degi kyunki balance private hai.
+  Encapsulation ne data ko protect kar liya.
+
+acc.getBalance()
+→ balance return karta hai: 1000.0
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>Balance: 1000.0
+</code></pre>
+
+<div class="callout callout-remember">
+<p>Encapsulation ka standard pattern Java mein: <strong>fields ko <code>private</code> rakho, aur <code>public</code> getters/setters provide karo</strong>. Isey POJO (Plain Old Java Object) pattern kehte hain.</p>
+</div>
+
+<!-- SECTION 2.4: ABSTRACTION -->
+<h3>2.4 Abstraction</h3>
+
+<h4>2.4.1 What is Abstraction?</h4>
+<p>Abstraction ka matlab hai <strong>complex implementation details ko hide karna aur sirf essential features ko expose karna</strong>. Yani user sirf yeh jaanta hai ki "kya hota hai", lekin "kaise hota hai" nahi jaanta.</p>
+
+<div class="callout callout-intuition">
+<p>Abstraction ka best real-world example hai <strong>car ka steering wheel aur brake pedal</strong>. Jab tum car chalate ho, to tum sirf brake pedal dabate ho — car ruk jaati hai. Tumhe yeh nahi pata (na tumhe zaroorat hai) ki brake hydraulic system kaise pressure bhejti hai, pads disc ko kaise dabate hain, etc. Sirf <em>"brake dabao → car rukegi"</em> yeh essential interface tumhe mila hai. Implementation details abstract (hidden) hain.</p>
+<p>Doosra example: ATM machine. Tum "Withdraw" button dabate ho, paise aate hain. Internally bank ke server se communication, balance check, transaction log — sab complex hai. Tumhe sirf interface chahiye.</p>
+</div>
+
+<h4>2.4.2 Encapsulation vs Abstraction</h4>
+<p>Yeh dono bahut confuse karte hain. Comparison:</p>
+
+<table>
+<tr><th>Encapsulation</th><th>Abstraction</th></tr>
+<tr><td>Data aur methods ko ek unit mein bundle karna + data protect karna</td><td>Implementation details hide karna, sirf essential behavior dikhana</td></tr>
+<tr><td>"Information hiding" ke liye (data protection)</td><td>"Complexity hiding" ke liye (interface design)</td></tr>
+<tr><td>Implementation: <code>private</code> fields + public methods</td><td>Implementation: abstract classes, interfaces</td></tr>
+<tr><td>Focus: how data is accessed/protected</td><td>Focus: what an object does, not how</td></tr>
+</table>
+
+<div class="callout callout-remember">
+<p>Simple rule of thumb: <strong>Encapsulation</strong> = data ko private rakhna (protect). <strong>Abstraction</strong> = implementation ko hide karna (simplify interface). Dono related hain lekin alag angles hain. Encapsulation ek technique hai abstraction achieve karne mein help karti hai.</p>
+</div>
+
+<h4>2.4.3 Java Example (using abstract class)</h4>
+<p>Abstraction ke do main tools hain Java mein: <strong>abstract classes</strong> (Chapter 13) aur <strong>interfaces</strong> (Chapter 14). Abhi ek simple preview:</p>
+
+<pre><code><span class="tok-kw">abstract class</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-com">// abstraction: sirf "what" bataya, "how" nahi</span>
+    <span class="tok-kw">abstract double</span> <span class="tok-fn">area</span>();
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Circle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> radius;
+    Circle(<span class="tok-kw">double</span> r) { radius = r; }
+
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> Math.PI * radius * radius; }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Rectangle</span> <span class="tok-kw">extends</span> <span class="tok-typ">Shape</span> {
+    <span class="tok-kw">double</span> w, h;
+    Rectangle(<span class="tok-kw">double</span> w, <span class="tok-kw">double</span> h) { <span class="tok-kw">this</span>.w = w; <span class="tok-kw">this</span>.h = h; }
+
+    <span class="tok-kw">double</span> <span class="tok-fn">area</span>() { <span class="tok-kw">return</span> w * h; }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">AbsDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Shape s1 = <span class="tok-kw">new</span> Circle(<span class="tok-num">5</span>);
+        Shape s2 = <span class="tok-kw">new</span> Rectangle(<span class="tok-num">4</span>, <span class="tok-num">6</span>);
+        System.out.<span class="tok-fn">println</span>(s1.<span class="tok-fn">area</span>());   <span class="tok-com">// 78.53...</span>
+        System.out.<span class="tok-fn">println</span>(s2.<span class="tok-fn">area</span>());   <span class="tok-com">// 24.0</span>
+    }
+}
+</code></pre>
+
+<p>Yahan <code>Shape</code> ne <code>area()</code> ka <em>concept</em> diya (abstraction), lekin formula nahi. Har subclass (Circle, Rectangle) apni formula implement karta hai. Caller sirf <code>s.area()</code> call karta hai — usko formula ki parwah nahi. Yahi abstraction hai.</p>
+
+<!-- SECTION 2.5: INHERITANCE -->
+<h3>2.5 Inheritance</h3>
+
+<h4>2.5.1 What is Inheritance?</h4>
+<p>Inheritance ek mechanism hai jisse ek class (<strong>child/subclass</strong>) doosri class (<strong>parent/superclass</strong>) ke properties (fields) aur behaviors (methods) ko <strong>inherit (le)</strong> kar sakti hai. Isse code reuse hota hai aur existing class ke behaviour ko extend karna easy ho jaata hai.</p>
+
+<div class="callout callout-intuition">
+<p>Inheritance ko real life mein <strong>parent-child</strong> relationship ki tarah samajh sakte ho. Bachcha parents se kuch traits (properties) inherit karta hai — jaise height, eye color. Lekin bachche ke apne bhi unique traits hote hain. Similarly, ek child class parent class ke code ko reuse karti hai aur apna extra code bhi add kar sakti hai.</p>
+<p>Example: <code>Animal</code> ek parent class hai jisme eat(), sleep() methods hain. <code>Dog</code> ek child class hai jo <code>Animal</code> se inherit karti hai — to Dog ko eat(), sleep() fir se likhne ki zaroorat nahi. Dog sirf apna bark() add karega.</p>
+</div>
+
+<h4>2.5.2 Java Syntax — <code>extends</code></h4>
+<p>Java mein inheritance <code>extends</code> keyword se hoti hai.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">eat</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"eating..."</span>);
+    }
+}
+
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">bark</span>() {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"barking..."</span>);
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">InhDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Dog d = <span class="tok-kw">new</span> Dog();
+        d.<span class="tok-fn">eat</span>();    <span class="tok-com">// inherited from Animal</span>
+        d.<span class="tok-fn">bark</span>();   <span class="tok-com">// Dog's own</span>
+    }
+}
+</code></pre>
+
+<h4>2.5.3 Line-by-Line Explanation</h4>
+
+<pre><code>class Animal { void eat() {...} }
+→ Animal parent class, jisme eat() method hai.
+
+class Dog extends Animal
+→ Dog child class hai, Animal se inherit karti hai (extends keyword).
+→ Ab Dog ke paas apna bark() + Animal ka eat() dono hain.
+
+Dog d = new Dog();
+→ Dog ka object banao.
+
+d.eat();
+→ eat() Dog mein explicitly nahi likha, phir bhi chalega — kyunki
+  Animal se inherit hua. Yeh code reuse hai.
+
+d.bark();
+→ Dog ka apna method.
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>eating...
+barking...
+</code></pre>
+
+<div class="diagram">
+            Animal  (parent / superclass)
+              |
+              |  extends
+              |
+            Dog   (child / subclass)
+        ┌─────────────────────────┐
+        │  bark()  (own method)   │
+        │  eat()   (inherited)    │  ← from Animal
+        └─────────────────────────┘
+</div>
+<div class="diagram-caption">Figure 2.3 — Dog inherits Animal's methods</div>
+
+<div class="callout callout-remember">
+<p>Inheritance ke detailed rules, types, <code>super</code>, method overriding, aur multiple inheritance ki limitation hum Chapter 11 mein padhenge. Yaha sirf concept diya.</p>
+</div>
+
+<!-- SECTION 2.6: POLYMORPHISM -->
+<h3>2.6 Polymorphism</h3>
+
+<h4>2.6.1 What is Polymorphism?</h4>
+<p>Polymorphism ka matlab hai <strong>"many forms"</strong> — ek hi entity (method ya object) alag-alag situations mein alag tarah behave kare.</p>
+
+<div class="callout callout-intuition">
+<p>Polymorphism ka classic real-world example hai <strong>"+ operator"</strong>. Jab <code>+</code> ke dono operands numbers hote hain (<code>5 + 3</code>), to addition hota hai (8). Jab dono strings hote hain (<code>"Hello" + "World"</code>), to concatenation hoti hai (<code>"HelloWorld"</code>). Ek hi <code>+</code> symbol, alag-alag forms. Yeh polymorphism hai.</p>
+<p>Doosra example: ek aadmi ghar mein "baap" hai, office mein "employee" hai, dosto ke beech "dost" hai. Ek hi insaan, alag roles. Polymorphism.</p>
+</div>
+
+<h4>2.6.2 Types of Polymorphism in Java</h4>
+<p>Java mein polymorphism ke do main types hain:</p>
+
+<ol>
+<li><strong>Compile-time polymorphism (Static polymorphism):</strong> Method <strong>overloading</strong> se. Compiler decide karta hai kaunsa method call hoga (based on parameters). Runtime par nahi.</li>
+<li><strong>Runtime polymorphism (Dynamic polymorphism):</strong> Method <strong>overriding</strong> + upcasting se. Runtime par decide hota hai ki kis class ka method chalega.</li>
+</ol>
+
+<h4>2.6.3 Compile-time Polymorphism — Overloading (preview)</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Calc</span> {
+    <span class="tok-kw">int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) { <span class="tok-kw">return</span> a + b; }
+    <span class="tok-kw">int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b, <span class="tok-kw">int</span> c) { <span class="tok-kw">return</span> a + b + c; }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">PolyDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Calc c = <span class="tok-kw">new</span> Calc();
+        System.out.<span class="tok-fn">println</span>(c.<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>));       <span class="tok-com">// 5   (2-arg version)</span>
+        System.out.<span class="tok-fn">println</span>(c.<span class="tok-fn">add</span>(<span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>));   <span class="tok-com">// 9   (3-arg version)</span>
+    }
+}
+</code></pre>
+<p>Same naam <code>add</code>, lekin parameters alag — compiler decide karta hai kaunsa call hoga. Overloading hum Chapter 12 mein detail mein padhenge.</p>
+
+<h4>2.6.4 Runtime Polymorphism — Overriding (preview)</h4>
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"some sound"</span>); }
+}
+<span class="tok-kw">class</span> <span class="tok-typ">Cat</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"meow"</span>); }   <span class="tok-com">// override</span>
+}
+<span class="tok-kw">class</span> <span class="tok-typ">Dog</span> <span class="tok-kw">extends</span> <span class="tok-typ">Animal</span> {
+    <span class="tok-kw">void</span> <span class="tok-fn">sound</span>() { System.out.<span class="tok-fn">println</span>(<span class="tok-str">"bark"</span>); }   <span class="tok-com">// override</span>
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">PolyDemo2</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        Animal a;
+        a = <span class="tok-kw">new</span> Cat();
+        a.<span class="tok-fn">sound</span>();   <span class="tok-com">// meow (runtime decides)</span>
+        a = <span class="tok-kw">new</span> Dog();
+        a.<span class="tok-fn">sound</span>();   <span class="tok-com">// bark (runtime decides)</span>
+    }
+}
+</code></pre>
+<p>Reference type <code>Animal</code> hai, lekin runtime par actual object ke hisaab se method chalta hai. Yeh <strong>dynamic method dispatch</strong> hai. Detail hum Chapter 12 mein padhenge.</p>
+
+<!-- SECTION 2.7: PILLARS SUMMARY -->
+<h3>2.7 The Four Pillars — Visual Summary</h3>
+
+<div class="diagram">
+            ┌──────────────────────────────────────────┐
+            │            OOP (4 Pillars)               │
+            └──────────────────────────────────────────┘
+                  │         │         │         │
+                  ▼         ▼         ▼         ▼
+            ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌────────────┐
+            │Encapsu- │ │Abstrac- │ │Inherit- │ │Polymorphism│
+            │lation   │ │tion     │ │ance     │ │            │
+            └─────────┘ └─────────┘ └─────────┘ └────────────┘
+              │            │           │            │
+           Bundle      Hide impl.   Reuse code    Many forms
+           + protect   (abstract    (extends)    (overload /
+           data        class /                    override)
+           (private    interface)
+            fields)
+</div>
+<div class="diagram-caption">Figure 2.4 — The four pillars of OOP</div>
+
+<table>
+<tr><th>Pillar</th><th>Meaning</th><th>Java Mechanism</th><th>Real Example</th></tr>
+<tr><td>Encapsulation</td><td>Bundle data + methods; protect data</td><td>private fields + public getters/setters</td><td>Bank account balance private</td></tr>
+<tr><td>Abstraction</td><td>Hide implementation, show essentials</td><td>abstract class, interface</td><td>Brake pedal — hide hydraulics</td></tr>
+<tr><td>Inheritance</td><td>Reuse code from parent class</td><td>extends</td><td>Dog inherits Animal's eat()</td></tr>
+<tr><td>Polymorphism</td><td>One name, many forms</td><td>overloading, overriding</td><td>+ adds numbers / joins strings</td></tr>
+</table>
+
+<!-- PRACTICE -->
+<h3>2.8 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> Define class and object with an example.</p>
+<p><span class="level-tag level-1">Level 1</span> List the four pillars of OOP.</p>
+<p><span class="level-tag level-2">Level 2</span> Differentiate between class and object using a table.</p>
+<p><span class="level-tag level-2">Level 2</span> Explain encapsulation with a real-world analogy.</p>
+<p><span class="level-tag level-2">Level 2</span> What is the difference between encapsulation and abstraction?</p>
+<p><span class="level-tag level-3">Level 3</span> Write a Java class <code>Book</code> with fields <code>title</code>, <code>price</code> (private), a constructor, and getter/setter methods. Demonstrate in <code>main</code>.</p>
+<p><span class="level-tag level-3">Level 3</span> Create an <code>Animal</code> class and a <code>Bird</code> subclass that inherits and adds a <code>fly()</code> method.</p>
+<p><span class="level-tag level-4">Level 4</span> Explain all four pillars of OOP with Java code examples and diagrams.</p>
+<p><span class="level-tag level-5">Level 5</span> Justify the statement: "Encapsulation supports abstraction." Give a code example where breaking encapsulation would break abstraction.</p>
+
+<!-- EXAM -->
+<h3>2.9 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Class:</strong> A blueprint that defines fields and methods common to all objects of a certain kind.</li>
+<li><strong>Object:</strong> An instance of a class; a real entity in memory with its own state.</li>
+<li><strong>Encapsulation:</strong> Bundling data and methods into a single unit and restricting direct access to the data.</li>
+<li><strong>Abstraction:</strong> Hiding implementation details and exposing only essential features.</li>
+<li><strong>Inheritance:</strong> A mechanism by which a class acquires the properties and behaviors of another class.</li>
+<li><strong>Polymorphism:</strong> The ability of an entity to take many forms.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>Explain the four pillars of OOP with examples.</li>
+<li>Differentiate between class and object.</li>
+<li>What is encapsulation? Why is it important?</li>
+<li>Differentiate between encapsulation and abstraction.</li>
+<li>Explain inheritance with a Java example.</li>
+<li>What is polymorphism? Explain its types.</li>
+<li>Why is OOP preferred over procedural programming?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can a class exist without any object? Can an object exist without a class?</li>
+<li>What is the difference between a reference and an object?</li>
+<li>How is abstraction different from encapsulation in one line?</li>
+<li>Give one real-world example of polymorphism.</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>A class is a: (a) real entity (b) blueprint (c) object (d) method <strong>Ans: (b)</strong></li>
+<li>Encapsulation is implemented using: (a) public fields (b) private fields + public methods (c) abstract classes (d) interfaces <strong>Ans: (b)</strong></li>
+<li>Inheritance is achieved by keyword: (a) implements (b) extends (c) inherits (d) super <strong>Ans: (b)</strong></li>
+<li>Method overloading is an example of: (a) runtime polymorphism (b) compile-time polymorphism (c) inheritance (d) encapsulation <strong>Ans: (b)</strong></li>
+<li>Abstraction hides: (a) data (b) implementation details (c) methods (d) objects <strong>Ans: (b)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>OOP ka goal hai real-world ko code mein model karna — data aur behavior ko objects mein bundle karke.</li>
+<li><strong>Class</strong> = blueprint; <strong>Object</strong> = actual instance in memory (heap).</li>
+<li><strong>Encapsulation:</strong> data + methods ko bundle karke data ko private rakhna (getters/setters se access).</li>
+<li><strong>Abstraction:</strong> implementation hide karke sirf essential interface dikhana (abstract class / interface).</li>
+<li><strong>Inheritance:</strong> <code>extends</code> se child class parent ka code reuse karti hai.</li>
+<li><strong>Polymorphism:</strong> many forms — overloading (compile-time) aur overriding (runtime).</li>
+<li>Encapsulation data protect karti hai; abstraction complexity hide karti hai — related lekin alag angle.</li>
+</ul>
+
+</div> <!-- end chapter 2 -->

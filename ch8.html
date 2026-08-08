@@ -1,0 +1,427 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 8: FUNCTIONS / METHODS                                    -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch8">
+<h2 class="chapter-title">Chapter 8: Functions / Methods</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Methods kya hain, kyun use hote hain, samajh sakte ho.</li>
+<li>Methods define aur call kar sakte ho, parameters aur return values ke saath.</li>
+<li>Static vs instance methods ka difference samajh sakte ho.</li>
+<li>Call stack aur method invocation ka runtime flow visualize kar sakte ho.</li>
+<li>Recursion ka basic idea likh aur trace kar sakte ho.</li>
+<li>Variable arguments (varargs) use kar sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 3 (data types, return concept), Chapter 4 (control flow).</p>
+</div>
+
+<!-- SECTION 8.1: WHAT IS A METHOD -->
+<h3>8.1 What is a Method?</h3>
+
+<p>Method ek <strong>named block of code</strong> hai jo ek specific kaam karta hai. Tum us naam ko call karke us code ko execute karwa sakte ho — baar-baar. Java mein har method kisi class ke andar hona chahiye (Java standalone functions nahi deta).</p>
+
+<div class="callout callout-intuition">
+<p>Method ko ek <strong>machine ka button</strong> ki tarah samjho. Jaise washing machine par "Start" button dabate ho aur machine apna kaam karti hai — tumhe andar ka mechanism nahi jaanna. Similarly, method ka naam call karte ho, wo apna kaam karke result de deta hai. Tumhe baar-baar same code likhne ki zaroorat nahi.</p>
+<p>Example: agar tumhare program mein 5 jagah "calculate factorial" karna hai, to tum ek baar <code>factorial(n)</code> method likho aur 5 jagah call karo. Code reuse, readability, aur maintainability — sab milta hai.</p>
+</div>
+
+<h4>8.1.1 Why Methods?</h4>
+<ul>
+<li><strong>Code reuse:</strong> ek baar likho, kahin bhi call karo.</li>
+<li><strong>Modularity:</strong> bada problem chhote functions mein todo.</li>
+<li><strong>Readability:</strong> <code>calculateTotal()</code> naam se zyada clear hai than 20 lines of arithmetic.</li>
+<li><strong>Maintainability:</strong> bug fix ek jagah karo, sab jagah fix.</li>
+<li><strong>Abstraction:</strong> caller ko implementation nahi jaanni.</li>
+</ul>
+
+<!-- SECTION 8.2: METHOD SYNTAX -->
+<h3>8.2 Method Syntax</h3>
+
+<pre><code><span class="tok-kw">&lt;modifier&gt;</span> <span class="tok-kw">&lt;return_type&gt;</span> <span class="tok-fn">&lt;method_name&gt;</span>(<span class="tok-kw">&lt;parameters&gt;</span>) {
+    <span class="tok-com">// method body</span>
+    <span class="tok-kw">return</span> value;   <span class="tok-com">// if return type is not void</span>
+}
+</code></pre>
+
+<p>Parts:</p>
+<ul>
+<li><strong>Modifier:</strong> <code>public</code>, <code>private</code>, <code>static</code>, etc. (access aur behavior).</li>
+<li><strong>Return type:</strong> method kya return karega (e.g. <code>int</code>, <code>String</code>, <code>void</code> for nothing).</li>
+<li><strong>Method name:</strong> identifier (camelCase convention).</li>
+<li><strong>Parameters:</strong> input values (type + name), comma-separated. Optional.</li>
+<li><strong>Body:</strong> code in braces.</li>
+<li><strong>return:</strong> value back caller ko. <code>void</code> mein return statement optional.</li>
+</ul>
+
+<!-- SECTION 8.3: BASIC EXAMPLE -->
+<h3>8.3 Basic Example</h3>
+
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">MethodDemo</span> {
+
+    <span class="tok-com">// method that returns a value</span>
+    <span class="tok-kw">static int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) {
+        <span class="tok-kw">int</span> sum = a + b;
+        <span class="tok-kw">return</span> sum;
+    }
+
+    <span class="tok-com">// method that returns nothing (void)</span>
+    <span class="tok-kw">static void</span> <span class="tok-fn">greet</span>(String name) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hello, "</span> + name + <span class="tok-str">"!"</span>);
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span> result = <span class="tok-fn">add</span>(<span class="tok-num">5</span>, <span class="tok-num">7</span>);   <span class="tok-com">// calling add, storing result</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Sum = "</span> + result);
+
+        <span class="tok-fn">greet</span>(<span class="tok-str">"Rahul"</span>);          <span class="tok-com">// calling greet</span>
+    }
+}
+</code></pre>
+
+<h4>8.3.1 Line-by-Line Explanation</h4>
+<pre><code>static int add(int a, int b)
+→ static: object banaye bina call ho sakta (class name se).
+→ int: return type — int value return karega.
+→ add: method naam.
+→ (int a, int b): do parameters — a aur b, dono int.
+  Jab call karoge add(5, 7), to a=5, b=7 ho jaayenge.
+
+int sum = a + b;
+→ Local variable sum, a+b calculate.
+
+return sum;
+→ sum ki value caller ko de ke method se bahar.
+  Control wapas main mein chala jaayega.
+
+static void greet(String name)
+→ void: kuch return nahi karta.
+→ name parameter String type.
+
+System.out.println("Hello, " + name + "!");
+→ Greeting print.
+
+int result = add(5, 7);
+→ add(5,7) call → a=5,b=7 → sum=12 → return 12.
+→ result = 12.
+
+greet("Rahul");
+→ greet call → name="Rahul" → prints "Hello, Rahul!"
+</code></pre>
+
+<p><strong>Expected Output:</strong></p>
+<pre><code>Sum = 12
+Hello, Rahul!
+</code></pre>
+
+<!-- SECTION 8.4: CALL STACK -->
+<h3>8.4 The Call Stack — How Methods Execute</h3>
+
+<p>Jab method call hota hai, to JVM ek <strong>stack frame</strong> banata hai jisme us method ki local variables aur return address store hota hai. Method khatam hone par frame pop ho jaata hai aur control caller ko wapas jaata hai.</p>
+
+<div class="diagram">
+   main() calls add(5,7)
+   
+   Stack (grows downward):
+   ┌─────────────────────┐
+   │ main: result, args  │   ← bottom
+   ├─────────────────────┤
+   │ add: a=5, b=7, sum  │   ← pushed when add called
+   └─────────────────────┘
+   
+   add returns 12 → add's frame popped
+   ┌─────────────────────┐
+   │ main: result=12     │   ← control back to main
+   └─────────────────────┘
+</div>
+<div class="diagram-caption">Figure 8.1 — Method call stack (simplified conceptual model)</div>
+
+<div class="callout callout-hood">
+<p>Actual JVM mein har thread ka apna stack hota hai. Har method call ek frame push karti hai. Deep recursion (ya infinite recursion) se stack overflow ho sakta hai — <code>StackOverflowError</code>.</p>
+</div>
+
+<!-- SECTION 8.5: PARAMETERS & ARGUMENTS -->
+<h3>8.5 Parameters vs Arguments</h3>
+<table>
+<tr><th>Parameter</th><th>Argument</th></tr>
+<tr><td>Method definition mein declared variables</td><td>Method call ke time pass ki jaane wali actual values</td></tr>
+<tr><td><code>int add(int a, int b)</code> — a, b are parameters</td><td><code>add(5, 7)</code> — 5, 7 are arguments</td></tr>
+</table>
+
+<h4>8.5.1 Pass by Value in Java</h4>
+<p>Java <strong>hamesha pass-by-value</strong> hai. Yeh bahut important hai.</p>
+<ul>
+<li><strong>Primitives:</strong> value ki copy jaati hai. Method ke andar change se original unaffected.</li>
+<li><strong>References:</strong> reference ki copy jaati hai (object ka address). Method object ke fields change kar sakta hai, lekin reference khud reassign karne se original reference unaffected.</li>
+</ul>
+
+<pre><code><span class="tok-kw">static void</span> <span class="tok-fn">modify</span>(<span class="tok-kw">int</span> x) {
+    x = <span class="tok-num">100</span>;   <span class="tok-com">// only affects local copy</span>
+}
+
+<span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+    <span class="tok-kw">int</span> a = <span class="tok-num">5</span>;
+    <span class="tok-fn">modify</span>(a);
+    System.out.<span class="tok-fn">println</span>(a);   <span class="tok-com">// 5 (unchanged!)</span>
+}
+</code></pre>
+
+<div class="callout callout-mistake">
+<p>Bahut common misconception: "Java objects pass-by-reference hote hain." <strong>Galat.</strong> Java strictly pass-by-value hai. Object reference ki <em>copy</em> jaati hai. Tum object ke <em>contents</em> change kar sakte ho (kyunki copy bhi same object ko point karti hai), lekin reference ko reassign karne se original variable nahi badalta.</p>
+</div>
+
+<!-- SECTION 8.6: RETURN -->
+<h3>8.6 The <code>return</code> Statement</h3>
+<ul>
+<li><code>return value;</code> — value return karo aur method se bahar.</li>
+<li><code>return;</code> — void method mein, method se bahar (optional).</li>
+<li>Non-void method mein har path se kuch return hona chahiye, warna compile error.</li>
+</ul>
+
+<pre><code><span class="tok-kw">static int</span> <span class="tok-fn">max</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) {
+    <span class="tok-kw">if</span> (a &gt; b) <span class="tok-kw">return</span> a;
+    <span class="tok-kw">return</span> b;   <span class="tok-com">// both paths covered</span>
+}
+</code></pre>
+
+<!-- SECTION 8.7: METHOD OVERLOADING -->
+<h3>8.7 Method Overloading (Preview)</h3>
+<p>Same naam ke multiple methods, alag parameters. Compiler decide karta hai kaunsa call hoga.</p>
+<pre><code><span class="tok-kw">static int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) { <span class="tok-kw">return</span> a + b; }
+<span class="tok-kw">static double</span> <span class="tok-fn">add</span>(<span class="tok-kw">double</span> a, <span class="tok-kw">double</span> b) { <span class="tok-kw">return</span> a + b; }
+<span class="tok-kw">static int</span> <span class="tok-fn">add</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b, <span class="tok-kw">int</span> c) { <span class="tok-kw">return</span> a + b + c; }
+</code></pre>
+<p>(Detail hum Chapter 12 mein padhenge.)</p>
+
+<!-- SECTION 8.8: VARARGS -->
+<h3>8.8 Variable Arguments (varargs)</h3>
+<p>Agar number of arguments fixed nahi hai, to <code>...</code> syntax use karo. Internally yeh ek array ban jaata hai.</p>
+<pre><code><span class="tok-kw">static int</span> <span class="tok-fn">sum</span>(<span class="tok-kw">int</span>... nums) {
+    <span class="tok-kw">int</span> total = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> n : nums) total += n;
+    <span class="tok-kw">return</span> total;
+}
+
+<span class="tok-fn">sum</span>(<span class="tok-num">1</span>, <span class="tok-num">2</span>);          <span class="tok-com">// 3</span>
+<span class="tok-fn">sum</span>(<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>);   <span class="tok-com">// 10</span>
+</code></pre>
+
+<!-- SECTION 8.9: RECURSION -->
+<h3>8.9 Recursion</h3>
+
+<p>Recursion jab ek method khud ko call karta hai. Har recursive call ek chhota problem solve karta hai. Recursion mein do parts hote hain:</p>
+<ul>
+<li><strong>Base case:</strong> jahaan recursion ruk jaata hai (khud ko nahi call karta).</li>
+<li><strong>Recursive case:</strong> jahaan method khud ko chhote input ke saath call karta hai.</li>
+</ul>
+
+<div class="callout callout-intuition">
+<p>Recursion ko ek <strong>mirror ke saamne mirror</strong> ki tarah samjho — ek image ke andar wahi image, aur wahi image... jab tak kuch na ruke. Programming mein, har recursive call ek chhota version hai problem ka. Base case woh "stop" hai jo infinite reflections roke.</p>
+<p>Real example: "5 ka factorial kya hai?" → "5 × (4 ka factorial)". "4 ka factorial?" → "4 × (3 ka factorial)". ... "1 ka factorial?" → "1" (base case!). Phir values wapas multiply hote jaate hain.</p>
+</div>
+
+<h4>8.9.1 Factorial Example</h4>
+<pre><code><span class="tok-kw">static int</span> <span class="tok-fn">factorial</span>(<span class="tok-kw">int</span> n) {
+    <span class="tok-kw">if</span> (n &lt;= <span class="tok-num">1</span>) {           <span class="tok-com">// base case</span>
+        <span class="tok-kw">return</span> <span class="tok-num">1</span>;
+    }
+    <span class="tok-kw">return</span> n * <span class="tok-fn">factorial</span>(n - <span class="tok-num">1</span>);   <span class="tok-com">// recursive case</span>
+}
+</code></pre>
+
+<h4>8.9.2 Dry Run (factorial(4))</h4>
+<div class="diagram">
+factorial(4)
+  → 4 * factorial(3)
+            → 3 * factorial(2)
+                      → 2 * factorial(1)
+                                → 1   (base case, returns 1)
+                      → 2 * 1 = 2
+            → 3 * 2 = 6
+  → 4 * 6 = 24
+</div>
+<div class="diagram-caption">Figure 8.2 — Recursion call chain for factorial(4)</div>
+
+<table class="dryrun">
+<tr><th>Call</th><th>n</th><th>Base?</th><th>Returns</th></tr>
+<tr><td>factorial(4)</td><td>4</td><td>no</td><td>4 * factorial(3) = 4 * 6 = 24</td></tr>
+<tr><td>factorial(3)</td><td>3</td><td>no</td><td>3 * factorial(2) = 3 * 2 = 6</td></tr>
+<tr><td>factorial(2)</td><td>2</td><td>no</td><td>2 * factorial(1) = 2 * 1 = 2</td></tr>
+<tr><td>factorial(1)</td><td>1</td><td>yes</td><td>1</td></tr>
+</table>
+<p>Output: <code>24</code></p>
+
+<div class="callout callout-mistake">
+<p>Agar base case nahi likha ya galat hai, to recursion kabhi rukega nahi → infinite recursive calls → stack overflow → <code>StackOverflowError</code>. Hamesha base case pehle likho aur ensure karo ki recursive case base case ki taraf move karta hai.</p>
+</div>
+
+<!-- SECTION 8.10: STATIC VS INSTANCE -->
+<h3>8.10 Static vs Instance Methods</h3>
+<table>
+<tr><th>Static Method</th><th>Instance Method</th></tr>
+<tr><td><code>static</code> keyword</td><td>No <code>static</code></td></tr>
+<tr><td>Class se belong, object nahi chahiye</td><td>Object chahiye</td></tr>
+<tr><td><code>ClassName.method()</code> se call</td><td><code>obj.method()</code> se call</td></tr>
+<tr><td>Instance variables access nahi kar sakta directly</td><td>Instance variables access kar sakta</td></tr>
+<tr><td>Utility functions (Math.sqrt, etc.)</td><td>Object behavior</td></tr>
+</table>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">Calculator</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">square</span>(<span class="tok-kw">int</span> x) { <span class="tok-kw">return</span> x * x; }   <span class="tok-com">// static</span>
+
+    <span class="tok-kw">int</span> value;                                          <span class="tok-com">// instance field</span>
+    <span class="tok-kw">void</span> <span class="tok-fn">showValue</span>() { System.out.<span class="tok-fn">println</span>(value); } <span class="tok-com">// instance</span>
+}
+
+<span class="tok-com">// Usage:</span>
+<span class="tok-kw">int</span> sq = Calculator.<span class="tok-fn">square</span>(<span class="tok-num">5</span>);   <span class="tok-com">// static: class name</span>
+
+Calculator c = <span class="tok-kw">new</span> Calculator();
+c.value = <span class="tok-num">10</span>;
+c.<span class="tok-fn">showValue</span>();                <span class="tok-com">// instance: object</span>
+</code></pre>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Check prime using a method</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Write a method <code>isPrime(int n)</code> that returns <code>true</code> if n is prime, else <code>false</code>. Use it in main to check numbers.</p>
+
+<p><strong>Thinking:</strong> Prime number = greater than 1, aur sirf 1 aur khud se divide hota hai. Check karne ke liye: 2 se √n tak ke numbers se divide karke dekho. Agar koi divide kar gaya → not prime.</p>
+
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>If n &lt;= 1, return false.</li>
+<li>For i from 2 to √n:</li>
+<li>&nbsp;&nbsp;If n % i == 0, return false.</li>
+<li>Return true.</li>
+</ol>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">PrimeCheck</span> {
+    <span class="tok-kw">static boolean</span> <span class="tok-fn">isPrime</span>(<span class="tok-kw">int</span> n) {
+        <span class="tok-kw">if</span> (n &lt;= <span class="tok-num">1</span>) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">2</span>; i * i &lt;= n; i++) {
+            <span class="tok-kw">if</span> (n % i == <span class="tok-num">0</span>) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        }
+        <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">int</span> num = <span class="tok-num">17</span>;
+        <span class="tok-kw">if</span> (<span class="tok-fn">isPrime</span>(num))
+            System.out.<span class="tok-fn">println</span>(num + <span class="tok-str">" is prime"</span>);
+        <span class="tok-kw">else</span>
+            System.out.<span class="tok-fn">println</span>(num + <span class="tok-str">" is not prime"</span>);
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>static boolean isPrime(int n)
+→ boolean return (true/false). static so class name se call ho.
+
+if (n &lt;= 1) return false;
+→ 0, 1, negatives prime nahi hote.
+
+for (int i = 2; i * i &lt;= n; i++)
+→ 2 se √n tak check. "i * i &lt;= n" is equivalent to "i &lt;= √n"
+  but avoids floating-point sqrt. Optimization!
+
+if (n % i == 0) return false;
+→ Agar i se divide ho gaya, n prime nahi.
+
+return true;
+→ Agar koi divisor nahi mila, prime hai.
+</code></pre>
+
+<p><strong>Dry Run (n = 17):</strong></p>
+<table class="dryrun">
+<tr><th>i</th><th>i*i</th><th>i*i &lt;= 17?</th><th>17 % i</th><th>Action</th></tr>
+<tr><td>2</td><td>4</td><td>yes</td><td>1</td><td>not 0, continue</td></tr>
+<tr><td>3</td><td>9</td><td>yes</td><td>2</td><td>not 0, continue</td></tr>
+<tr><td>4</td><td>16</td><td>yes</td><td>1</td><td>not 0, continue</td></tr>
+<tr><td>5</td><td>25</td><td>no</td><td>—</td><td>exit loop, return true</td></tr>
+</table>
+<p>Output: <code>17 is prime</code></p>
+
+<p><strong>Complexity:</strong> Time O(√n), Space O(1).</p>
+
+<p><strong>Why It Works:</strong> Agar n ka koi divisor a hai jisme a ≤ √n, to zaroor ek complementary divisor b = n/a ≥ √n hota hai. Isliye sirf √n tak check karna kaafi hai — agar koi small divisor nahi mila to large bhi nahi hoga.</p>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>8.11 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is a method? Why use methods?</p>
+<p><span class="level-tag level-1">Level 1</span> Difference between parameter and argument.</p>
+<p><span class="level-tag level-2">Level 2</span> Is Java pass-by-value or pass-by-reference? Explain.</p>
+<p><span class="level-tag level-2">Level 2</span> Trace factorial(5) recursion.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a method to compute the GCD of two numbers.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a recursive method to print Fibonacci series up to n terms.</p>
+<p><span class="level-tag level-3">Level 3</span> Write a method <code>reverse(int n)</code> that returns the reversed number (e.g. 123 → 321).</p>
+<p><span class="level-tag level-4">Level 4</span> Explain the method call stack with a diagram for a program with 3 method calls.</p>
+<p><span class="level-tag level-5">Level 5</span> Write a recursive method to compute the sum of digits of a number. Then convert it to an iterative version and compare.</p>
+
+<!-- EXAM -->
+<h3>8.12 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Method:</strong> A named block of code that performs a specific task.</li>
+<li><strong>Parameter:</strong> Variable declared in method signature.</li>
+<li><strong>Argument:</strong> Actual value passed during a call.</li>
+<li><strong>Return type:</strong> The type of value a method returns (<code>void</code> if none).</li>
+<li><strong>Recursion:</strong> A method calling itself.</li>
+<li><strong>Base case:</strong> The terminating condition in recursion.</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is a method? Explain its parts with syntax.</li>
+<li>Explain static vs instance methods.</li>
+<li>Is Java pass-by-value? Explain with example.</li>
+<li>What is recursion? Explain with factorial example.</li>
+<li>What is the call stack? How do methods use it?</li>
+<li>What is method overloading? (briefly)</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>What happens if a non-void method doesn't return anything?</li>
+<li>Can a void method have a return statement?</li>
+<li>What is <code>StackOverflowError</code> in recursion?</li>
+<li>Why do we need a base case?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Java is: (a) pass-by-value (b) pass-by-reference (c) both (d) neither <strong>Ans: (a)</strong></li>
+<li><code>void</code> means method returns: (a) 0 (b) null (c) nothing (d) error <strong>Ans: (c)</strong></li>
+<li>Recursion stops at: (a) recursive case (b) base case (c) return (d) loop <strong>Ans: (b)</strong></li>
+<li>Static method is called using: (a) object (b) class name (c) both (d) neither <strong>Ans: (b)</strong> (object se bhi but convention is class name)</li>
+<li>factorial(5) = (a) 20 (b) 60 (c) 120 (d) 24 <strong>Ans: (c)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Method = named reusable code block; Java mein class ke andar.</li>
+<li>Syntax: modifier returnType name(parameters) { body; return; }</li>
+<li>Parameters = definition variables; Arguments = call-time values.</li>
+<li>Java strictly pass-by-value (primitives ki value copy; references ki address copy).</li>
+<li>Static method: class-level, object nahi chahiye. Instance: object chahiye.</li>
+<li>Call stack: har call ek frame push karta hai; return pe pop.</li>
+<li>Recursion: method khud ko call karta hai; base case zaroori warna stack overflow.</li>
+<li>varargs (<code>int... nums</code>) variable arguments ke liye.</li>
+</ul>
+
+</div> <!-- end chapter 8 -->

@@ -1,0 +1,627 @@
+<!-- ================================================================ -->
+<!-- CHAPTER 18: EXCEPTION HANDLING                                    -->
+<!-- ================================================================ -->
+<div class="chapter" id="ch18">
+<h2 class="chapter-title">Chapter 18: Exception Handling</h2>
+
+<div class="learning-obj">
+<h4>🎯 Learning Objectives</h4>
+<p>Iss chapter ke baad tum:</p>
+<ul>
+<li>Exception kya hai, kyun hota hai, samajh sakte ho.</li>
+<li>Exception hierarchy trace kar sakte ho (Throwable → Error/Exception → RuntimeException).</li>
+<li><code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code>, <code>throws</code> ka use kar sakte ho.</li>
+<li>Exact execution flow trace kar sakte ho with dry runs.</li>
+<li>Checked vs unchecked exceptions ka difference bata sakte ho.</li>
+<li>Custom exceptions bana sakte ho.</li>
+</ul>
+</div>
+
+<div class="prereq">
+<h4>📌 Prerequisites</h4>
+<p>Chapter 9 (classes/objects), Chapter 11 (inheritance — exceptions bhi classes hain).</p>
+</div>
+
+<!-- SECTION 18.1: WHAT IS AN EXCEPTION -->
+<h3>18.1 What is an Exception?</h3>
+
+<p>Exception ek <strong>abnormal event</strong> hai jo program ke normal flow ko disrupt karta hai — usually koi runtime error. Jaise divide by zero, array index out of bounds, null reference access, file not found. Jab exception occur hota hai aur handle nahi hota, to program crash ho jaata hai (with an error message + stack trace).</p>
+
+<div class="callout callout-intuition">
+<p>Exception ko ek <strong>"road block"</strong> ki tarah samjho. Tum normal raste par chal rahe the, aur achanak ek problem aa gayi (rasta band, accident). Bina exception handling ke, tum (program) ruk jaate — crash. Exception handling ek "detour plan" hai — problem aaye to usse gracefully handle karo (recover ya clean exit) aur program crash na ho.</p>
+<p>Real example: ATM se paisa nikalte time network down ho gaya. Bina handling ke, ATM software crash. With handling — "Transaction failed, try again" message do, aur system continue kare.</p>
+</div>
+
+<h4>18.1.1 Why Exceptions Occur</h4>
+<ul>
+<li><strong>Programming errors:</strong> divide by zero, null access, bad index.</li>
+<li><strong>External issues:</strong> file missing, network down, DB unreachable.</li>
+<li><strong>Invalid input:</strong> user ne galat data diya.</li>
+<li><strong>Resource exhaustion:</strong> out of memory, stack overflow.</li>
+</ul>
+
+<h4>18.1.2 Why Exception Handling?</h4>
+<ul>
+<li><strong>Prevent crashes:</strong> program gracefully continue ya clean exit.</li>
+<li><strong>Separate error-handling from main logic:</strong> code readable.</li>
+<li><strong>Meaningful error messages.</strong></li>
+<li><strong>Recovery:</strong> retry, fallback, log.</li>
+<li><strong>Robustness.</strong></li>
+</ul>
+
+<!-- SECTION 18.2: WITHOUT HANDLING -->
+<h3>18.2 What Happens Without Handling?</h3>
+
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">NoHandling</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Before"</span>);
+        <span class="tok-kw">int</span> result = <span class="tok-num">10</span> / <span class="tok-num">0</span>;        <span class="tok-com">// ArithmeticException!</span>
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"After"</span>);    <span class="tok-com">// never executes</span>
+    }
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>Before
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+    at NoHandling.main(NoHandling.java:4)
+</code></pre>
+<p>"After" print nahi hua — program crash. Exception ne flow tod diya.</p>
+
+<!-- SECTION 18.3: HIERARCHY -->
+<h3>18.3 Exception Hierarchy</h3>
+
+<p>Bahut important diagram — exam mein aata hai.</p>
+
+<div class="diagram">
+              Throwable  (java.lang.Throwable — root)
+              /       \
+         Error        Exception
+           |             |
+    (serious JVM      (program-level)
+     problems)          /        \
+                  IOException   RuntimeException
+                  (checked)      (unchecked)
+                    |               |
+              FileNotFoundException  NullPointerException
+              EOFException          ArithmeticException
+                                    ArrayIndexOutOfBoundsException
+                                    ClassCastException
+                                    NumberFormatException
+</div>
+<div class="diagram-caption">Figure 18.1 — Java exception hierarchy (simplified)</div>
+
+<h4>18.3.1 <code>Throwable</code></h4>
+<p>Sab exceptions aur errors ka root class. Do subclasses: <code>Error</code> aur <code>Exception</code>.</p>
+
+<h4>18.3.2 <code>Error</code></h4>
+<p>Serious problems jo aam taur par <strong>recover nahi hote</strong> — JVM level. Jaise <code>OutOfMemoryError</code>, <code>StackOverflowError</code>. Programmer inhe handle nahi karta (kya karega agar memory hi nahi?).</p>
+
+<h4>18.3.3 <code>Exception</code></h4>
+<p>Program-level problems jo <em>handle</em> ho sakte hain. Do sub-categories:</p>
+<ul>
+<li><strong>Checked exceptions:</strong> <code>Exception</code> ke direct subclasses (except <code>RuntimeException</code>). Compile-time par check hote — <em>must</em> handle (try-catch ya throws). Jaise <code>IOException</code>, <code>FileNotFoundException</code>, <code>SQLException</code>, <code>ClassNotFoundException</code>.</li>
+<li><strong>Unchecked exceptions:</strong> <code>RuntimeException</code> ki subclasses. Compile-time check nahi hote. Programming bugs. Jaise <code>ArithmeticException</code>, <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>, <code>NumberFormatException</code>, <code>ClassCastException</code>.</li>
+</ul>
+
+<table>
+<tr><th>Checked</th><th>Unchecked</th></tr>
+<tr><td><code>Exception</code> subclasses (not RuntimeException)</td><td><code>RuntimeException</code> subclasses</td></tr>
+<tr><td>Compile-time checked</td><td>Not compile-time checked</td></tr>
+<tr><td>Must handle (try-catch or throws)</td><td>Handling optional</td></tr>
+<tr><td>External factors (IO, DB)</td><td>Programming bugs</td></tr>
+<tr><td>IOException, SQLException</td><td>NullPointerException, ArithmeticException</td></tr>
+</table>
+
+<div class="callout callout-remember">
+<p>Trick: <strong>RuntimeException</strong> aur uski subclasses = unchecked. Baaki Exception subclasses = checked. <code>Error</code> bhi unchecked hai (but not meant to be handled).</p>
+</div>
+
+<!-- SECTION 18.4: TRY-CATCH -->
+<h3>18.4 <code>try</code> and <code>catch</code></h3>
+
+<p><code>try</code> block mein wo code likho jisme exception aa sakta hai. <code>catch</code> block mein us exception ko handle karne ka code.</p>
+
+<h4>18.4.1 Syntax</h4>
+<pre><code><span class="tok-kw">try</span> {
+    <span class="tok-com">// code that may throw exception</span>
+} <span class="tok-kw">catch</span> (<span class="tok-typ">ExceptionType</span> e) {
+    <span class="tok-com">// handle the exception</span>
+}
+</code></pre>
+
+<h4>18.4.2 Example</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">TryCatchDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-kw">int</span> result = <span class="tok-num">10</span> / <span class="tok-num">0</span>;        <span class="tok-com">// throws ArithmeticException</span>
+            System.out.<span class="tok-fn">println</span>(result);   <span class="tok-com">// skipped</span>
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Cannot divide by zero: "</span> + e.getMessage());
+        }
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Program continues"</span>);
+    }
+}
+</code></pre>
+
+<h4>18.4.3 Execution Flow — Detailed</h4>
+<div class="diagram">
+   1. Enter try block.
+   2. Execute: int result = 10 / 0;
+      → JVM detects divide by zero.
+      → Creates an ArithmeticException object ("message" = "/ by zero").
+      → Throws it (abandons try block immediately).
+      → "println(result)" SKIPPED.
+   3. JVM looks for matching catch.
+      → catch (ArithmeticException e) — type matches!
+      → Exception object assigned to e.
+      → Execute catch body: "Cannot divide by zero: / by zero".
+   4. After catch, continue normally.
+      → "Program continues" printed.
+   5. Program exits normally (no crash).
+</div>
+<div class="diagram-caption">Figure 18.2 — try-catch execution flow</div>
+
+<h4>18.4.4 Line-by-Line Explanation</h4>
+<pre><code>try {
+→ Code jisme exception aa sakta hai, yaha likho.
+
+int result = 10 / 0;
+→ Divide by zero → JVM ArithmeticException object banata
+  (message "/ by zero"), throw karta.
+→ try block ab "abruptly complete" — remaining try code skip.
+
+catch (ArithmeticException e)
+→ Exception type ArithmeticException hai, catch block isi type ka
+  handle karta → match!
+→ e variable mein exception object assign.
+
+e.getMessage()
+→ Exception ka detail message → "/ by zero".
+
+System.out.println("Program continues");
+→ try-catch ke baad normal flow continue. No crash.
+</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>Cannot divide by zero: / by zero
+Program continues
+</code></pre>
+
+<h4>18.4.5 How is the Catch Block Selected?</h4>
+<p>JVM exception object ka type dekhta hai, aur catch blocks ko top-to-bottom check karta hai. Pehla catch jiska type <em>same ya superclass</em> ho exception type ka, wo execute hota hai. Baaki skip. Agar koi match nahi, exception propagate ho jaata hai (up the call stack) — agar kahin handle nahi hua to program crash.</p>
+
+<div class="callout callout-mistake">
+<p>Order matters! Specific exceptions pehle, generic baad mein. <code>catch (ArithmeticException)</code> pehle, <code>catch (Exception)</code> baad mein. Agar tum <code>catch (Exception)</code> pehle likhoge aur <code>catch (ArithmeticException)</code> baad mein, to compile error: <em>"exception already caught"</em> (kyunki Exception ArithmeticException ko cover karta hai).</p>
+</div>
+
+<h4>18.4.6 Multiple catch Blocks</h4>
+<pre><code><span class="tok-kw">try</span> {
+    <span class="tok-kw">int</span>[] arr = <span class="tok-kw">new int</span>[<span class="tok-num">5</span>];
+    arr[<span class="tok-num">10</span>] = <span class="tok-num">1</span>;            <span class="tok-com">// ArrayIndexOutOfBoundsException</span>
+} <span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> e) {
+    System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Arithmetic"</span>);
+} <span class="tok-kw">catch</span> (<span class="tok-typ">ArrayIndexOutOfBoundsException</span> e) {
+    System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Index out of bounds"</span>);
+} <span class="tok-kw">catch</span> (<span class="tok-typ">Exception</span> e) {       <span class="tok-com">// generic, last</span>
+    System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Some exception"</span>);
+}
+</code></pre>
+
+<h4>18.4.7 Multi-catch (Java 7+)</h4>
+<pre><code><span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> | <span class="tok-typ">NullPointerException</span> e) {
+    <span class="tok-com">// handles either</span>
+}
+</code></pre>
+
+<!-- SECTION 18.5: FINALLY -->
+<h3>18.5 <code>finally</code> Block</h3>
+
+<p><code>finally</code> block wo code hai jo <strong>hamesha execute hota hai</strong> — chahe exception ho ya na ho, chahe catch chale ya nahi, chahe return/return ho. Use for cleanup (close files, release resources).</p>
+
+<h4>18.5.1 Syntax</h4>
+<pre><code><span class="tok-kw">try</span> {
+    <span class="tok-com">// code</span>
+} <span class="tok-kw">catch</span> (<span class="tok-typ">ExceptionType</span> e) {
+    <span class="tok-com">// handle</span>
+} <span class="tok-kw">finally</span> {
+    <span class="tok-com">// always runs</span>
+}
+</code></pre>
+
+<h4>18.5.2 Example</h4>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">FinallyDemo</span> {
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-kw">int</span> result = <span class="tok-num">10</span> / <span class="tok-num">0</span>;
+            System.out.<span class="tok-fn">println</span>(result);
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Error caught"</span>);
+        } <span class="tok-kw">finally</span> {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Finally always runs"</span>);
+        }
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"End"</span>);
+    }
+}
+</code></pre>
+
+<h4>18.5.3 Dry Run</h4>
+<table class="dryrun">
+<tr><th>Step</th><th>Code</th><th>Action</th></tr>
+<tr><td>1</td><td>enter try</td><td>—</td></tr>
+<tr><td>2</td><td>10 / 0</td><td>ArithmeticException thrown, try abandoned</td></tr>
+<tr><td>3</td><td>catch (ArithmeticException)</td><td>match → print "Error caught"</td></tr>
+<tr><td>4</td><td>finally</td><td>print "Finally always runs" (always!)</td></tr>
+<tr><td>5</td><td>after try-catch-finally</td><td>print "End"</td></tr>
+</table>
+<p><strong>Output:</strong></p>
+<pre><code>Error caught
+Finally always runs
+End
+</code></pre>
+
+<h4>18.5.4 When Does <code>finally</code> NOT Run?</h4>
+<p>Bahut rare cases:</p>
+<ul>
+<li><code>System.exit()</code> called before finally.</li>
+<li>JVM crash.</li>
+<li>Thread killed.</li>
+</ul>
+<p>Normal circumstances mein finally hamesha run karta hai.</p>
+
+<div class="callout callout-remember">
+<p><strong>finally vs catch:</strong> catch sirf matching exception par chalta hai; finally <em>hamesha</em>. Isliye cleanup code finally mein rakho — chahe exception ho ya na ho, resource release ho jaayega.</p>
+</div>
+
+<!-- SECTION 18.6: THROW -->
+<h3>18.6 <code>throw</code> Keyword</h3>
+
+<p><code>throw</code> keyword se tum <strong>explicitly ek exception object throw</strong> kar sakte ho. Use jab tum khud koi condition check karke exception raise karna chahte ho.</p>
+
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">ThrowDemo</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">checkAge</span>(<span class="tok-kw">int</span> age) {
+        <span class="tok-kw">if</span> (age &lt; <span class="tok-num">18</span>) {
+            <span class="tok-kw">throw new</span> <span class="tok-typ">ArithmeticException</span>(<span class="tok-str">"Not eligible to vote"</span>);
+        }
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Eligible"</span>);
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-fn">checkAge</span>(<span class="tok-num">15</span>);
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Caught: "</span> + e.getMessage());
+        }
+    }
+}
+</code></pre>
+
+<h4>18.6.1 Line-by-Line Explanation</h4>
+<pre><code>static void checkAge(int age)
+→ Method age check karta.
+
+if (age &lt; 18)
+→ Condition: agar age 18 se kam.
+
+throw new ArithmeticException("Not eligible to vote");
+→ new ArithmeticException(...) — exception object banao
+  with custom message.
+→ throw — usse throw karo. Method abruptly ends, control caller ko.
+
+checkAge(15)
+→ age=15 &lt; 18 → exception thrown.
+
+catch (ArithmeticException e)
+→ main mein try-catch → caught.
+→ e.getMessage() → "Not eligible to vote".
+</code></pre>
+
+<p><strong>Output:</strong> <code>Caught: Not eligible to vote</code></p>
+
+<div class="callout callout-remember">
+<p><strong><code>throw</code> vs <code>throws</code> — bahut confuse karte hain!</strong></p>
+<ul>
+<li><code>throw</code> = ek <em>specific exception object</em> actually throw karna (action).</li>
+<li><code>throws</code> = method signature mein <em>declare</em> karna ki "main possibly ye exception throw kar sakta" (declaration/warning).</li>
+</ul>
+</div>
+
+<!-- SECTION 18.7: THROWS -->
+<h3>18.7 <code>throws</code> Keyword</h3>
+
+<p><code>throws</code> method signature mein lagta hai — declare karta hai ki ye method <strong>kaunse checked exceptions throw kar sakta hai</strong>, lekin khud handle nahi karta; caller ko handle karna hoga. Yeh <em>checked</em> exceptions ke liye zaroori hai (compiler enforce karta).</p>
+
+<pre><code><span class="tok-kw">import</span> java.io.*;
+
+<span class="tok-kw">public class</span> <span class="tok-typ">ThrowsDemo</span> {
+    <span class="tok-com">// declares it may throw IOException — caller must handle</span>
+    <span class="tok-kw">static void</span> <span class="tok-fn">readFile</span>() <span class="tok-kw">throws</span> <span class="tok-typ">IOException</span> {
+        FileReader f = <span class="tok-kw">new</span> FileReader(<span class="tok-str">"nonexistent.txt"</span>);
+        f.<span class="tok-fn">read</span>();
+        f.<span class="tok-fn">close</span>();
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-fn">readFile</span>();
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">IOException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"File error: "</span> + e.getMessage());
+        }
+    }
+}
+</code></pre>
+
+<h4>18.7.1 Line-by-Line Explanation</h4>
+<pre><code>static void readFile() throws IOException
+→ Method signature mein "throws IOException".
+→ Matlab: yeh method IOException throw kar sakta hai,
+  aur khud handle nahi karega — caller (main) ko handle karna hoga.
+→ IOException CHECKED hai, isliye compiler enforce karta:
+  ya to try-catch, ya throws.
+
+FileReader f = new FileReader("nonexistent.txt");
+→ File exist nahi karta → FileNotFoundException
+  (subclass of IOException) thrown.
+
+readFile() called in main inside try.
+→ Exception propagate to main.
+
+catch (IOException e)
+→ FileNotFoundException is-a IOException → match.
+→ "File error: ..." printed.
+</code></pre>
+
+<p><strong>Output (file doesn't exist):</strong> <code>File error: nonexistent.txt (No such file or directory)</code></p>
+
+<div class="callout callout-mistake">
+<p>Common confusion: <code>throws</code> exception <em>throw</em> nahi karta — sirf <em>declares</em> ki ho sakta hai. Actual throwing code (jaise <code>new FileReader</code>) throw karta hai. <code>throws</code> sirf caller ko warning + compiler requirement.</p>
+</div>
+
+<h4>18.7.2 Checked vs Unchecked with throws</h4>
+<ul>
+<li><strong>Checked exception throw karoge to <code>throws</code> ya try-catch zaroori</strong> (compiler error warna).</li>
+<li><strong>Unchecked exception</strong> ke liye <code>throws</code> optional (compiler enforce nahi karta).</li>
+</ul>
+
+<!-- SECTION 18.8: EXCEPTION PROPAGATION -->
+<h3>18.8 Exception Propagation</h3>
+
+<p>Jab kisi method mein exception throw hota hai aur wahan catch nahi hota, to wo <strong>caller method</strong> ke paas propagate ho jaata hai. Agar wahan bhi nahi, to upar upar — jab tak koi catch na mile, ya main tak na pahunche (jahan crash).</p>
+
+<div class="diagram">
+   main() calls methodC()
+     methodC() calls methodB()
+       methodB() calls methodA()
+         methodA() throws Exception
+
+   Exception propagates up:
+     methodA() (no catch) → methodB() (no catch) → methodC() (no catch)
+     → main() (no catch) → JVM → program crash with stack trace
+
+   Stack trace shows: methodA → methodB → methodC → main
+</div>
+<div class="diagram-caption">Figure 18.3 — Exception propagation up the call stack</div>
+
+<!-- SECTION 18.9: CUSTOM EXCEPTIONS -->
+<h3>18.9 Custom (User-Defined) Exceptions</h3>
+
+<p>Tum khud ki exception classes bana sakte ho — <code>Exception</code> (checked) ya <code>RuntimeException</code> (unchecked) ko extend karke.</p>
+
+<pre><code><span class="tok-kw">class</span> <span class="tok-typ">InvalidAgeException</span> <span class="tok-kw">extends</span> <span class="tok-typ">Exception</span> {
+    <span class="tok-kw">public</span> <span class="tok-typ">InvalidAgeException</span>(String message) {
+        <span class="tok-kw">super</span>(message);    <span class="tok-com">// pass message to parent Exception</span>
+    }
+}
+
+<span class="tok-kw">public class</span> <span class="tok-typ">CustomExcDemo</span> {
+    <span class="tok-kw">static void</span> <span class="tok-fn">validate</span>(<span class="tok-kw">int</span> age) <span class="tok-kw">throws</span> <span class="tok-typ">InvalidAgeException</span> {
+        <span class="tok-kw">if</span> (age &lt; <span class="tok-num">18</span>) {
+            <span class="tok-kw">throw new</span> <span class="tok-typ">InvalidAgeException</span>(<span class="tok-str">"Age must be 18+, got "</span> + age);
+        }
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Valid age"</span>);
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-fn">validate</span>(<span class="tok-num">12</span>);
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">InvalidAgeException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Caught: "</span> + e.getMessage());
+        }
+    }
+}
+</code></pre>
+
+<h4>18.9.1 Line-by-Line Explanation</h4>
+<pre><code>class InvalidAgeException extends Exception
+→ Custom exception, Exception extend karke → CHECKED.
+→ Constructor message leta, super(message) se parent Exception
+  ko message pass karta (taaki getMessage() kaam kare).
+
+validate(int age) throws InvalidAgeException
+→ checked exception throw kar sakta → throws declare zaroori.
+
+throw new InvalidAgeException("Age must be 18+, got " + age);
+→ Custom exception throw with message.
+
+catch (InvalidAgeException e) → caught → e.getMessage()
+  → "Age must be 18+, got 12".
+</code></pre>
+
+<p><strong>Output:</strong> <code>Caught: Age must be 18+, got 12</code></p>
+
+<!-- SECTION 18.10: COMMON EXCEPTIONS -->
+<h3>18.10 Common Built-In Exceptions</h3>
+<table>
+<tr><th>Exception</th><th>Type</th><th>Cause</th></tr>
+<tr><td><code>ArithmeticException</code></td><td>Unchecked</td><td>Divide by zero, bad arithmetic</td></tr>
+<tr><td><code>NullPointerException</code></td><td>Unchecked</td><td>Accessing null reference</td></tr>
+<tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Unchecked</td><td>Bad array index</td></tr>
+<tr><td><code>NumberFormatException</code></td><td>Unchecked</td><td><code>Integer.parseInt("abc")</code></td></tr>
+<tr><td><code>ClassCastException</code></td><td>Unchecked</td><td>Bad type cast</td></tr>
+<tr><td><code>IllegalArgumentException</code></td><td>Unchecked</td><td>Illegal argument to method</td></tr>
+<tr><td><code>IOException</code></td><td>Checked</td><td>Input/output failure</td></tr>
+<tr><td><code>FileNotFoundException</code></td><td>Checked</td><td>File not found</td></tr>
+<tr><td><code>ClassNotFoundException</code></td><td>Checked</td><td>Class not found (reflection)</td></tr>
+<tr><td><code>SQLException</code></td><td>Checked</td><td>Database error</td></tr>
+<tr><td><code>InterruptedException</code></td><td>Checked</td><td>Thread interrupted</td></tr>
+</table>
+
+<!-- SOLVED EXAMPLE -->
+<div class="solution-box">
+<h4>Solved Problem — Robust division with full handling</h4>
+<div class="body">
+
+<p><strong>Problem:</strong> Write a method <code>safeDivide(int a, int b)</code> that returns <code>a/b</code>. Handle divide-by-zero. Demonstrate with try-catch-finally. Also show what happens with a normal (no-exception) call.</p>
+
+<p><strong>Thinking:</strong> <code>b == 0</code> par ArithmeticException. try mein divide, catch mein message + return a sentinel, finally mein log. Demonstrate both error and success cases.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code><span class="tok-kw">public class</span> <span class="tok-typ">SafeDivide</span> {
+    <span class="tok-kw">static int</span> <span class="tok-fn">safeDivide</span>(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) {
+        <span class="tok-kw">try</span> {
+            <span class="tok-kw">return</span> a / b;
+        } <span class="tok-kw">catch</span> (<span class="tok-typ">ArithmeticException</span> e) {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"  Error: "</span> + e.getMessage());
+            <span class="tok-kw">return</span> -<span class="tok-num">1</span>;     <span class="tok-com">// sentinel for error</span>
+        } <span class="tok-kw">finally</span> {
+            System.out.<span class="tok-fn">println</span>(<span class="tok-str">"  finally: divide attempted"</span>);
+        }
+    }
+
+    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(String[] args) {
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Case 1: 10/2"</span>);
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Result: "</span> + <span class="tok-fn">safeDivide</span>(<span class="tok-num">10</span>, <span class="tok-num">2</span>));
+
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Case 2: 10/0"</span>);
+        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Result: "</span> + <span class="tok-fn">safeDivide</span>(<span class="tok-num">10</span>, <span class="tok-num">0</span>));
+    }
+}
+</code></pre>
+
+<p><strong>Line-by-Line Explanation:</strong></p>
+<pre><code>static int safeDivide(int a, int b)
+→ returns int, parameters a and b.
+
+try { return a / b; }
+→ Divide. If b != 0 → returns quotient. finally still runs after return!
+
+catch (ArithmeticException e)
+→ b == 0 → exception. Print error. return -1.
+
+finally { println("finally: divide attempted"); }
+→ ALWAYS runs — even after return.
+→ Note: return executes, but BEFORE method actually returns,
+  finally runs. (finally runs after return value computed but
+  before method exits.)
+
+Case 1: 10/2
+→ try: 10/2 = 5, return 5. finally runs ("finally: divide attempted").
+→ Result: 5.
+
+Case 2: 10/0
+→ try: exception. catch: print error. return -1. finally runs.
+→ Result: -1.
+</code></pre>
+
+<p><strong>Dry Run — Case 2 (10/0):</strong></p>
+<table class="dryrun">
+<tr><th>Step</th><th>Action</th><th>Output so far</th></tr>
+<tr><td>1</td><td>enter safeDivide(10,0)</td><td>—</td></tr>
+<tr><td>2</td><td>try: 10/0 → ArithmeticException thrown</td><td>—</td></tr>
+<tr><td>3</td><td>catch: print "  Error: / by zero"</td><td>Error: / by zero</td></tr>
+<tr><td>4</td><td>catch: return -1 (pending)</td><td>—</td></tr>
+<tr><td>5</td><td>finally runs: print "  finally: divide attempted"</td><td>+ finally line</td></tr>
+<tr><td>6</td><td>method returns -1</td><td>—</td></tr>
+<tr><td>7</td><td>main: print "Result: -1"</td><td>+ Result: -1</td></tr>
+</table>
+
+<p><strong>Output:</strong></p>
+<pre><code>Case 1: 10/2
+  finally: divide attempted
+Result: 5
+Case 2: 10/0
+  Error: / by zero
+  finally: divide attempted
+Result: -1
+</code></pre>
+
+<p><strong>Why It Works:</strong> finally guarantees cleanup regardless of exception. Catch handles the error gracefully. Both paths return a value; caller gets either result or sentinel.</p>
+
+<p><strong>Common Mistakes:</strong></p>
+<ul>
+<li>Forgetting finally runs even after <code>return</code> in try/catch.</li>
+<li>Returning in finally <em>overrides</em> try/catch return — avoid returning in finally.</li>
+<li>Catching too generic (<code>Exception</code>) when specific is appropriate — hides bugs.</li>
+</ul>
+
+</div>
+</div>
+
+<!-- PRACTICE -->
+<h3>18.11 Practice Questions</h3>
+
+<p><span class="level-tag level-1">Level 1</span> What is an exception? Why handle it?</p>
+<p><span class="level-tag level-1">Level 1</span> Difference between <code>throw</code> and <code>throws</code>.</p>
+<p><span class="level-tag level-2">Level 2</span> Draw the exception hierarchy.</p>
+<p><span class="level-tag level-2">Level 2</span> Difference between checked and unchecked exceptions.</p>
+<p><span class="level-tag level-2">Level 2</span> When does <code>finally</code> execute? When does it NOT?</p>
+<p><span class="level-tag level-3">Level 3</span> Write a program that handles <code>ArrayIndexOutOfBoundsException</code> and <code>NumberFormatException</code>.</p>
+<p><span class="level-tag level-3">Level 3</span> Create a custom exception <code>NegativeNumberException</code> and use it.</p>
+<p><span class="level-tag level-4">Level 4</span> Trace the execution flow of a try-catch-finally with an exception.</p>
+<p><span class="level-tag level-5">Level 5</span> What happens if both try and finally have <code>return</code>? Which wins? Why?</p>
+
+<!-- EXAM -->
+<h3>18.12 Exam Preparation</h3>
+
+<h4>Important Definitions</h4>
+<ul>
+<li><strong>Exception:</strong> An abnormal event disrupting normal program flow.</li>
+<li><strong>Checked exception:</strong> Compile-time checked; must be handled (try-catch/throws). Subclass of Exception (not RuntimeException).</li>
+<li><strong>Unchecked exception:</strong> Runtime; not compile-checked. Subclass of RuntimeException.</li>
+<li><strong>throw:</strong> Explicitly throwing an exception object.</li>
+<li><strong>throws:</strong> Declaring that a method may throw an exception.</li>
+<li><strong>finally:</strong> Block that always executes (cleanup).</li>
+</ul>
+
+<h4>Frequently Asked Theory Questions</h4>
+<ol>
+<li>What is an exception? Explain exception hierarchy.</li>
+<li>Differentiate checked and unchecked exceptions.</li>
+<li>Explain try, catch, finally with execution flow.</li>
+<li>Differentiate <code>throw</code> and <code>throws</code>.</li>
+<li>What is exception propagation?</li>
+<li>How do you create a custom exception?</li>
+<li>Why is <code>finally</code> used?</li>
+</ol>
+
+<h4>Viva Questions</h4>
+<ol>
+<li>Can a try block exist without catch?</li>
+<li>Does finally run if there's no exception?</li>
+<li>What is the parent of all exceptions?</li>
+<li>Is NullPointerException checked or unchecked?</li>
+</ol>
+
+<h4>MCQs</h4>
+<ol>
+<li>Parent of all exceptions: (a) Exception (b) Throwable (c) Error (d) RuntimeException <strong>Ans: (b)</strong></li>
+<li>Checked exceptions are checked at: (a) runtime (b) compile time (c) both (d) neither <strong>Ans: (b)</strong></li>
+<li><code>ArithmeticException</code> is: (a) checked (b) unchecked (c) error (d) none <strong>Ans: (b)</strong></li>
+<li><code>finally</code> runs: (a) only on exception (b) only if no exception (c) always (d) never <strong>Ans: (c)</strong></li>
+<li><code>throw</code> is used to: (a) declare (b) throw object (c) catch (d) ignore <strong>Ans: (b)</strong></li>
+<li><code>IOException</code> is: (a) checked (b) unchecked (c) runtime (d) error <strong>Ans: (a)</strong></li>
+</ol>
+
+<h4>Chapter Summary</h4>
+<ul>
+<li>Exception = abnormal runtime event; handling prevents crashes.</li>
+<li>Hierarchy: Throwable → Error / Exception → (IOException checked, RuntimeException unchecked).</li>
+<li>Checked = compile-enforced; Unchecked = runtime (RuntimeException subclasses).</li>
+<li><code>try</code> = risky code; <code>catch</code> = handler; <code>finally</code> = always-runs cleanup.</li>
+<li>Catch matching: first matching type (same or superclass), specific first.</li>
+<li><code>throw</code> = throw an object; <code>throws</code> = declare possibility.</li>
+<li>Propagation: uncaught exception goes up the call stack.</li>
+<li>Custom exceptions: extend Exception (checked) or RuntimeException (unchecked).</li>
+<li>finally runs even after return (but not on System.exit / JVM crash).</li>
+</ul>
+
+</div> <!-- end chapter 18 -->
